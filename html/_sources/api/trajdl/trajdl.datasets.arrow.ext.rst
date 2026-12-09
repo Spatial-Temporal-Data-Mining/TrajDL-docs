@@ -3,8 +3,8 @@ trajdl.datasets.arrow.ext package
 
 .. automodule:: trajdl.datasets.arrow.ext
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------
@@ -13,3 +13,5 @@ Submodules
    :maxdepth: 4
 
    trajdl.datasets.arrow.ext.t2vec
+   trajdl.datasets.arrow.ext.trjsr
+   trajdl.datasets.arrow.ext.unitraj

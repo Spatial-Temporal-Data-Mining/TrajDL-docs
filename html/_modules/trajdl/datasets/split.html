@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>trajdl.datasets.split &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/trajdl/datasets/split';</script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../../../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../available_algorithms/index.html">Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for trajdl.datasets.split</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright 2024 All authors of TrajDL</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#    http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="sd">&quot;&quot;&quot;Check-in dataframe -&gt; day-level LocSeq splitting tool (formerly scripts/benchmark/_common/locseq_split, packaged to remove the py_tests/scripts sys.path hack).&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="split_locseq_by_day">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.datasets.split.html#trajdl.datasets.split.split_locseq_by_day">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_locseq_by_day</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">val_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">test_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">min_locs_per_day</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">min_days_per_user</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Split check-in records into day-level location sequences and partition</span>
+<span class="sd">    them temporally per user into train / val / test.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df : pl.DataFrame</span>
+<span class="sd">        Check-in records with columns ``user_id`` (str), ``check_in_time``</span>
+<span class="sd">        (Datetime) and ``loc_id`` (str).</span>
+<span class="sd">    val_ratio : float, optional</span>
+<span class="sd">    test_ratio : float, optional</span>
+<span class="sd">    min_locs_per_day : int, optional</span>
+<span class="sd">        Days with fewer locations than this are dropped.</span>
+<span class="sd">    min_days_per_user : int, optional</span>
+<span class="sd">        Users with fewer valid days than this are dropped.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]</span>
+<span class="sd">        Train / val / test frames, each with ``loc_seq`` and ``ts_seq``</span>
+<span class="sd">        list columns (``ts_seq`` in seconds).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">train_ratio</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">val_ratio</span> <span class="o">-</span> <span class="n">test_ratio</span>
+    <span class="n">train_val_ratio</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">test_ratio</span>
+
+    <span class="c1"># 按天切分，每个用户在一天的轨迹至少覆盖 min_locs_per_day 个位置</span>
+    <span class="n">result_df</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;check_in_time&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y%m</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;ds&quot;</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">with_columns</span><span class="p">((</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;check_in_time&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">timestamp</span><span class="p">()</span> <span class="o">//</span> <span class="mi">1000000</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;ds&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_by</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;check_in_time&quot;</span><span class="p">)),</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sort_by</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;check_in_time&quot;</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">len</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">min_locs_per_day</span><span class="p">)</span>
+        <span class="c1"># 将每个用户的日期从小到大排序，前中后分别作为训练、验证、测试集</span>
+        <span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ds&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;num_trajs&quot;</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;num_trajs&quot;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">min_days_per_user</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ds&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;rank&quot;</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;rank&quot;</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;num_trajs&quot;</span><span class="p">)</span> <span class="o">*</span> <span class="n">train_ratio</span><span class="p">)</span><span class="o">.</span><span class="n">ceil</span><span class="p">())</span>
+            <span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">when</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;rank&quot;</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;num_trajs&quot;</span><span class="p">)</span> <span class="o">*</span> <span class="n">train_val_ratio</span><span class="p">)</span><span class="o">.</span><span class="n">ceil</span><span class="p">())</span>
+            <span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">otherwise</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">),</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;ts_seq&quot;</span><span class="p">),</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">avg_length</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">result_df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">len</span><span class="p">()</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;seq_len&quot;</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;seq_len&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;avg length: </span><span class="si">{</span><span class="n">avg_length</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">train_df</span> <span class="o">=</span> <span class="n">result_df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">,</span> <span class="s2">&quot;ts_seq&quot;</span><span class="p">)</span>
+    <span class="n">val_df</span> <span class="o">=</span> <span class="n">result_df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">,</span> <span class="s2">&quot;ts_seq&quot;</span><span class="p">)</span>
+    <span class="n">test_df</span> <span class="o">=</span> <span class="n">result_df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">,</span> <span class="s2">&quot;ts_seq&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">train_df</span><span class="p">,</span> <span class="n">val_df</span><span class="p">,</span> <span class="n">test_df</span></div>
+
+
+
+<div class="viewcode-block" id="split_checkins_by_global_day">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.datasets.split.html#trajdl.datasets.split.split_checkins_by_global_day">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_checkins_by_global_day</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">train_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">,</span>
+    <span class="n">val_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Split check-in rows by the global day-index protocol of the TALE authors</span>
+<span class="sd">    (``set_splits = [[0, 0.6], [0.6, 0.8], [0.8, 1.0]]`` over the whole date</span>
+<span class="sd">    range): all users share the same train/val/test boundary days, unlike the</span>
+<span class="sd">    per-user split in :func:`split_locseq_by_day`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df : pl.DataFrame</span>
+<span class="sd">        Check-in records with columns ``user_id``, ``check_in_time``</span>
+<span class="sd">        (Datetime) and ``loc_id`` (str).</span>
+<span class="sd">    train_ratio / val_ratio : float, optional</span>
+<span class="sd">        Test ratio is the remainder.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]</span>
+<span class="sd">        Train / val / test frames of check-in rows (columns ``user_id``,</span>
+<span class="sd">        ``loc_id``, ``ts`` in seconds), each sorted by user then time.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;check_in_time&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">timestamp</span><span class="p">()</span> <span class="o">//</span> <span class="mi">1_000_000</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">day_min</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;ts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">//</span> <span class="mi">86400</span>
+    <span class="n">day_max</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;ts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">//</span> <span class="mi">86400</span>
+    <span class="n">num_days</span> <span class="o">=</span> <span class="n">day_max</span> <span class="o">-</span> <span class="n">day_min</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">val_start</span> <span class="o">=</span> <span class="n">day_min</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">train_ratio</span> <span class="o">*</span> <span class="n">num_days</span><span class="p">)</span>
+    <span class="n">test_start</span> <span class="o">=</span> <span class="n">day_min</span> <span class="o">+</span> <span class="nb">int</span><span class="p">((</span><span class="n">train_ratio</span> <span class="o">+</span> <span class="n">val_ratio</span><span class="p">)</span> <span class="o">*</span> <span class="n">num_days</span><span class="p">)</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+        <span class="n">pl</span><span class="o">.</span><span class="n">when</span><span class="p">((</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">)</span> <span class="o">//</span> <span class="mi">86400</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">val_start</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">when</span><span class="p">((</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">)</span> <span class="o">//</span> <span class="mi">86400</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">test_start</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">otherwise</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;ts&quot;</span><span class="p">)</span>
+    <span class="n">train_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;loc_id&quot;</span><span class="p">,</span> <span class="s2">&quot;ts&quot;</span><span class="p">)</span>
+    <span class="n">val_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;loc_id&quot;</span><span class="p">,</span> <span class="s2">&quot;ts&quot;</span><span class="p">)</span>
+    <span class="n">test_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;loc_id&quot;</span><span class="p">,</span> <span class="s2">&quot;ts&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;global day split: </span><span class="si">{</span><span class="n">num_days</span><span class="si">}</span><span class="s2"> days -&gt; train </span><span class="si">{</span><span class="n">train_df</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">, &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;val </span><span class="si">{</span><span class="n">val_df</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">, test </span><span class="si">{</span><span class="n">test_df</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2"> checkins&quot;</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">train_df</span><span class="p">,</span> <span class="n">val_df</span><span class="p">,</span> <span class="n">test_df</span></div>
+
+
+
+<div class="viewcode-block" id="to_user_sequences">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.datasets.split.html#trajdl.datasets.split.to_user_sequences">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_user_sequences</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Collapse check-in rows into one location sequence per user (the TALE</span>
+<span class="sd">    author&#39;s ``gen_full_sequence``), the corpus granularity for pre-training.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="n">maintain_order</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_id&quot;</span><span class="p">),</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">),</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;ts_seq&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="to_sessions">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.datasets.split.html#trajdl.datasets.split.to_sessions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_sessions</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">user_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;user_id&quot;</span><span class="p">,</span>
+    <span class="n">loc_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;loc_id&quot;</span><span class="p">,</span>
+    <span class="n">ts_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;check_in_time&quot;</span><span class="p">,</span>
+    <span class="n">gap_hours</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">72.0</span><span class="p">,</span>
+    <span class="n">max_session_len</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_gap_minutes</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">min_session_len</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">min_sessions_per_user</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">keep_locs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Split check-in rows into per-user sessions with configurable keys and</span>
+<span class="sd">    filtering (the generalized form of the TALE session split).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df : pl.DataFrame</span>
+<span class="sd">        Check-in records with user / location / timestamp columns named by</span>
+<span class="sd">        ``user_key`` / ``loc_key`` / ``ts_key``. The timestamp column may be</span>
+<span class="sd">        a Datetime (converted to epoch seconds) or numeric epoch seconds.</span>
+<span class="sd">    gap_hours : float, optional</span>
+<span class="sd">        A consecutive gap strictly greater than this starts a new session.</span>
+<span class="sd">    max_session_len : int, optional</span>
+<span class="sd">        If set, a new session is started once the current session&#39;s length</span>
+<span class="sd">        exceeds this value (checked before appending, so sessions may reach</span>
+<span class="sd">        ``max_session_len + 1`` points).</span>
+<span class="sd">    min_gap_minutes : float, optional</span>
+<span class="sd">        Points whose gap from the previous point is at most this value are</span>
+<span class="sd">        dropped (&quot;drop check-ins &lt;= min_gap_minutes apart&quot;, the DeepMove</span>
+<span class="sd">        sparse_traces convention), but their timestamp still advances the</span>
+<span class="sd">        gap reference. ``0.0`` (default) disables the filter entirely:</span>
+<span class="sd">        same-second check-ins are kept, matching the TALE author&#39;s</span>
+<span class="sd">        ``gen_split_session``. Same-second dedup is opt-in via a positive</span>
+<span class="sd">        value (e.g. the smallest representable gap).</span>
+<span class="sd">    min_session_len : int, optional</span>
+<span class="sd">        Sessions shorter than this are dropped.</span>
+<span class="sd">    min_sessions_per_user : int, optional</span>
+<span class="sd">        Users with fewer remaining sessions than this are dropped.</span>
+<span class="sd">    keep_locs : iterable of str, optional</span>
+<span class="sd">        If given, only these locations are kept; other points are skipped</span>
+<span class="sd">        entirely (they do not advance the gap reference).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pl.DataFrame</span>
+<span class="sd">        Columns ``user_id`` (str), ``session_id`` (int, per-user 0-based),</span>
+<span class="sd">        ``loc_seq`` (list[str]) and ``ts_seq`` (list[int], epoch seconds).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">ts_dtype</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">schema</span><span class="p">[</span><span class="n">ts_key</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ts_dtype</span><span class="p">,</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Datetime</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">Date</span><span class="p">)):</span>
+        <span class="n">ts_expr</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">ts_key</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Datetime</span><span class="p">(</span><span class="s2">&quot;us&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">timestamp</span><span class="p">()</span> <span class="o">//</span> <span class="mi">1_000_000</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ts_expr</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">ts_key</span><span class="p">)</span>
+    <span class="n">work</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">user_key</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">),</span>
+        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">loc_key</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;loc_id&quot;</span><span class="p">),</span>
+        <span class="n">ts_expr</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;ts&quot;</span><span class="p">),</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;ts&quot;</span><span class="p">)</span>
+
+    <span class="n">gap_seconds</span> <span class="o">=</span> <span class="n">gap_hours</span> <span class="o">*</span> <span class="mi">3600</span>
+    <span class="n">min_gap_seconds</span> <span class="o">=</span> <span class="n">min_gap_minutes</span> <span class="o">*</span> <span class="mi">60</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">keep_locs</span><span class="p">)</span> <span class="k">if</span> <span class="n">keep_locs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="n">records</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">cur_user</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">session_id</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">session_locs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">session_tss</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">last_ts</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_close_session</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">session_locs</span><span class="p">:</span>
+            <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">cur_user</span><span class="p">),</span> <span class="n">session_id</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">session_locs</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">session_tss</span><span class="p">))</span>
+            <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">user</span><span class="p">,</span> <span class="n">loc</span><span class="p">,</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">work</span><span class="o">.</span><span class="n">iter_rows</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">user</span> <span class="o">!=</span> <span class="n">cur_user</span><span class="p">:</span>
+            <span class="n">_close_session</span><span class="p">()</span>
+            <span class="n">cur_user</span> <span class="o">=</span> <span class="n">user</span>
+            <span class="n">session_id</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">session_locs</span><span class="p">,</span> <span class="n">session_tss</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+            <span class="n">last_ts</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">keep</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">loc</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ts</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">last_ts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">gap</span> <span class="o">=</span> <span class="n">ts</span> <span class="o">-</span> <span class="n">last_ts</span>
+            <span class="k">if</span> <span class="n">min_gap_seconds</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">gap</span> <span class="o">&lt;=</span> <span class="n">min_gap_seconds</span><span class="p">:</span>
+                <span class="c1"># too close to the previous point: drop, but advance last_ts</span>
+                <span class="n">last_ts</span> <span class="o">=</span> <span class="n">ts</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">gap</span> <span class="o">&gt;</span> <span class="n">gap_seconds</span> <span class="ow">or</span> <span class="p">(</span>
+                <span class="n">max_session_len</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">session_locs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_session_len</span>
+            <span class="p">):</span>
+                <span class="n">_close_session</span><span class="p">()</span>
+                <span class="n">session_id</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">session_locs</span><span class="p">,</span> <span class="n">session_tss</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">session_locs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">loc</span><span class="p">))</span>
+        <span class="n">session_tss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+        <span class="n">last_ts</span> <span class="o">=</span> <span class="n">ts</span>
+    <span class="n">_close_session</span><span class="p">()</span>
+
+    <span class="n">sessions</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="n">records</span><span class="p">,</span>
+        <span class="n">schema</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
+            <span class="s2">&quot;session_id&quot;</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Int64</span><span class="p">,</span>
+            <span class="s2">&quot;loc_seq&quot;</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">),</span>
+            <span class="s2">&quot;ts_seq&quot;</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Int64</span><span class="p">),</span>
+        <span class="p">},</span>
+        <span class="n">orient</span><span class="o">=</span><span class="s2">&quot;row&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">sessions</span> <span class="o">=</span> <span class="n">sessions</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">len</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">min_session_len</span><span class="p">)</span>
+    <span class="n">sessions</span> <span class="o">=</span> <span class="n">sessions</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;session_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">min_sessions_per_user</span>
+    <span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;sessions: </span><span class="si">{</span><span class="n">sessions</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2"> rows&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sessions</span></div>
+
+
+
+<div class="viewcode-block" id="split_sessions_by_user">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.datasets.split.html#trajdl.datasets.split.split_sessions_by_user">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_sessions_by_user</span><span class="p">(</span>
+    <span class="n">sessions</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">ratios</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span>
+    <span class="n">sort_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;session_id&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Per-user temporal split by session order.</span>
+
+<span class="sd">    For each user, their sessions are sorted by ``sort_key`` (default</span>
+<span class="sd">    ``&quot;session_id&quot;``) and chunked by ``ratios`` (default ``(0.8, 0.2)``):</span>
+<span class="sd">    the first ``ratios[0]`` fraction of that user&#39;s sessions goes to split</span>
+<span class="sd">    0, the next to split 1, etc. Split boundaries use floor truncation on</span>
+<span class="sd">    the per-user session count and the last split takes the remainder.</span>
+<span class="sd">    Every user contributes to every split (when they have enough sessions);</span>
+<span class="sd">    returned frames keep the input columns, sorted by user then sort_key.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">labeled</span> <span class="o">=</span> <span class="n">sessions</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="n">sort_key</span><span class="p">)</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+        <span class="n">pl</span><span class="o">.</span><span class="n">int_range</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">len</span><span class="p">())</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;_pos&quot;</span><span class="p">),</span>
+        <span class="n">pl</span><span class="o">.</span><span class="n">len</span><span class="p">()</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;_n&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="c1"># split index = number of cumulative-ratio boundaries at or below _pos</span>
+    <span class="n">split_expr</span> <span class="o">=</span> <span class="n">pl</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">cum</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">ratio</span> <span class="ow">in</span> <span class="n">ratios</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="n">cum</span> <span class="o">+=</span> <span class="n">ratio</span>
+        <span class="n">boundary</span> <span class="o">=</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;_n&quot;</span><span class="p">)</span> <span class="o">*</span> <span class="n">cum</span><span class="p">)</span><span class="o">.</span><span class="n">floor</span><span class="p">()</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Int64</span><span class="p">)</span>
+        <span class="n">split_expr</span> <span class="o">=</span> <span class="n">split_expr</span> <span class="o">+</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;_pos&quot;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">boundary</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Int64</span><span class="p">)</span>
+    <span class="n">labeled</span> <span class="o">=</span> <span class="n">labeled</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">split_expr</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;_split&quot;</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">labeled</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;_split&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;_pos&quot;</span><span class="p">,</span> <span class="s2">&quot;_n&quot;</span><span class="p">,</span> <span class="s2">&quot;_split&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ratios</span><span class="p">))</span>
+    <span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="to_session_prefixes">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.datasets.split.html#trajdl.datasets.split.to_session_prefixes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_session_prefixes</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">gap_hours</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">12.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build the TALE author&#39;s next-location samples (``gen_split_session`` with</span>
+<span class="sd">    ``history_length=0``): split each user&#39;s check-ins into sessions at</span>
+<span class="sd">    consecutive gaps strictly greater than ``gap_hours``, then emit every</span>
+<span class="sd">    session prefix of length &gt;= 2 as one row; with ``pre_len=1`` each row&#39;s</span>
+<span class="sd">    target is exactly the next check-in after the prefix.</span>
+
+<span class="sd">    Thin wrapper over :func:`to_sessions`; accepts either an integer ``ts``</span>
+<span class="sd">    column (epoch seconds, the TALE convention) or a ``check_in_time``</span>
+<span class="sd">    Datetime column.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">ts_key</span> <span class="o">=</span> <span class="s2">&quot;ts&quot;</span> <span class="k">if</span> <span class="s2">&quot;ts&quot;</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">else</span> <span class="s2">&quot;check_in_time&quot;</span>
+    <span class="n">sessions</span> <span class="o">=</span> <span class="n">to_sessions</span><span class="p">(</span>
+        <span class="n">df</span><span class="p">,</span>
+        <span class="n">user_key</span><span class="o">=</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span>
+        <span class="n">loc_key</span><span class="o">=</span><span class="s2">&quot;loc_id&quot;</span><span class="p">,</span>
+        <span class="n">ts_key</span><span class="o">=</span><span class="n">ts_key</span><span class="p">,</span>
+        <span class="n">gap_hours</span><span class="o">=</span><span class="n">gap_hours</span><span class="p">,</span>
+        <span class="n">min_session_len</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">min_sessions_per_user</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">prefixes</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sessions</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">int_ranges</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">len</span><span class="p">())</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;j&quot;</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">explode</span><span class="p">(</span><span class="s2">&quot;j&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;j&quot;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;loc_seq&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;j&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;ts_seq&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;j&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;session prefixes: </span><span class="si">{</span><span class="n">prefixes</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2"> rows&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">prefixes</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

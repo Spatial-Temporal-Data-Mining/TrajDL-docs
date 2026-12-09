@@ -3,8 +3,8 @@ trajdl.metrics package
 
 .. automodule:: trajdl.metrics
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------
@@ -13,4 +13,8 @@ Submodules
    :maxdepth: 4
 
    trajdl.metrics.acc
+   trajdl.metrics.classification
+   trajdl.metrics.detection
+   trajdl.metrics.loc_pred
+   trajdl.metrics.rank
    trajdl.metrics.tul

@@ -3,8 +3,8 @@ trajdl.utils package
 
 .. automodule:: trajdl.utils
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------
@@ -12,4 +12,7 @@ Submodules
 .. toctree::
    :maxdepth: 4
 
+   trajdl.utils.callbacks
+   trajdl.utils.geo
+   trajdl.utils.path_params
    trajdl.utils.traj

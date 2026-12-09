@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>trajdl.tokenizers.serialization module &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/trajdl/trajdl.tokenizers.serialization';</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="trajdl.tokenizers.simple module" href="trajdl.tokenizers.simple.html" />
+    <link rel="prev" title="trajdl.tokenizers.locseq module" href="trajdl.tokenizers.locseq.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../available_algorithms/index.html">Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="trajdl.html">TrajDL</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="trajdl.tokenizers.html">trajdl.tokenizers package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL/edit/main/docs/api/trajdl/trajdl.tokenizers.serialization.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/api/trajdl/trajdl.tokenizers.serialization.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>trajdl.tokenizers.serialization module</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persisted-state-contract">Persisted-state contract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-relocations">Module relocations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-pickle-loading-explicit-opt-in">Legacy pickle loading (explicit opt-in)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.CODECS"><code class="docutils literal notranslate"><span class="pre">CODECS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.FORMAT_KEY"><code class="docutils literal notranslate"><span class="pre">FORMAT_KEY</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.FORMAT_NAME"><code class="docutils literal notranslate"><span class="pre">FORMAT_NAME</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.LEGACY_PICKLE_ENV_VAR"><code class="docutils literal notranslate"><span class="pre">LEGACY_PICKLE_ENV_VAR</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.RELOCATED_MODULES"><code class="docutils literal notranslate"><span class="pre">RELOCATED_MODULES</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.SCHEMA_VERSION"><code class="docutils literal notranslate"><span class="pre">SCHEMA_VERSION</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.dumps_tokenizer"><code class="docutils literal notranslate"><span class="pre">dumps_tokenizer()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.loads_tokenizer"><code class="docutils literal notranslate"><span class="pre">loads_tokenizer()</span></code></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-trajdl.tokenizers.serialization">
+<span id="trajdl-tokenizers-serialization-module"></span><h1>trajdl.tokenizers.serialization module<a class="headerlink" href="#module-trajdl.tokenizers.serialization" title="Link to this heading">#</a></h1>
+<p>Open-format persistence for the tokenizers package (JSON, not pickle).</p>
+<p>Pickle loading executes arbitrary code from the file it reads and pins the
+pickled class paths across library versions, so tokenizer files shipped with
+open-source models must not be pickles.  This module defines the replacement:
+a plain JSON document</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trajdl_tokenizer&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trajdl.tokenizers.t2vec&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;class&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;T2VECTokenizer&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;payload&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="err">per</span><span class="mi">-</span><span class="err">class</span><span class="w"> </span><span class="err">persis</span><span class="kc">te</span><span class="err">d</span><span class="w"> </span><span class="err">s</span><span class="kc">tate</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="persisted-state-contract">
+<h2>1.&nbsp;&nbsp;Persisted-state contract<a class="headerlink" href="#persisted-state-contract" title="Link to this heading">#</a></h2>
+<p>Each persisted class declares an explicit <strong>contract</strong> (see <code class="docutils literal notranslate"><span class="pre">CODECS</span></code> below)
+listing the attribute names the codec reads (<code class="docutils literal notranslate"><span class="pre">persisted</span></code>), the caches that
+are deliberately <em>not</em> written and rebuilt empty on load (<code class="docutils literal notranslate"><span class="pre">transient</span></code>), and
+the attributes recomputed by the constructor from the persisted state
+(<code class="docutils literal notranslate"><span class="pre">derived</span></code>).  <code class="docutils literal notranslate"><span class="pre">dumps_tokenizer</span></code> refuses (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>) to serialize an
+instance whose <code class="docutils literal notranslate"><span class="pre">__dict__</span></code> deviates from its contract, so a future attribute
+can never be silently dropped from or smuggled into the file – adding state
+means registering it in the contract first.  Persisted fields are also
+validated on the decode side (finite floats, integral ids, self-consistent
+combinations such as <code class="docutils literal notranslate"><span class="pre">hot_coordinates</span></code> only alongside <code class="docutils literal notranslate"><span class="pre">with_kd_tree</span></code>), so
+a hand-edited document cannot smuggle broken state into a live object.</p>
+<p>Derived state is never serialized; it is rebuilt on load.  Concretely:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id2token</span></code> and the special-token ids are rebuilt by
+<code class="docutils literal notranslate"><span class="pre">AbstractTokenizer.__init__</span></code> from <code class="docutils literal notranslate"><span class="pre">vocab</span></code>;</p></li>
+<li><p>the T2Vec KD-Tree is rebuilt from the persisted hot-location coordinate
+arrays (<code class="docutils literal notranslate"><span class="pre">sklearn</span></code> is re-imported lazily, only for this class); the
+<code class="docutils literal notranslate"><span class="pre">nearest_hot_map</span></code> cache starts empty;</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">Bucketizer</span></code> bucket size is recomputed by its constructor;</p></li>
+<li><p>the TrajCL one-shot OOV warning latch starts unset.</p></li>
+</ul>
+</section>
+<section id="module-relocations">
+<h2>2.&nbsp;&nbsp;Module relocations<a class="headerlink" href="#module-relocations" title="Link to this heading">#</a></h2>
+<p>The document pins the class’s module path verbatim (the <code class="docutils literal notranslate"><span class="pre">module</span></code> key), so a
+module move would otherwise orphan every artifact saved before it.  Loads
+remap old module paths through <code class="docutils literal notranslate"><span class="pre">RELOCATED_MODULES</span></code> below before resolving
+the class, so documents written against a pre-relocation layout keep loading
+with no file migration.</p>
+<p>Encoding rules for non-JSON-native values (no silent lossy conversion):</p>
+<ul class="simple">
+<li><p>vocabularies are stored as <strong>lists of ``[token, id]`` pairs</strong>, not JSON
+objects: <code class="docutils literal notranslate"><span class="pre">LocSeqTokenizer._build_vocab</span></code> may carry a <code class="docutils literal notranslate"><span class="pre">None</span></code> token, and
+JSON object keys would coerce <code class="docutils literal notranslate"><span class="pre">None</span></code> to the string <code class="docutils literal notranslate"><span class="pre">&quot;null&quot;</span></code> and lose
+that distinction.  Keys must be <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>; anything else raises.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy.integer</span></code> / <code class="docutils literal notranslate"><span class="pre">numpy.floating</span></code> scalars are converted with an
+explicit <code class="docutils literal notranslate"><span class="pre">int()</span></code> / <code class="docutils literal notranslate"><span class="pre">float()</span></code> rule (recognized through the stdlib
+<code class="docutils literal notranslate"><span class="pre">numbers</span></code> ABCs, so this module never imports numpy itself); <code class="docutils literal notranslate"><span class="pre">bool</span></code> is
+rejected where an int is expected and non-<code class="docutils literal notranslate"><span class="pre">bool</span></code> values are rejected
+where a flag is expected.
+Plain integers and floats keep their JSON integer/float type on the
+roundtrip (the <code class="docutils literal notranslate"><span class="pre">Bucketizer</span></code> bounds rely on this: their reprs appear
+verbatim in its out-of-bounds warning message).</p></li>
+<li><p>Non-finite floats are rejected (<code class="docutils literal notranslate"><span class="pre">json.dumps</span></code> runs with
+<code class="docutils literal notranslate"><span class="pre">allow_nan=False</span></code>; boundary checks reject NaN explicitly).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RectangleBoundary</span></code> carries a coordinate system that <code class="docutils literal notranslate"><span class="pre">to_list()</span></code> drops,
+and <code class="docutils literal notranslate"><span class="pre">RectangleBoundary.from_list</span></code> silently reinterprets values as WGS84,
+so the boundary is stored as <code class="docutils literal notranslate"><span class="pre">{&quot;cs&quot;:</span> <span class="pre">&quot;wgs84&quot;</span> <span class="pre">|</span> <span class="pre">&quot;web_mercator&quot;,</span> <span class="pre">&quot;values&quot;:</span>
+<span class="pre">[min_x,</span> <span class="pre">min_y,</span> <span class="pre">max_x,</span> <span class="pre">max_y]}</span></code>.  The coordinate system is identified by
+the exact identity of the projections (<code class="docutils literal notranslate"><span class="pre">to_web_mercator</span></code> / <code class="docutils literal notranslate"><span class="pre">to_wgs84</span></code>
+return the value unchanged when already in that system, so the conversion
+is a no-op exactly for the matching system).</p></li>
+<li><p>The KD-Tree hot coordinates are stored as JSON lists of <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y]</span></code> pairs
+rather than a sibling <code class="docutils literal notranslate"><span class="pre">.npy</span></code> sidecar: the tree data is vocabulary-sized
+(one point per hot location, not per trajectory point), and a single
+self-contained file keeps <code class="docutils literal notranslate"><span class="pre">save_pretrained(path)</span></code> path semantics
+unchanged (one file in, one file out).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy.floating</span></code> bounds widen through <code class="docutils literal notranslate"><span class="pre">float()</span></code>: an <code class="docutils literal notranslate"><span class="pre">np.float32</span></code>
+bound is stored as the exact float64 representation of that float32 value
+(so the float32 digit noise, e.g. <code class="docutils literal notranslate"><span class="pre">0.1</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">0.10000000149011612</span></code>) and
+the derived <code class="docutils literal notranslate"><span class="pre">bucket_size</span></code> is recomputed at float64 precision on load.</p></li>
+</ul>
+</section>
+<section id="legacy-pickle-loading-explicit-opt-in">
+<h2>3.&nbsp;&nbsp;Legacy pickle loading (explicit opt-in)<a class="headerlink" href="#legacy-pickle-loading-explicit-opt-in" title="Link to this heading">#</a></h2>
+<p>Any file whose first non-space byte is not <code class="docutils literal notranslate"><span class="pre">{</span></code> is a legacy pickle and is
+<strong>refused by default</strong>: unpickling executes arbitrary code embedded in the
+file, and the AbstractTokenizer / Bucketizer type gate can only run <em>after</em>
+that code has already executed, so the gate never protects a refused load.
+A file is only unpickled after an explicit opt-in – the
+<code class="docutils literal notranslate"><span class="pre">allow_legacy_pickle=True</span></code> kwarg on the public loaders, or the environment
+variable <code class="docutils literal notranslate"><span class="pre">TRAJDL_ALLOW_LEGACY_TOKENIZER_PICKLE=1</span></code> (exact value <code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code>) at
+the config boundary.  On the granted path a <code class="xref py py-class docutils literal notranslate"><span class="pre">DeprecationWarning</span></code> is
+emitted <em>before</em> <code class="xref py py-func docutils literal notranslate"><span class="pre">pickle.loads()</span></code> runs (the payload executes only after
+the caller has been warned) and the loaded object still has to pass the type
+gate; support for the pickle face will be removed in a future version.</p>
+</section>
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.CODECS">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">CODECS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">_Codec</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'trajdl.tokenizers.bucketizers.Bucketizer':</span> <span class="pre">&lt;trajdl.tokenizers.serialization._Codec</span> <span class="pre">object&gt;,</span> <span class="pre">'trajdl.tokenizers.locseq.LocSeqTokenizer':</span> <span class="pre">&lt;trajdl.tokenizers.serialization._Codec</span> <span class="pre">object&gt;,</span> <span class="pre">'trajdl.tokenizers.simple.SimpleTokenizer':</span> <span class="pre">&lt;trajdl.tokenizers.serialization._Codec</span> <span class="pre">object&gt;,</span> <span class="pre">'trajdl.tokenizers.t2vec.T2VECTokenizer':</span> <span class="pre">&lt;trajdl.tokenizers.serialization._Codec</span> <span class="pre">object&gt;,</span> <span class="pre">'trajdl.tokenizers.trajcl.TrajCLTokenizer':</span> <span class="pre">&lt;trajdl.tokenizers.serialization._Codec</span> <span class="pre">object&gt;}</span></span><a class="headerlink" href="#trajdl.tokenizers.serialization.CODECS" title="Link to this definition">#</a></dt>
+<dd><p>Per-class persisted-state contracts, keyed by <code class="docutils literal notranslate"><span class="pre">&quot;&lt;module&gt;.&lt;class&gt;&quot;</span></code>.
+New tokenizer attributes must be added here (and encoded/decoded) before
+they can be persisted; <code class="xref py py-meth docutils literal notranslate"><span class="pre">_Codec.check()</span></code> rejects any deviation.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.FORMAT_KEY">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">FORMAT_KEY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'format'</span></span><a class="headerlink" href="#trajdl.tokenizers.serialization.FORMAT_KEY" title="Link to this definition">#</a></dt>
+<dd><p>Key of the format marker inside the JSON document.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.FORMAT_NAME">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">FORMAT_NAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'trajdl_tokenizer'</span></span><a class="headerlink" href="#trajdl.tokenizers.serialization.FORMAT_NAME" title="Link to this definition">#</a></dt>
+<dd><p>Value of the format marker identifying a TrajDL tokenizers document.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.LEGACY_PICKLE_ENV_VAR">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">LEGACY_PICKLE_ENV_VAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'TRAJDL_ALLOW_LEGACY_TOKENIZER_PICKLE'</span></span><a class="headerlink" href="#trajdl.tokenizers.serialization.LEGACY_PICKLE_ENV_VAR" title="Link to this definition">#</a></dt>
+<dd><p>Environment variable accepted at the config boundary as the package-wide
+opt-in for legacy-pickle tokenizer loads (the kwarg form is
+<code class="docutils literal notranslate"><span class="pre">allow_legacy_pickle=True</span></code> on the public loaders); only the exact value
+<code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code> grants it.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.RELOCATED_MODULES">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">RELOCATED_MODULES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'trajdl.tokenizers.slot':</span> <span class="pre">'trajdl.tokenizers.bucketizers'}</span></span><a class="headerlink" href="#trajdl.tokenizers.serialization.RELOCATED_MODULES" title="Link to this definition">#</a></dt>
+<dd><p>Old module paths that persisted documents may still carry, mapped onto the
+module that now defines the class.  Documents written before a module move
+pin the old path in their <code class="docutils literal notranslate"><span class="pre">module</span></code> key (see the “Module relocations”
+section of the module docstring); <code class="xref py py-func docutils literal notranslate"><span class="pre">_resolve_class()</span></code> remaps through this
+table instead of refusing the file.  <code class="docutils literal notranslate"><span class="pre">Bucketizer</span></code> moved out of the
+ambiguous <code class="docutils literal notranslate"><span class="pre">tokenizers.slot</span></code> package to <code class="docutils literal notranslate"><span class="pre">tokenizers.bucketizers</span></code>
+on 2026-12-04.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.SCHEMA_VERSION">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">SCHEMA_VERSION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#trajdl.tokenizers.serialization.SCHEMA_VERSION" title="Link to this definition">#</a></dt>
+<dd><p>Current document schema version (<code class="docutils literal notranslate"><span class="pre">schema_version</span></code> key).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.dumps_tokenizer">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">dumps_tokenizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../_modules/trajdl/tokenizers/serialization.html#dumps_tokenizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.tokenizers.serialization.dumps_tokenizer" title="Link to this definition">#</a></dt>
+<dd><p>Serialize a tokenizer / bucketizer to the TrajDL tokenizers JSON document.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>obj</strong> (<em>Any</em>) – An <a class="reference internal" href="trajdl.tokenizers.abstract.html#trajdl.tokenizers.abstract.AbstractTokenizer" title="trajdl.tokenizers.abstract.AbstractTokenizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractTokenizer</span></code></a> subclass
+instance or a <a class="reference internal" href="trajdl.tokenizers.bucketizers.html#trajdl.tokenizers.bucketizers.Bucketizer" title="trajdl.tokenizers.bucketizers.Bucketizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bucketizer</span></code></a>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The JSON document text (open, human-inspectable; no pickle).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the object’s class has no registered codec, its state deviates from
+    its persisted-state contract, or any value is not JSON-representable
+    under the documented encoding rules.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="trajdl.tokenizers.serialization.loads_tokenizer">
+<span class="sig-prename descclassname"><span class="pre">trajdl.tokenizers.serialization.</span></span><span class="sig-name descname"><span class="pre">loads_tokenizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_legacy_pickle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../_modules/trajdl/tokenizers/serialization.html#loads_tokenizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.tokenizers.serialization.loads_tokenizer" title="Link to this definition">#</a></dt>
+<dd><p>Deserialize tokenizers-package bytes written by <a class="reference internal" href="#trajdl.tokenizers.serialization.dumps_tokenizer" title="trajdl.tokenizers.serialization.dumps_tokenizer"><code class="xref py py-func docutils literal notranslate"><span class="pre">dumps_tokenizer()</span></code></a>.</p>
+<p>Content sniffing routes by the leading byte: <code class="docutils literal notranslate"><span class="pre">{</span></code> is parsed as the JSON
+document; anything else is treated as a <strong>legacy pickle</strong> and refused by
+default, because unpickling executes arbitrary code embedded in the file
+and the type gate below can only run after that code has executed.  The
+payload is only handed to <code class="xref py py-func docutils literal notranslate"><span class="pre">pickle.loads()</span></code> after an explicit opt-in:
+<code class="docutils literal notranslate"><span class="pre">allow_legacy_pickle=True</span></code> or the environment variable
+<code class="docutils literal notranslate"><span class="pre">TRAJDL_ALLOW_LEGACY_TOKENIZER_PICKLE=1</span></code>.  On the granted path a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DeprecationWarning</span></code> is emitted <em>before</em> the payload executes and
+the loaded object must still pass the type gate; this face is scheduled
+for removal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>bytes</em>) – Raw file content.</p></li>
+<li><p><strong>origin</strong> (<em>str</em><em>, </em><em>optional</em>) – File path used in error and warning messages, by default “”.</p></li>
+<li><p><strong>allow_legacy_pickle</strong> (<em>bool</em><em>, </em><em>optional</em>) – Opt in to unpickling a non-JSON file despite code execution risk,
+by default False (refuse).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The reconstructed tokenizer or bucketizer instance.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Any</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the content is not valid JSON in the TrajDL tokenizer schema and
+    the legacy pickle path is refused or unreadable, or the document
+    names a class outside the authorized tokenizers classes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="trajdl.tokenizers.locseq.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">trajdl.tokenizers.locseq module</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="trajdl.tokenizers.simple.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">trajdl.tokenizers.simple module</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persisted-state-contract">Persisted-state contract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-relocations">Module relocations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-pickle-loading-explicit-opt-in">Legacy pickle loading (explicit opt-in)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.CODECS"><code class="docutils literal notranslate"><span class="pre">CODECS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.FORMAT_KEY"><code class="docutils literal notranslate"><span class="pre">FORMAT_KEY</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.FORMAT_NAME"><code class="docutils literal notranslate"><span class="pre">FORMAT_NAME</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.LEGACY_PICKLE_ENV_VAR"><code class="docutils literal notranslate"><span class="pre">LEGACY_PICKLE_ENV_VAR</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.RELOCATED_MODULES"><code class="docutils literal notranslate"><span class="pre">RELOCATED_MODULES</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.SCHEMA_VERSION"><code class="docutils literal notranslate"><span class="pre">SCHEMA_VERSION</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.dumps_tokenizer"><code class="docutils literal notranslate"><span class="pre">dumps_tokenizer()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.tokenizers.serialization.loads_tokenizer"><code class="docutils literal notranslate"><span class="pre">loads_tokenizer()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

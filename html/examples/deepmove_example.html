@@ -1,0 +1,1169 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DeepMove &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script type="application/vnd.jupyter.widget-state+json">{"state": {"203ea25823954c12b3a354940339cabd": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "20853f602c9a4d5bae17c0aeb1e48c4c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_a5bc000e44e749e98a1a07907058b9ab", "IPY_MODEL_22fc1ad8d1f24f80a07ecda337574c27", "IPY_MODEL_63cb66e35043496db69fb63a313c36a4"], "layout": "IPY_MODEL_ba40f63c042f434ba455507ad04eb827", "tabbable": null, "tooltip": null}}, "22fc1ad8d1f24f80a07ecda337574c27": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_74bef4f0d5e44f628f177fa0844d8e2c", "max": 344.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_a28bf0e9bbe349558c6e6ea74d3dee62", "tabbable": null, "tooltip": null, "value": 344.0}}, "2684b20af06a471ca3ef1ec085df0b2e": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "2b623b64656a4e2da03f5c612433acdf": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "36de97990c8449f7bdca9c63011bb5a4": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "3a8a5add698f4cdb85e1b86e5665085f": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_e0fd7042e4f0406fa3e466310f23a5b2", "placeholder": "\u200b", "style": "IPY_MODEL_eb9a9361d7b648bc9e5336fd5075afb6", "tabbable": null, "tooltip": null, "value": "constructing\u2007dataset:\u2007100%"}}, "3b9175b296264b118ffbc221729a3987": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_3a8a5add698f4cdb85e1b86e5665085f", "IPY_MODEL_96080fb478ff43ada51c50d2de9e3fd9", "IPY_MODEL_91ad8e69fff940159548e8c453a26685"], "layout": "IPY_MODEL_726fdc5952c74e15aafde3737fd5e624", "tabbable": null, "tooltip": null}}, "3f52c516066241d1b2f2025d6c76f402": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_af0dfce7819e47e082e103d8f9d522fc", "IPY_MODEL_63f06db51e1743788e6eda0b3e9a96b4", "IPY_MODEL_962ef10156be4b9e8ddf8dc391daf946"], "layout": "IPY_MODEL_44144f9ff24d4435af57967d334d1cf7", "tabbable": null, "tooltip": null}}, "44144f9ff24d4435af57967d334d1cf7": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "47cd9e73ce4c44a1a76860e2c68d7338": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "491e78b75653498ba75642dcd3a5bd97": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "63cb66e35043496db69fb63a313c36a4": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_99e63d1883c0427881c7f451e47be67b", "placeholder": "\u200b", "style": "IPY_MODEL_491e78b75653498ba75642dcd3a5bd97", "tabbable": null, "tooltip": null, "value": "\u2007344/344\u2007[00:00&lt;00:00,\u200769347.33it/s]"}}, "63f06db51e1743788e6eda0b3e9a96b4": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_b85c2e020e85422da6cc2dcd68e78578", "max": 2442.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_f262f305418a48ef8b32f558b035190c", "tabbable": null, "tooltip": null, "value": 2442.0}}, "676048ae92b04b53bf96410845fe268b": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "6c8fad523b344811b43bf87362defeed": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "726fdc5952c74e15aafde3737fd5e624": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "74bef4f0d5e44f628f177fa0844d8e2c": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "888eca304d154560a39732519bd72fdc": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "91ad8e69fff940159548e8c453a26685": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_2b623b64656a4e2da03f5c612433acdf", "placeholder": "\u200b", "style": "IPY_MODEL_36de97990c8449f7bdca9c63011bb5a4", "tabbable": null, "tooltip": null, "value": "\u20071136/1136\u2007[00:00&lt;00:00,\u2007209798.31it/s]"}}, "96080fb478ff43ada51c50d2de9e3fd9": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_203ea25823954c12b3a354940339cabd", "max": 1136.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_a4ab64830ebc468b96bb87a83cf24ed0", "tabbable": null, "tooltip": null, "value": 1136.0}}, "962ef10156be4b9e8ddf8dc391daf946": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_676048ae92b04b53bf96410845fe268b", "placeholder": "\u200b", "style": "IPY_MODEL_888eca304d154560a39732519bd72fdc", "tabbable": null, "tooltip": null, "value": "\u20072442/2442\u2007[00:00&lt;00:00,\u2007471330.83it/s]"}}, "99e63d1883c0427881c7f451e47be67b": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "a28bf0e9bbe349558c6e6ea74d3dee62": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "a4ab64830ebc468b96bb87a83cf24ed0": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "a5bc000e44e749e98a1a07907058b9ab": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_47cd9e73ce4c44a1a76860e2c68d7338", "placeholder": "\u200b", "style": "IPY_MODEL_6c8fad523b344811b43bf87362defeed", "tabbable": null, "tooltip": null, "value": "constructing\u2007dataset:\u2007100%"}}, "af0dfce7819e47e082e103d8f9d522fc": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_2684b20af06a471ca3ef1ec085df0b2e", "placeholder": "\u200b", "style": "IPY_MODEL_d2378e49832c4324b3feec79bf745de3", "tabbable": null, "tooltip": null, "value": "construct\u2007vocab:\u2007100%"}}, "b85c2e020e85422da6cc2dcd68e78578": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "ba40f63c042f434ba455507ad04eb827": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "d2378e49832c4324b3feec79bf745de3": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "e0fd7042e4f0406fa3e466310f23a5b2": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "eb9a9361d7b648bc9e5336fd5075afb6": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "f262f305418a48ef8b32f558b035190c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}}, "version_major": 2, "version_minor": 0}</script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script crossorigin="anonymous" data-jupyter-widgets-cdn="https://cdn.jsdelivr.net/npm/" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.6/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/deepmove_example';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TALE" href="tale_example.html" />
+    <link rel="prev" title="TULER" href="tuler_example.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../available_algorithms/index.html">Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../available_algorithms/unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Hands-On Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tuler_example.html">TULER</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL/edit/main/docs/examples/deepmove_example.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/examples/deepmove_example.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>DeepMove</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-and-preprocessing-the-foursquare-nyc-data">Loading and preprocessing the Foursquare NYC data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-locseqdataset-and-the-tokenizer">Building the LocSeqDataset and the Tokenizer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-and-inference">Training and inference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inference">Inference</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="deepmove">
+<h1>DeepMove<a class="headerlink" href="#deepmove" title="Link to this heading">#</a></h1>
+<p>In this document, we will implement the DeepMove algorithm with <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>. We introduce the following content in code form:</p>
+<ul class="simple">
+<li><p>Loading and preprocessing the Foursquare NYC check-in data</p></li>
+<li><p>Converting the raw check-in records into session-level <code class="docutils literal notranslate"><span class="pre">LocSeqDataset</span></code> splits following the authors’ preprocessing protocol</p></li>
+<li><p>Building the Tokenizer</p></li>
+<li><p>Training and inference of the DeepMove model: the headline <code class="docutils literal notranslate"><span class="pre">attn_avg_long_user</span></code> variant — an LSTM over the concatenated long history and current session, a long-history mean-pool attention, and the user ID embedding</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>DeepMove’s author protocol has no separate validation split: the test split doubles as the validation split and the best epoch is selected by its accuracy (the Style B model-selection exception documented in <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/deepmove/README.md</span></code>). This page follows the same protocol; the paper-protocol numbers and their basis are documented in <a class="reference internal" href="../available_algorithms/deepmove.html"><span class="std std-doc">DeepMove</span></a>.</p>
+</div>
+<section id="loading-and-preprocessing-the-foursquare-nyc-data">
+<h2>1.&nbsp;&nbsp;Loading and preprocessing the Foursquare NYC data<a class="headerlink" href="#loading-and-preprocessing-the-foursquare-nyc-data" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="../data/open_source_dataset.html"><span class="std std-doc">Foursquare NYC dataset</span></a> (TSMC2014) is a check-in dataset: every record of the raw dataset is a user’s check-in at a venue (<code class="docutils literal notranslate"><span class="pre">poi_id</span></code>) with a UTC timestamp and the user’s timezone offset; see <a class="reference internal" href="../data/open_source_dataset.html"><span class="std std-doc">Open Source Datasets</span></a> for the detailed introduction. Here we load it with <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>’s <code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset</span></code> interface. The raw layer stores <code class="docutils literal notranslate"><span class="pre">utc_time</span></code> as the original string; DeepMove works on wall-clock time, so <code class="docutils literal notranslate"><span class="pre">local_time</span> <span class="pre">=</span> <span class="pre">utc_time</span> <span class="pre">+</span> <span class="pre">tz_offset_min</span></code> — interpreting the stored string is algorithm-layer semantics.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">trajdl.datasets.open_source</span><span class="w"> </span><span class="kn">import</span> <span class="n">FoursquareNYCDataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">trajdl.datasets.open_source.foursquare</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC_FORMAT</span>
+
+<span class="n">checkins</span> <span class="o">=</span> <span class="n">FoursquareNYCDataset</span><span class="p">()</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">return_as</span><span class="o">=</span><span class="s2">&quot;pl&quot;</span><span class="p">)</span>
+<span class="n">checkins</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>load dataset: foursquare_nyc (checkins)
+</pre></div>
+</div>
+<div class="output text_html"><div><style>
+.dataframe > thead > tr,
+.dataframe > tbody > tr {
+  text-align: right;
+  white-space: pre-wrap;
+}
+</style>
+<small>shape: (5, 8)</small><table border="1" class="dataframe"><thead><tr><th>user_id</th><th>poi_id</th><th>category_id</th><th>category_name</th><th>lat</th><th>lng</th><th>tz_offset_min</th><th>utc_time</th></tr><tr><td>i64</td><td>str</td><td>str</td><td>str</td><td>f64</td><td>f64</td><td>i32</td><td>str</td></tr></thead><tbody><tr><td>470</td><td>&quot;49bbd6c0f964a520f4531fe3&quot;</td><td>&quot;4bf58dd8d48988d127951735&quot;</td><td>&quot;Arts &amp; Crafts Store&quot;</td><td>40.71981</td><td>-74.002581</td><td>-240</td><td>&quot;Tue Apr 03 18:00:09 +0000 2012&quot;</td></tr><tr><td>979</td><td>&quot;4a43c0aef964a520c6a61fe3&quot;</td><td>&quot;4bf58dd8d48988d1df941735&quot;</td><td>&quot;Bridge&quot;</td><td>40.6068</td><td>-74.04417</td><td>-240</td><td>&quot;Tue Apr 03 18:00:25 +0000 2012&quot;</td></tr><tr><td>69</td><td>&quot;4c5cc7b485a1e21e00d35711&quot;</td><td>&quot;4bf58dd8d48988d103941735&quot;</td><td>&quot;Home (private)&quot;</td><td>40.716162</td><td>-73.88307</td><td>-240</td><td>&quot;Tue Apr 03 18:02:24 +0000 2012&quot;</td></tr><tr><td>395</td><td>&quot;4bc7086715a7ef3bef9878da&quot;</td><td>&quot;4bf58dd8d48988d104941735&quot;</td><td>&quot;Medical Center&quot;</td><td>40.745164</td><td>-73.982519</td><td>-240</td><td>&quot;Tue Apr 03 18:02:41 +0000 2012&quot;</td></tr><tr><td>87</td><td>&quot;4cf2c5321d18a143951b5cec&quot;</td><td>&quot;4bf58dd8d48988d1cb941735&quot;</td><td>&quot;Food Truck&quot;</td><td>40.740104</td><td>-73.989658</td><td>-240</td><td>&quot;Tue Apr 03 18:03:00 +0000 2012&quot;</td></tr></tbody></table></div></div></div>
+</div>
+<p>The preprocessing follows the authors’ protocol (<code class="docutils literal notranslate"><span class="pre">scripts/benchmark/deepmove/scripts/samples.py</span></code>, with the parameters recorded in the authors’ released <code class="docutils literal notranslate"><span class="pre">foursquare.pk</span></code>):</p>
+<ul class="simple">
+<li><p>Filtering: a user must have more than 10 raw check-ins; a POI is usable when it is visited more than 10 times globally <strong>or</strong> more than once by this user; a user must end up with at least 5 valid sessions</p></li>
+<li><p>Sessions: after sorting the check-ins by time, a gap &gt; 72 hours or a current session longer than 10 records starts a new session; check-ins with a gap ≤ 10 minutes are <strong>dropped</strong> (the authors’ <code class="docutils literal notranslate"><span class="pre">else:</span> <span class="pre">pass</span></code> semantics); only sessions with at least 5 records are kept</p></li>
+<li><p>Split: per-user session-order prefix 80/20 (no validation split; see the note above)</p></li>
+<li><p>Time feature: <code class="docutils literal notranslate"><span class="pre">tim48</span></code> = the hour on weekdays, the hour + 24 on weekends (48 dimensions)</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+
+<span class="n">TRACE_MIN</span><span class="p">,</span> <span class="n">GLOBAL_VISIT</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span>
+<span class="n">HOUR_GAP</span><span class="p">,</span> <span class="n">MIN_GAP</span><span class="p">,</span> <span class="n">SESSION_MAX</span> <span class="o">=</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span>
+<span class="n">SESSION_MIN</span><span class="p">,</span> <span class="n">SESSIONS_MIN</span><span class="p">,</span> <span class="n">TRAIN_SPLIT</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mf">0.8</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tim48</span><span class="p">(</span><span class="n">local_time</span><span class="p">):</span>
+    <span class="c1"># Weekday (Mon-Fri) -&gt; hour; weekend -&gt; hour + 24</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">local_time</span><span class="o">.</span><span class="n">hour</span> <span class="o">+</span> <span class="p">(</span><span class="mi">24</span> <span class="k">if</span> <span class="n">local_time</span><span class="o">.</span><span class="n">weekday</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mi">5</span> <span class="k">else</span> <span class="mi">0</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_user_sessions</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">global_popular</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The session chain of the authors&#39; filter_users_by_length (one user, time-ascending input).&quot;&quot;&quot;</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="s2">&quot;poi_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+    <span class="n">topk1</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;count&quot;</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)[</span><span class="s2">&quot;poi_id&quot;</span><span class="p">])</span>
+
+    <span class="c1"># local_time carries wall-clock datetimes; epoch seconds come from the</span>
+    <span class="c1"># physical (microseconds since epoch) column — the identical naive-as-UTC</span>
+    <span class="c1"># reading the pre-migration Timestamp.timestamp() had.</span>
+    <span class="n">stamps</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="s2">&quot;local_time&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()</span>
+    <span class="n">tids</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="s2">&quot;local_time&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_physical</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e6</span>
+    <span class="n">sessions</span><span class="p">,</span> <span class="n">current</span><span class="p">,</span> <span class="n">last_tid</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">poi</span><span class="p">,</span> <span class="n">tmd</span><span class="p">,</span> <span class="n">tid</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">&quot;poi_id&quot;</span><span class="p">],</span> <span class="n">stamps</span><span class="p">,</span> <span class="n">tids</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">poi</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">global_popular</span> <span class="ow">and</span> <span class="n">poi</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">topk1</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">last_tid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="p">[(</span><span class="n">poi</span><span class="p">,</span> <span class="n">tim48</span><span class="p">(</span><span class="n">tmd</span><span class="p">))]</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">tid</span> <span class="o">-</span> <span class="n">last_tid</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3600</span> <span class="o">&gt;</span> <span class="n">HOUR_GAP</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">current</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">SESSION_MAX</span><span class="p">:</span>
+            <span class="n">sessions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="p">[(</span><span class="n">poi</span><span class="p">,</span> <span class="n">tim48</span><span class="p">(</span><span class="n">tmd</span><span class="p">))]</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">tid</span> <span class="o">-</span> <span class="n">last_tid</span><span class="p">)</span> <span class="o">/</span> <span class="mi">60</span> <span class="o">&gt;</span> <span class="n">MIN_GAP</span><span class="p">:</span>
+            <span class="n">current</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">poi</span><span class="p">,</span> <span class="n">tim48</span><span class="p">(</span><span class="n">tmd</span><span class="p">)))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">pass</span>  <span class="c1"># Gap &lt;= 10 minutes: dropped (the authors&#39; else: pass)</span>
+        <span class="n">last_tid</span> <span class="o">=</span> <span class="n">tid</span>
+    <span class="k">if</span> <span class="n">current</span><span class="p">:</span>
+        <span class="n">sessions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+
+    <span class="n">sessions</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sessions</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">SESSION_MIN</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">sessions</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sessions</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">SESSIONS_MIN</span> <span class="k">else</span> <span class="p">[]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For the demo we additionally keep only the first 167 users in <code class="docutils literal notranslate"><span class="pre">user_id</span></code> order (the demo-surface analog of the benchmark’s <code class="docutils literal notranslate"><span class="pre">USE_SMALL_DATASET</span></code> knob) so the whole page executes inside a documentation build; the POI popularity counts are computed on the kept users, exactly like the benchmark’s smoke branch does after filtering.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">NUM_USERS</span> <span class="o">=</span> <span class="mi">167</span>
+<span class="n">demo_users</span> <span class="o">=</span> <span class="n">checkins</span><span class="p">[</span><span class="s2">&quot;user_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">sort</span><span class="p">()[:</span><span class="n">NUM_USERS</span><span class="p">]</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">checkins</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+    <span class="p">(</span>
+        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;utc_time&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="n">UTC_FORMAT</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">pl</span><span class="o">.</span><span class="n">duration</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;tz_offset_min&quot;</span><span class="p">))</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">&quot;local_time&quot;</span><span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">drop_nulls</span><span class="p">(</span><span class="s2">&quot;local_time&quot;</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_in</span><span class="p">(</span><span class="n">demo_users</span><span class="o">.</span><span class="n">to_list</span><span class="p">()))</span>
+    <span class="c1"># The authors&#39; input file is time-ordered per user; sorting makes that explicit</span>
+    <span class="o">.</span><span class="n">sort</span><span class="p">([</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;local_time&quot;</span><span class="p">])</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;demo check-ins: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s2">, users: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;user_id&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">n_unique</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">global_popular</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;poi_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;count&quot;</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">GLOBAL_VISIT</span><span class="p">)[</span><span class="s2">&quot;poi_id&quot;</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">train_records</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;sessions&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;user_ids&quot;</span><span class="p">:</span> <span class="p">[]}</span>
+<span class="n">test_records</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;sessions&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;user_ids&quot;</span><span class="p">:</span> <span class="p">[]}</span>
+<span class="k">for</span> <span class="n">user_id</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="n">maintain_order</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">uid</span> <span class="o">=</span> <span class="n">user_id</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">g</span><span class="o">.</span><span class="n">height</span> <span class="o">&lt;=</span> <span class="n">TRACE_MIN</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">sessions</span> <span class="o">=</span> <span class="n">build_user_sessions</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">global_popular</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sessions</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">split_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sessions</span><span class="p">)</span> <span class="o">*</span> <span class="n">TRAIN_SPLIT</span><span class="p">)</span>
+    <span class="n">train_sessions</span><span class="p">,</span> <span class="n">test_sessions</span> <span class="o">=</span> <span class="n">sessions</span><span class="p">[:</span><span class="n">split_id</span><span class="p">],</span> <span class="n">sessions</span><span class="p">[</span><span class="n">split_id</span><span class="p">:]</span>
+    <span class="k">if</span> <span class="n">train_sessions</span> <span class="ow">and</span> <span class="n">test_sessions</span><span class="p">:</span>
+        <span class="n">train_records</span><span class="p">[</span><span class="s2">&quot;sessions&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">train_sessions</span><span class="p">)</span>
+        <span class="n">train_records</span><span class="p">[</span><span class="s2">&quot;user_ids&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">uid</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">train_sessions</span><span class="p">))</span>
+        <span class="n">test_records</span><span class="p">[</span><span class="s2">&quot;sessions&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">test_sessions</span><span class="p">)</span>
+        <span class="n">test_records</span><span class="p">[</span><span class="s2">&quot;user_ids&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">uid</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_sessions</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">&quot;users kept: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">train_records</span><span class="p">[</span><span class="s1">&#39;user_ids&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2">, &quot;</span>
+    <span class="sa">f</span><span class="s2">&quot;train sessions: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">train_records</span><span class="p">[</span><span class="s1">&#39;sessions&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2">, &quot;</span>
+    <span class="sa">f</span><span class="s2">&quot;test sessions: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">test_records</span><span class="p">[</span><span class="s1">&#39;sessions&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>demo check-ins: 32458, users: 167
+users kept: 116, train sessions: 1136, test sessions: 344
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> also provides an extensible <code class="docutils literal notranslate"><span class="pre">OpenSourceDataset</span></code> interface so that users can configure and load their own open-source datasets.</p>
+</div>
+</section>
+<section id="building-the-locseqdataset-and-the-tokenizer">
+<h2>2.&nbsp;&nbsp;Building the LocSeqDataset and the Tokenizer<a class="headerlink" href="#building-the-locseqdataset-and-the-tokenizer" title="Link to this heading">#</a></h2>
+<p>Each split is persisted to disk as a standard <code class="docutils literal notranslate"><span class="pre">LocSeqDataset</span></code> under <code class="docutils literal notranslate"><span class="pre">output/deepmove_demo/</span></code>, exactly like the benchmark’s <code class="docutils literal notranslate"><span class="pre">_emit_locseqdataset()</span></code> helper. Two conventions carry the authors’ semantics:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LocSeq</span></code> requires a monotonically increasing timestamp sequence, while <code class="docutils literal notranslate"><span class="pre">tim48</span></code> wraps around across days — so <code class="docutils literal notranslate"><span class="pre">ts_seq</span></code> encodes <code class="docutils literal notranslate"><span class="pre">position</span> <span class="pre">*</span> <span class="pre">100</span> <span class="pre">+</span> <span class="pre">tim48</span></code> and the <code class="docutils literal notranslate"><span class="pre">DeepMoveDataModule</span></code> recovers <code class="docutils literal notranslate"><span class="pre">tim48</span> <span class="pre">=</span> <span class="pre">ts</span> <span class="pre">%</span> <span class="pre">100</span></code> on its side; the model only consumes the 48-dimensional time index, not real timestamps</p></li>
+<li><p>DeepMove assembles long-history samples across rows and splits, which the row-unaware <code class="docutils literal notranslate"><span class="pre">LocSeqDataset</span></code> cannot carry — so a <code class="docutils literal notranslate"><span class="pre">&lt;split&gt;_meta.parquet</span></code> with a <code class="docutils literal notranslate"><span class="pre">user_id</span></code> column, row-aligned with the dataset, is written next to every split</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.parquet</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">trajdl</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocSeq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">trajdl.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocSeqDataset</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">records</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;train_ds&quot;</span><span class="p">,</span> <span class="n">train_records</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;test_ds&quot;</span><span class="p">,</span> <span class="n">test_records</span><span class="p">)]:</span>
+    <span class="n">seqs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">LocSeq</span><span class="o">.</span><span class="n">from_list</span><span class="p">(</span>
+            <span class="n">seq</span><span class="o">=</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">session</span><span class="p">],</span>
+            <span class="n">ts_seq</span><span class="o">=</span><span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">point</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">session</span><span class="p">)],</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">session</span> <span class="ow">in</span> <span class="n">records</span><span class="p">[</span><span class="s2">&quot;sessions&quot;</span><span class="p">]</span>
+    <span class="p">]</span>
+    <span class="c1"># force=True keeps the cell re-runnable when the demo artifacts already exist</span>
+    <span class="n">LocSeqDataset</span><span class="o">.</span><span class="n">init_from_seqs</span><span class="p">(</span><span class="n">seqs</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;output/deepmove_demo/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">pq</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span>
+        <span class="n">pa</span><span class="o">.</span><span class="n">table</span><span class="p">({</span><span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">records</span><span class="p">[</span><span class="s2">&quot;user_ids&quot;</span><span class="p">]}),</span>
+        <span class="sa">f</span><span class="s2">&quot;output/deepmove_demo/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_meta.parquet&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">seqs</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "3b9175b296264b118ffbc221729a3987", "version_major": 2, "version_minor": 0}</script><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>train_ds: 1136
+</pre></div>
+</div>
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "20853f602c9a4d5bae17c0aeb1e48c4c", "version_major": 2, "version_minor": 0}</script><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_ds: 344
+</pre></div>
+</div>
+</div>
+</div>
+<p>Every check-in venue already carries a unique ID, so no <code class="docutils literal notranslate"><span class="pre">GridSystem</span></code> discretization is needed; the <code class="docutils literal notranslate"><span class="pre">LocSeqTokenizer</span></code> builds the vocabulary directly from the session corpus. Like the benchmark, the vocabulary covers every location of both splits (the authors’ <code class="docutils literal notranslate"><span class="pre">vid_list</span></code> basis, i.e. <code class="docutils literal notranslate"><span class="pre">min_count=0</span></code>):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">trajdl.tokenizers.locseq</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocSeqTokenizer</span>
+
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">LocSeqTokenizer</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+    <span class="n">splits</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">[[</span><span class="nb">str</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">session</span><span class="p">]</span> <span class="k">for</span> <span class="n">session</span> <span class="ow">in</span> <span class="n">records</span><span class="p">[</span><span class="s2">&quot;sessions&quot;</span><span class="p">]]</span>
+        <span class="k">for</span> <span class="n">records</span> <span class="ow">in</span> <span class="p">(</span><span class="n">train_records</span><span class="p">,</span> <span class="n">test_records</span><span class="p">)</span>
+    <span class="p">],</span>
+    <span class="n">min_count</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;num vocab: &quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokenizer</span><span class="p">))</span>
+<span class="n">tokenizer</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="s2">&quot;output/deepmove_demo/tokenizer.json&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>num locs 2437
+</pre></div>
+</div>
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "3f52c516066241d1b2f2025d6c76f402", "version_major": 2, "version_minor": 0}</script><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>num vocab:  2442
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="training-and-inference">
+<h2>3.&nbsp;&nbsp;Training and inference<a class="headerlink" href="#training-and-inference" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>’s DeepMove training is written on the <code class="docutils literal notranslate"><span class="pre">Lightning</span></code> framework: the <code class="docutils literal notranslate"><span class="pre">DeepMoveDataModule</span></code> assembles one sample per (user, session) pair — the flattened long history plus the current session, with adjacent records that share a <code class="docutils literal notranslate"><span class="pre">tim48</span></code> merged into a mean-pool group (the authors’ <code class="docutils literal notranslate"><span class="pre">history_count</span></code> semantics, including their missing final-flush defect, pinned bit-for-bit by the parity fixtures) — and <code class="docutils literal notranslate"><span class="pre">DeepMoveTrainingFramework</span></code> trains the injected model variant. The hyper-parameters below mirror <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/deepmove/configs/deepmove_nyc.yaml</span></code> (the authors’ released <code class="docutils literal notranslate"><span class="pre">res.txt</span></code> values); only the scale knobs (the demo user cap, <code class="docutils literal notranslate"><span class="pre">max_epochs=1</span></code>) are reduced for the page.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">lightning</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">L</span>
+
+<span class="n">L</span><span class="o">.</span><span class="n">seed_everything</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>  <span class="c1"># the benchmark config pins seed_everything: 42</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">trajdl.datasets.modules.deepmove</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeepMoveDataModule</span>
+
+<span class="n">data_module</span> <span class="o">=</span> <span class="n">DeepMoveDataModule</span><span class="p">(</span>
+    <span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span>
+    <span class="n">model_mode</span><span class="o">=</span><span class="s2">&quot;attn_avg_long_user&quot;</span><span class="p">,</span>
+    <span class="n">train_ds_path</span><span class="o">=</span><span class="s2">&quot;output/deepmove_demo/train_ds&quot;</span><span class="p">,</span>
+    <span class="n">test_ds_path</span><span class="o">=</span><span class="s2">&quot;output/deepmove_demo/test_ds&quot;</span><span class="p">,</span>
+    <span class="n">train_batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">val_batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">num_cpus</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">data_module</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="s2">&quot;fit&quot;</span><span class="p">)</span>
+
+<span class="n">train_batch</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">data_module</span><span class="o">.</span><span class="n">train_dataloader</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;src (history + session, padded):&quot;</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">train_batch</span><span class="o">.</span><span class="n">src</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;target:&quot;</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">train_batch</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;uid:&quot;</span><span class="p">,</span> <span class="n">train_batch</span><span class="o">.</span><span class="n">uid</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seed set to 42
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>src (history + session, padded): (64, 403)
+target: (64, 10)
+uid: [60, 67, 18, 108, 37, 8, 97, 80]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Build the model: the headline <code class="docutils literal notranslate"><span class="pre">attn_avg_long_user</span></code> variant of the authors’ released <code class="docutils literal notranslate"><span class="pre">res.txt</span></code> — a 1-layer LSTM (hidden 300) over the concatenated history + session, a dot-product attention over the mean-pooled history groups, and a 30-dimensional user ID embedding. The model itself is built inside <code class="docutils literal notranslate"><span class="pre">setup()</span></code> because the user ID embedding size depends on <code class="docutils literal notranslate"><span class="pre">uid_size</span></code>, which the data module reports after its own <code class="docutils literal notranslate"><span class="pre">setup()</span></code> — so the configuration needs no <code class="docutils literal notranslate"><span class="pre">uid_size</span></code> field:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">trajdl.algorithms.deepmove</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeepMoveTrainingFramework</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">DeepMoveTrainingFramework</span><span class="p">(</span>
+    <span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span>
+    <span class="n">model_mode</span><span class="o">=</span><span class="s2">&quot;attn_avg_long_user&quot;</span><span class="p">,</span>
+    <span class="n">loc_emb_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+    <span class="n">tim_emb_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">uid_emb_size</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="n">hidden_size</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+    <span class="n">dropout_p</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+    <span class="n">learning_rate</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span>
+    <span class="n">lr_step</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">lr_decay</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">L2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">rnn_type</span><span class="o">=</span><span class="s2">&quot;LSTM&quot;</span><span class="p">,</span>
+    <span class="n">attn_type</span><span class="o">=</span><span class="s2">&quot;dot&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PytorchLightning</span></code>’s <code class="docutils literal notranslate"><span class="pre">Trainer</span></code> starts the training. <code class="docutils literal notranslate"><span class="pre">gradient_clip_val=5.0</span></code> mirrors the authors’ clipping; the validation loop runs over the test split (the author protocol’s model-selection basis), and the logged <code class="docutils literal notranslate"><span class="pre">val_acc1</span></code> is the user-macro accuracy&#64;1 — the top-1 hit rate of each user, averaged over users. Like the benchmark’s <code class="docutils literal notranslate"><span class="pre">ModelCheckpoint</span></code> callback, the checkpoint filename template carries the <code class="docutils literal notranslate"><span class="pre">{val_acc1}</span></code> field of the best epoch:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lightning.pytorch.callbacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelCheckpoint</span>
+
+<span class="n">trainer</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">Trainer</span><span class="p">(</span>
+    <span class="n">max_epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">logger</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">enable_checkpointing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">enable_progress_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">default_root_dir</span><span class="o">=</span><span class="s2">&quot;output/deepmove_demo/train&quot;</span><span class="p">,</span>
+    <span class="n">gradient_clip_val</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span>
+    <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">ModelCheckpoint</span><span class="p">(</span>
+            <span class="n">save_top_k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">monitor</span><span class="o">=</span><span class="s2">&quot;val_acc1&quot;</span><span class="p">,</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;max&quot;</span><span class="p">,</span>
+            <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;model-</span><span class="si">{epoch:03d}</span><span class="s2">-</span><span class="si">{val_acc1:.4f}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+<span class="n">trainer</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data_module</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>GPU available: True (cuda), used: True
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>TPU available: False, using: 0 TPU cores
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>You are using a CUDA device (&#39;NVIDIA GeForce RTX 4060 Ti&#39;) that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision(&#39;medium&#39; | &#39;high&#39;)` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+</pre></div>
+</div>
+<div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace">┏━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃<span style="color: #800080; text-decoration-color: #800080; font-weight: bold">   </span>┃<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Name  </span>┃<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Type                   </span>┃<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Params </span>┃<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> Mode  </span>┃<span style="color: #800080; text-decoration-color: #800080; font-weight: bold"> FLOPs </span>┃
+┡━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│<span style="color: #7f7f7f; text-decoration-color: #7f7f7f"> 0 </span>│ model │ TrajPreAttnAvgLongUser │  2.3 M │ train │     0 │
+└───┴───────┴────────────────────────┴────────┴───────┴───────┘
+</pre>
+</div><div class="output text_html"><pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><span style="font-weight: bold">Trainable params</span>: 2.3 M                                                                                            
+<span style="font-weight: bold">Non-trainable params</span>: 0                                                                                            
+<span style="font-weight: bold">Total params</span>: 2.3 M                                                                                                
+<span style="font-weight: bold">Total estimated model params size (MB)</span>: 9                                                                          
+<span style="font-weight: bold">Modules in train mode</span>: 9                                                                                           
+<span style="font-weight: bold">Modules in eval mode</span>: 0                                                                                            
+<span style="font-weight: bold">Total FLOPs</span>: 0                                                                                                     
+</pre>
+</div><div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The &#39;val_dataloader&#39; does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=11` in the `DataLoader` to improve performance.
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The &#39;train_dataloader&#39; does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=11` in the `DataLoader` to improve performance.
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>epoch: 0 | train_loss: 7.108913 | val_loss: 7.149715 | val_acc1: 0.128457
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>`Trainer.fit` stopped: `max_epochs=1` reached.
+</pre></div>
+</div>
+</div>
+</div>
+<section id="inference">
+<h3>3.1.&nbsp;&nbsp;Inference<a class="headerlink" href="#inference" title="Link to this heading">#</a></h3>
+<p>The model’s <code class="docutils literal notranslate"><span class="pre">forward</span></code> is the inference entry point: given a collated <code class="docutils literal notranslate"><span class="pre">DeepMoveSample</span></code> it returns the log-softmax next-location scores for every prediction position of each session (the current-session positions, left-padded by the history segment):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="n">test_batch</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">data_module</span><span class="o">.</span><span class="n">test_dataloader</span><span class="p">()))</span>
+
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+    <span class="n">log_probs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">test_batch</span><span class="p">)</span>
+
+<span class="n">pred</span> <span class="o">=</span> <span class="n">log_probs</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="p">((</span><span class="n">pred</span> <span class="o">==</span> <span class="n">test_batch</span><span class="o">.</span><span class="n">target</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">test_batch</span><span class="o">.</span><span class="n">target_mask</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">test_batch</span><span class="o">.</span><span class="n">target_mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;log_probs shape (batch, steps, vocab):&quot;</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">log_probs</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;predicted tokens:&quot;</span><span class="p">,</span> <span class="n">pred</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;target tokens:   &quot;</span><span class="p">,</span> <span class="n">test_batch</span><span class="o">.</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;batch acc1: </span><span class="si">{</span><span class="n">hits</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">total</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>log_probs shape (batch, steps, vocab): (64, 10, 2442)
+predicted tokens: [19, 98, 98, 98, 98]
+target tokens:    [437, 98, 437, 1622, 98]
+batch acc1: 0.1729
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple">
+<li><p>One epoch on the small demo splits only demonstrates the execution flow — the accuracy figures are meaningless at this scale.</p></li>
+<li><p>For the full reproduction — the complete Foursquare NYC protocol, the 20-epoch training with per-epoch user-macro accuracy, the authors’ released-<code class="docutils literal notranslate"><span class="pre">foursquare.pk</span></code> reproduction path (one-shot <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/deepmove/scripts/convert.py</span></code> + <code class="docutils literal notranslate"><span class="pre">STAGES=training,evaluation</span></code>), and the best-checkpoint re-evaluation — follow <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/deepmove/README.md</span></code> (one command: <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">scripts/benchmark/deepmove/run.sh</span></code>); the number basis is documented in <a class="reference internal" href="../available_algorithms/deepmove.html"><span class="std std-doc">DeepMove</span></a> and in the <a class="reference internal" href="../evaluation/index.html"><span class="std std-doc">Evaluation</span></a> chapter.</p></li>
+</ol>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ol class="arabic simple">
+<li><p>Introduced how to use the <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> <code class="docutils literal notranslate"><span class="pre">API</span></code> to reproduce the authors’ session-splitting protocol on the hub Foursquare NYC data and persist the <code class="docutils literal notranslate"><span class="pre">LocSeqDataset</span></code> splits (with the row-aligned <code class="docutils literal notranslate"><span class="pre">*_meta.parquet</span></code> the long-history assembly needs) plus the <code class="docutils literal notranslate"><span class="pre">LocSeqTokenizer</span></code>.</p></li>
+<li><p>Ran DeepMove training — the <code class="docutils literal notranslate"><span class="pre">attn_avg_long_user</span></code> variant with the author-protocol time-scaled <code class="docutils literal notranslate"><span class="pre">ts_seq</span></code> encoding — and its next-location inference on top of <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tuler_example.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">TULER</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tale_example.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">TALE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-and-preprocessing-the-foursquare-nyc-data">Loading and preprocessing the Foursquare NYC data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-locseqdataset-and-the-tokenizer">Building the LocSeqDataset and the Tokenizer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-and-inference">Training and inference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inference">Inference</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

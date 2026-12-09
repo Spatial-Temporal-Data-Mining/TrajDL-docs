@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>trajdl.algorithms.embeddings.tale module &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/trajdl/trajdl.algorithms.embeddings.tale';</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="trajdl.algorithms.embeddings.w2v module" href="trajdl.algorithms.embeddings.w2v.html" />
+    <link rel="prev" title="trajdl.algorithms.embeddings.position module" href="trajdl.algorithms.embeddings.position.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../available_algorithms/index.html">Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="trajdl.html">TrajDL</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="trajdl.algorithms.html">trajdl.algorithms package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL/edit/main/docs/api/trajdl/trajdl.algorithms.embeddings.tale.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/api/trajdl/trajdl.algorithms.embeddings.tale.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>trajdl.algorithms.embeddings.tale module</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_ARRAY_MEMBERS"><code class="docutils literal notranslate"><span class="pre">FOREST_ARRAY_MEMBERS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_FORMAT"><code class="docutils literal notranslate"><span class="pre">FOREST_FORMAT</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_SCALAR_MEMBERS"><code class="docutils literal notranslate"><span class="pre">FOREST_SCALAR_MEMBERS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_SCHEMA_VERSION"><code class="docutils literal notranslate"><span class="pre">FOREST_SCHEMA_VERSION</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanNode"><code class="docutils literal notranslate"><span class="pre">HuffmanNode</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree"><code class="docutils literal notranslate"><span class="pre">HuffmanTree</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2code"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2code</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2neg"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2neg</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2path"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2path</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2pos"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2pos</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.contains"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.gen_path_pairs"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.gen_path_pairs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.load()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.lookup()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_neg_path_width"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.max_neg_path_width()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_pos_path_width"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.max_pos_path_width()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_inner_nodes"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.num_inner_nodes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_slots"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.num_slots</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.save()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2offset"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.slice2offset</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2tree"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.slice2tree</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2prop"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.visit2prop</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2slice"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.visit2slice</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.gen_path_pairs"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.gen_path_pairs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.lookup"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.lookup()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.num_slots"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.num_slots</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2offset"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.slice2offset</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2tree"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.slice2tree</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2prop"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.visit2prop</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2slice"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.visit2slice</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.compute_pretrain_loss"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding.compute_pretrain_loss()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.embedding_dim"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding.embedding_dim</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.forward"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding.forward()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.gen_all_slots"><code class="docutils literal notranslate"><span class="pre">gen_all_slots()</span></code></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-trajdl.algorithms.embeddings.tale">
+<span id="trajdl-algorithms-embeddings-tale-module"></span><h1>trajdl.algorithms.embeddings.tale module<a class="headerlink" href="#module-trajdl.algorithms.embeddings.tale" title="Link to this heading">#</a></h1>
+<p>TALE: Pre-training Time-aware Location Embeddings from Spatial-Temporal
+Trajectories (TKDE 2021).</p>
+<p>Skip-Gram style training with a Huffman tree per discrete time slot
+(hierarchical softmax). The implementation is a faithful port of the
+baseline (Logan-Lin/TALE, <code class="docutils literal notranslate"><span class="pre">embed/w2v.py</span></code> + <code class="docutils literal notranslate"><span class="pre">embed/tale.py</span></code>); semantics
+that look surprising are baseline behavior and must not be “fixed”:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HuffmanTree</span></code> builds via linear scan with tie-breaking by insertion
+order (POI id ascending); inner node ids start from 1 (0 is padding).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TaleEmbedding</span></code> loss uses <code class="docutils literal notranslate"><span class="pre">logsigmoid(-score)</span></code> for code=1 path nodes
+and <code class="docutils literal notranslate"><span class="pre">logsigmoid(+score)</span></code> for code=0 path nodes, plus a per-slot term;
+the reduction is a <code class="docutils literal notranslate"><span class="pre">sum</span></code> over the batch, not a mean.</p></li>
+</ul>
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.FOREST_ARRAY_MEMBERS">
+<span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">FOREST_ARRAY_MEMBERS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'neg_flat':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'neg_start':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'pos_flat':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'pos_start':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'seen_minute_flat':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'seen_minute_start':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'slot_offset':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'tree_poi_flat':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'tree_poi_start':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'visit_prop_flat':</span> <span class="pre">('float64',</span> <span class="pre">1),</span> <span class="pre">'visit_slice_flat':</span> <span class="pre">('int64',</span> <span class="pre">1),</span> <span class="pre">'visit_slice_start':</span> <span class="pre">('int64',</span> <span class="pre">1)}</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.FOREST_ARRAY_MEMBERS" title="Link to this definition">#</a></dt>
+<dd><p>Frozen dtype/ndim manifest of the CSR array members (row bounds +
+values); <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SliceHuffmanForest.load()</span></code></a> validates every member against
+it before rebuilding the forest.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.FOREST_FORMAT">
+<span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">FOREST_FORMAT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'trajdl_slice_forest'</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.FOREST_FORMAT" title="Link to this definition">#</a></dt>
+<dd><p>Content tag of the open slice-forest container written by
+<a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SliceHuffmanForest.save()</span></code></a> (a <code class="docutils literal notranslate"><span class="pre">np.savez</span></code> zip of plain numpy
+arrays; readable by any numpy install, never executes object code).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.FOREST_SCALAR_MEMBERS">
+<span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">FOREST_SCALAR_MEMBERS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('num_slots',</span> <span class="pre">'num_inner_nodes',</span> <span class="pre">'max_poi_id')</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.FOREST_SCALAR_MEMBERS" title="Link to this definition">#</a></dt>
+<dd><p>The three scalar state members, saved as 0-d <code class="docutils literal notranslate"><span class="pre">int64</span></code> arrays.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.FOREST_SCHEMA_VERSION">
+<span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">FOREST_SCHEMA_VERSION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'1'</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.FOREST_SCHEMA_VERSION" title="Link to this definition">#</a></dt>
+<dd><p>Schema version string carried by that container.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.HuffmanNode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">HuffmanNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#HuffmanNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.HuffmanNode" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A node in the Huffman tree.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.HuffmanTree">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">HuffmanTree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">freq_array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#HuffmanTree"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.HuffmanTree" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Huffman tree used for hierarchical softmax calculation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>freq_array</strong> (<em>numpy.ndarray</em>) – Array of <code class="docutils literal notranslate"><span class="pre">(id,</span> <span class="pre">frequency)</span></code> rows sorted by id ascending, e.g.
+<code class="docutils literal notranslate"><span class="pre">np.array(sorted(Counter(poi_list).items()))</span></code>. The id order
+determines the tree shape on frequency ties.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.HuffmanTree.id2code">
+<span class="sig-name descname"><span class="pre">id2code</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2code" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.HuffmanTree.id2neg">
+<span class="sig-name descname"><span class="pre">id2neg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2neg" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.HuffmanTree.id2path">
+<span class="sig-name descname"><span class="pre">id2path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2path" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.HuffmanTree.id2pos">
+<span class="sig-name descname"><span class="pre">id2pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2pos" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">SliceHuffmanForest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sentences</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">influ_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One Huffman tree per discrete time slot, with cross-slot inner node id
+offsets. Array-backed: built by the Rust core
+<code class="docutils literal notranslate"><span class="pre">trajdl_rust.build_tale_huffman_forest</span></code> (rayon-parallel) and
+bit-identical to <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference"><code class="xref py py-class docutils literal notranslate"><span class="pre">SliceHuffmanForestReference</span></code></a> (locked by parity
+fixtures). State is flat CSR arrays, so <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> persists them in an
+open <code class="docutils literal notranslate"><span class="pre">np.savez</span></code> container (no per-node Python objects, no pickle; see
+<a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>).</p>
+<p>Public API matches the reference implementation (<code class="docutils literal notranslate"><span class="pre">lookup</span></code> /
+<code class="docutils literal notranslate"><span class="pre">gen_path_pairs</span></code> / <code class="docutils literal notranslate"><span class="pre">num_slots</span></code> / <code class="docutils literal notranslate"><span class="pre">num_inner_nodes</span></code>). The reference’s
+structural attributes (<code class="docutils literal notranslate"><span class="pre">visit2slice</span></code> / <code class="docutils literal notranslate"><span class="pre">visit2prop</span></code> /
+<code class="docutils literal notranslate"><span class="pre">slice2offset</span></code> / <code class="docutils literal notranslate"><span class="pre">slice2tree</span></code>) are reconstructed lazily from arrays
+as parity-contract views; production hot paths must use
+<a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lookup()</span></code></a> / <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.gen_path_pairs" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.gen_path_pairs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">gen_path_pairs()</span></code></a> /
+<a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_pos_path_width" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_pos_path_width"><code class="xref py py-meth docutils literal notranslate"><span class="pre">max_pos_path_width()</span></code></a> / <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_neg_path_width" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_neg_path_width"><code class="xref py py-meth docutils literal notranslate"><span class="pre">max_neg_path_width()</span></code></a> directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sentences</strong> (<em>sequence</em><em> of </em><em>sequences</em><em> of </em><em>int</em>) – Tokenized location sequences (token ids).</p></li>
+<li><p><strong>timestamps</strong> (<em>sequence</em><em> of </em><em>sequences</em><em> of </em><em>int</em>) – Visited timestamps in seconds, aligned with <code class="docutils literal notranslate"><span class="pre">sentences</span></code>.</p></li>
+<li><p><strong>slice_len</strong> (<em>int</em>) – Length of one time slot in minutes.</p></li>
+<li><p><strong>influ_len</strong> (<em>int</em>) – Influence span in minutes.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.contains">
+<span class="sig-name descname"><span class="pre">contains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poi_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minute</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest.contains"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.contains" title="Link to this definition">#</a></dt>
+<dd><p>Whether (poi, minute) co-occurred in the build corpus.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.gen_path_pairs">
+<span class="sig-name descname"><span class="pre">gen_path_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sentences</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indi_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_missing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest.gen_path_pairs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.gen_path_pairs" title="Link to this definition">#</a></dt>
+<dd><p>Generate (context, huffman paths, slots, props) pairs with a sliding
+window over every sentence; identical semantics to the reference
+(rows, ordering and skip_missing behavior).</p>
+<p>Each row is <code class="docutils literal notranslate"><span class="pre">[context,</span> <span class="pre">pos_flat,</span> <span class="pre">pos_offsets,</span> <span class="pre">neg_flat,</span> <span class="pre">neg_offsets,</span>
+<span class="pre">slices,</span> <span class="pre">props]</span></code> — the flat+offsets <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lookup()</span></code></a> outlet joined with
+the window context (C12: no per-slot Python lists on the production
+path).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_legacy_pickle_forest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest"><span class="pre">SliceHuffmanForest</span></a></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load" title="Link to this definition">#</a></dt>
+<dd><p>Load a forest persisted by <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>.</p>
+<p>Content sniffing routes by the leading bytes: a zip container
+(<code class="docutils literal notranslate"><span class="pre">PK\x03\x04</span></code>, i.e. the npz written by <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>) is loaded
+with <code class="docutils literal notranslate"><span class="pre">allow_pickle=False</span></code> and every member validated against the
+frozen manifest.  Anything else is a legacy pickle forest: refused
+by default, because unpickling executes arbitrary code from the
+file; <code class="docutils literal notranslate"><span class="pre">allow_legacy_pickle_forest=True</span></code> opts in explicitly for a
+forest from a trusted source (emits <code class="xref py py-class docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>,
+and the unpickled object is type-checked).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em><em> or </em><em>Path</em>) – Forest file written by <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> (or a legacy pickle under
+the opt-in flag).</p></li>
+<li><p><strong>allow_legacy_pickle_forest</strong> (<em>bool</em><em>, </em><em>optional</em>) – Explicit trust flag for legacy pickle forests, by default
+False (refused).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest">SliceHuffmanForest</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the npz container deviates from the manifest (unknown or
+    missing members, wrong format tag or schema version, wrong
+    dtype/ndim), or the opted-in legacy pickle does not hold a
+    <a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest"><code class="xref py py-class docutils literal notranslate"><span class="pre">SliceHuffmanForest</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup">
+<span class="sig-name descname"><span class="pre">lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poi_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minute</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest.lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup" title="Link to this definition">#</a></dt>
+<dd><p>Look up the Huffman paths of a visit in all its time slots.</p>
+<p>Hot path: the per-slot paths are delivered as one flat int64 buffer
+plus row offsets instead of <code class="docutils literal notranslate"><span class="pre">List[List[int]]</span></code> — row <code class="docutils literal notranslate"><span class="pre">k</span></code> (slot
+index <code class="docutils literal notranslate"><span class="pre">k</span></code>) of the positive
+paths is <code class="docutils literal notranslate"><span class="pre">pos_flat[pos_offsets[k]</span> <span class="pre">:</span> <span class="pre">pos_offsets[k</span> <span class="pre">+</span> <span class="pre">1]]</span></code>; consumers
+(<code class="docutils literal notranslate"><span class="pre">gen_path_pairs</span></code> → <code class="docutils literal notranslate"><span class="pre">TALEPairTable</span></code>) stay in numpy end to end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>pos_flat, pos_offsets</strong> (<em>np.ndarray</em>) – Concatenated inner-node ids where the huffman code is 1
+(offset-adjusted, global ids starting from 1) and the per-slot
+row offsets (length = number of slots + 1).</p></li>
+<li><p><strong>neg_flat, neg_offsets</strong> (<em>np.ndarray</em>) – Same for the inner-node ids where the huffman code is 0.</p></li>
+<li><p><strong>slices</strong> (<em>np.ndarray</em>)</p></li>
+<li><p><strong>props</strong> (<em>np.ndarray</em>)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_neg_path_width">
+<span class="sig-name descname"><span class="pre">max_neg_path_width</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest.max_neg_path_width"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_neg_path_width" title="Link to this definition">#</a></dt>
+<dd><p>Global max neg-path length over all (slot, poi) rows.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_pos_path_width">
+<span class="sig-name descname"><span class="pre">max_pos_path_width</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest.max_pos_path_width"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_pos_path_width" title="Link to this definition">#</a></dt>
+<dd><p>Global max pos-path length over all (slot, poi) rows.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_inner_nodes">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_inner_nodes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_inner_nodes" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_slots">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_slots</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_slots" title="Link to this definition">#</a></dt>
+<dd><p>max slot index plus one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Number of slot embedding rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForest.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save" title="Link to this definition">#</a></dt>
+<dd><p>Persist the forest as an open <code class="docutils literal notranslate"><span class="pre">np.savez</span></code> container.</p>
+<p>The container holds the full state as plain numpy arrays plus two
+string members (<code class="docutils literal notranslate"><span class="pre">format</span></code> = <code class="docutils literal notranslate"><span class="pre">&quot;trajdl_slice_forest&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">schema_version</span></code>): the three scalars as 0-d <code class="docutils literal notranslate"><span class="pre">int64</span></code>, the CSR
+arrays under the dtype/ndim manifest <code class="docutils literal notranslate"><span class="pre">FOREST_ARRAY_MEMBERS</span></code>.  The
+file is readable by <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.load()</span></code> with <code class="docutils literal notranslate"><span class="pre">allow_pickle=False</span></code>
+and never executes object code; <code class="docutils literal notranslate"><span class="pre">.npz</span></code> is the conventional
+suffix (the writer never rewrites the given path).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2offset">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">slice2offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2offset" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2tree">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">slice2tree</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">_SlotTreeView</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2tree" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2prop">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">visit2prop</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2prop" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2slice">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">visit2slice</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2slice" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">SliceHuffmanForestReference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sentences</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">influ_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForestReference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One Huffman tree per discrete time slot, with cross-slot inner node id
+offsets, ported from the baseline <code class="docutils literal notranslate"><span class="pre">TaleData</span></code>.</p>
+<p>Parity oracle: the pure-Python reference for
+<a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest"><code class="xref py py-class docutils literal notranslate"><span class="pre">SliceHuffmanForest</span></code></a> (the array-backed Rust implementation).
+Kept bit-identical to the original integration; do not “optimize” it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sentences</strong> (<em>sequence</em><em> of </em><em>sequences</em><em> of </em><em>int</em>) – Tokenized location sequences (token ids).</p></li>
+<li><p><strong>timestamps</strong> (<em>sequence</em><em> of </em><em>sequences</em><em> of </em><em>int</em>) – Visited timestamps in seconds, aligned with <code class="docutils literal notranslate"><span class="pre">sentences</span></code>.</p></li>
+<li><p><strong>slice_len</strong> (<em>int</em>) – Length of one time slot in minutes.</p></li>
+<li><p><strong>influ_len</strong> (<em>int</em>) – Influence span in minutes.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.gen_path_pairs">
+<span class="sig-name descname"><span class="pre">gen_path_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sentences</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indi_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_missing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForestReference.gen_path_pairs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.gen_path_pairs" title="Link to this definition">#</a></dt>
+<dd><p>Generate (context, huffman paths, slots, props) pairs with a sliding
+window over every sentence, ported from baseline <code class="docutils literal notranslate"><span class="pre">TaleData</span></code>.</p>
+<p>Each row is <code class="docutils literal notranslate"><span class="pre">[context,</span> <span class="pre">pos_paths,</span> <span class="pre">neg_paths,</span> <span class="pre">slices,</span> <span class="pre">props]</span></code> where
+the path/prop lists are aligned with <code class="docutils literal notranslate"><span class="pre">slices</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">skip_missing</span></code> drops center visits absent from the forest (the
+baseline raises instead); it exists so held-out validation data can
+be evaluated without crashing on unseen (poi, minute) pairs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.lookup">
+<span class="sig-name descname"><span class="pre">lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poi_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minute</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#SliceHuffmanForestReference.lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.lookup" title="Link to this definition">#</a></dt>
+<dd><p>Look up the Huffman paths of a visit in all its time slots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>pos_paths</strong> (<em>List[List[int]]</em>) – For every slot: inner node ids where the huffman code is 1
+(offset-adjusted, global ids starting from 1).</p></li>
+<li><p><strong>neg_paths</strong> (<em>List[List[int]]</em>) – For every slot: inner node ids where the huffman code is 0.</p></li>
+<li><p><strong>slices</strong> (<em>List[int]</em>)</p></li>
+<li><p><strong>props</strong> (<em>List[float]</em>)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.num_slots">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_slots</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.num_slots" title="Link to this definition">#</a></dt>
+<dd><p>max slot index plus one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Number of slot embedding rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2offset">
+<span class="sig-name descname"><span class="pre">slice2offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2offset" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2tree">
+<span class="sig-name descname"><span class="pre">slice2tree</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#trajdl.algorithms.embeddings.tale.HuffmanTree" title="trajdl.algorithms.embeddings.tale.HuffmanTree"><span class="pre">HuffmanTree</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2tree" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2prop">
+<span class="sig-name descname"><span class="pre">visit2prop</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2prop" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2slice">
+<span class="sig-name descname"><span class="pre">visit2slice</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2slice" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.TaleEmbedding">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">TaleEmbedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tokenizer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="trajdl.tokenizers.abstract.html#trajdl.tokenizers.abstract.AbstractTokenizer" title="trajdl.tokenizers.abstract.AbstractTokenizer"><span class="pre">AbstractTokenizer</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">embedding_dim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest"><span class="pre">SliceHuffmanForest</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#TaleEmbedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="trajdl.algorithms.embeddings.base.html#trajdl.algorithms.embeddings.base.BaseTokenEmbeddingLayer" title="trajdl.algorithms.embeddings.base.BaseTokenEmbeddingLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseTokenEmbeddingLayer</span></code></a></p>
+<p>TALE token embedding: a static lookup table for POIs plus the auxiliary
+hierarchical-softmax parameters (inner nodes and time slots) used during
+pre-training.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tokenizer</strong> (<a class="reference internal" href="trajdl.tokenizers.abstract.html#trajdl.tokenizers.abstract.AbstractTokenizer" title="trajdl.tokenizers.abstract.AbstractTokenizer"><em>AbstractTokenizer</em></a>)</p></li>
+<li><p><strong>embedding_dim</strong> (<em>int</em>)</p></li>
+<li><p><strong>forest</strong> (<a class="reference internal" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest" title="trajdl.algorithms.embeddings.tale.SliceHuffmanForest"><em>SliceHuffmanForest</em></a><em>, </em><em>optional</em>) – Built offline (see <code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest</span></code>); required for pre-training.
+Pass <code class="docutils literal notranslate"><span class="pre">None</span></code> for downstream finetune/eval, which only use the static
+<code class="docutils literal notranslate"><span class="pre">token_emb</span></code> lookup — this skips the aux parameters entirely so the
+(potentially large) persisted forest container never needs to be
+loaded.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.TaleEmbedding.compute_pretrain_loss">
+<span class="sig-name descname"><span class="pre">compute_pretrain_loss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Tensor</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tensor</span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#TaleEmbedding.compute_pretrain_loss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.compute_pretrain_loss" title="Link to this definition">#</a></dt>
+<dd><p>Hierarchical softmax loss over (context, slot) rows, ported from
+baseline <code class="docutils literal notranslate"><span class="pre">Tale.forward</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>batch</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>torch.Tensor</em><em>]</em>) – <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pos_u</span></code>: context token ids, shape (B, 2 * window_size)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pos_w</span></code>: path node ids with code=1, padded with 0, (B, L1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">neg_w</span></code>: path node ids with code=0, padded with 0, (B, L2)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pos_s</span></code>: slot indices, shape (B,)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prob</span></code>: slot proportions, shape (B,)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The reduction is a sum over the batch (baseline behavior); the
+learning rate must be tuned accordingly.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.TaleEmbedding.embedding_dim">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">embedding_dim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.embedding_dim" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.TaleEmbedding.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LongTensor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tensor</span></span></span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#TaleEmbedding.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.forward" title="Link to this definition">#</a></dt>
+<dd><p>Downstream usage: static lookup of token embeddings.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="trajdl.algorithms.embeddings.tale.gen_all_slots">
+<span class="sig-prename descclassname"><span class="pre">trajdl.algorithms.embeddings.tale.</span></span><span class="sig-name descname"><span class="pre">gen_all_slots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_slice_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">influence_span_length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/trajdl/algorithms/embeddings/tale.html#gen_all_slots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trajdl.algorithms.embeddings.tale.gen_all_slots" title="Link to this definition">#</a></dt>
+<dd><p>Compute the time slots a visit belongs to and the proportions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>minute</strong> (<em>float</em>) – Timestamp in minute (may exceed one day; it is reduced modulo 24h).</p></li>
+<li><p><strong>time_slice_length</strong> (<em>int</em>) – Length of one slot in minutes.</p></li>
+<li><p><strong>influence_span_length</strong> (<em>int</em>) – Length of the influence span in minutes; 0 means the visit belongs
+to a single slot.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>slices</strong> (<em>List[int]</em>) – Slot indices within a day.</p></li>
+<li><p><strong>props</strong> (<em>List[float]</em>) – Proportions over the slots, summing to 1.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="trajdl.algorithms.embeddings.position.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">trajdl.algorithms.embeddings.position module</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="trajdl.algorithms.embeddings.w2v.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">trajdl.algorithms.embeddings.w2v module</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_ARRAY_MEMBERS"><code class="docutils literal notranslate"><span class="pre">FOREST_ARRAY_MEMBERS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_FORMAT"><code class="docutils literal notranslate"><span class="pre">FOREST_FORMAT</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_SCALAR_MEMBERS"><code class="docutils literal notranslate"><span class="pre">FOREST_SCALAR_MEMBERS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.FOREST_SCHEMA_VERSION"><code class="docutils literal notranslate"><span class="pre">FOREST_SCHEMA_VERSION</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanNode"><code class="docutils literal notranslate"><span class="pre">HuffmanNode</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree"><code class="docutils literal notranslate"><span class="pre">HuffmanTree</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2code"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2code</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2neg"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2neg</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2path"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2path</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.HuffmanTree.id2pos"><code class="docutils literal notranslate"><span class="pre">HuffmanTree.id2pos</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.contains"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.gen_path_pairs"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.gen_path_pairs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.load"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.load()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.lookup"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.lookup()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_neg_path_width"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.max_neg_path_width()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.max_pos_path_width"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.max_pos_path_width()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_inner_nodes"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.num_inner_nodes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.num_slots"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.num_slots</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.save"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.save()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2offset"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.slice2offset</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.slice2tree"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.slice2tree</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2prop"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.visit2prop</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForest.visit2slice"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForest.visit2slice</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.gen_path_pairs"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.gen_path_pairs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.lookup"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.lookup()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.num_slots"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.num_slots</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2offset"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.slice2offset</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.slice2tree"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.slice2tree</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2prop"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.visit2prop</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.SliceHuffmanForestReference.visit2slice"><code class="docutils literal notranslate"><span class="pre">SliceHuffmanForestReference.visit2slice</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.compute_pretrain_loss"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding.compute_pretrain_loss()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.embedding_dim"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding.embedding_dim</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.TaleEmbedding.forward"><code class="docutils literal notranslate"><span class="pre">TaleEmbedding.forward()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trajdl.algorithms.embeddings.tale.gen_all_slots"><code class="docutils literal notranslate"><span class="pre">gen_all_slots()</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,239 @@
+Traceback (most recent call last):
+  File "/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+    executenb(
+  File "/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/nbclient/client.py", line 1323, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaosong/.local/share/uv/python/cpython-3.12.8-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 686, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/chaosong/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import numpy as np
+import polars as pl
+import pyarrow as pa
+import pyarrow.parquet as pq
+from trajdl import CoordinateSystem, LocSeq, Trajectory
+from trajdl.datasets import LocSeqDataset, TrajectoryDataset
+from trajdl.datasets.open_source.conf import (
+    UniteChengduDataset,
+    UniteChengduEmbeddingDataset,
+    UniteXianDataset,
+    UniteXianEmbeddingDataset,
+)
+
+city_datasets = {"chengdu": UniteChengduDataset(), "xian": UniteXianDataset()}
+embedding_datasets = {
+    "chengdu": UniteChengduEmbeddingDataset(),
+    "xian": UniteXianEmbeddingDataset(),
+}
+trips = {
+    city: ds.load(table="trips", return_as="pl").sort(["trip", "seq_i"], maintain_order=True)
+    for city, ds in city_datasets.items()
+}
+trip_info = {city: ds.load(table="trip_info", return_as="pl") for city, ds in city_datasets.items()}
+print({city: (len(trips[city]), len(trip_info[city])) for city in trips})
+trips["chengdu"].head(5)
+------------------
+
+----- stdout -----
+load dataset: unite_chengdu (trips)
+----- stdout -----
+Path '/home/chaosong/.cache/trajdl/dataset/cache_unite_chengdu.parquet' does not exist.
+----- stdout -----
+Path '/home/chaosong/.cache/trajdl/dataset/cache_unite_chengdu.meta.json' does not exist.
+----- stdout -----
+Path '/home/chaosong/.cache/trajdl/dataset/unite_chengdu' does not exist.
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mHTTPError[39m                                 Traceback (most recent call last)
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:403[39m, in [36mhf_raise_for_status[39m[34m(response, endpoint_name)[39m
+[32m    402[39m [38;5;28;01mtry[39;00m:
+[32m--> [39m[32m403[39m     [30;43mresponse[39;49m[30;43m.[39;49m[30;43mraise_for_status[39;49m[30;43m([39;49m[30;43m)[39;49m
+[32m    404[39m [38;5;28;01mexcept[39;00m HTTPError [38;5;28;01mas[39;00m e:
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/requests/models.py:1028[39m, in [36mResponse.raise_for_status[39m[34m(self)[39m
+[32m   1027[39m [38;5;28;01mif[39;00m http_error_msg:
+[32m-> [39m[32m1028[39m     [38;5;28;01mraise[39;00m HTTPError(http_error_msg, response=[38;5;28mself[39m)
+
+[31mHTTPError[39m: 401 Client Error: Unauthorized for url: https://huggingface.co/datasets/Davidham3/UniTE-chengdu/resolve/5d3f46934e88b4d3a67659a0b3dad131d18be910/chengdu.h5
+
+The above exception was the direct cause of the following exception:
+
+[31mRepositoryNotFoundError[39m                   Traceback (most recent call last)
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/python/trajdl/datasets/open_source/conf_base.py:708[39m, in [36mOpenSourceDataset.download[39m[34m(self, source)[39m
+[32m    707[39m [38;5;28;01mtry[39;00m:
+[32m--> [39m[32m708[39m     [30;43mdownload_hub_file[39;49m[30;43m([39;49m[30;43mhub_file[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mresolved[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mpath[39;49m[30;43m)[39;49m
+[32m    709[39m [38;5;28;01mexcept[39;00m [38;5;167;01mImportError[39;00m:
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/python/trajdl/datasets/open_source/hub.py:107[39m, in [36mdownload_hub_file[39m[34m(hub_file, source, target_path)[39m
+[32m    106[39m     hf_hub_download = _import_hf_download()
+[32m--> [39m[32m107[39m     local_path = [30;43mhf_hub_download[39;49m[30;43m([39;49m
+[32m    108[39m [30;43m        [39;49m[30;43mrepo_id[39;49m[30;43m=[39;49m[30;43mhub_file[39;49m[30;43m.[39;49m[30;43mrepo_id[39;49m[30;43m,[39;49m
+[32m    109[39m [30;43m        [39;49m[30;43mfilename[39;49m[30;43m=[39;49m[30;43mhub_file[39;49m[30;43m.[39;49m[30;43mfilename[39;49m[30;43m,[39;49m
+[32m    110[39m [30;43m        [39;49m[30;43mrepo_type[39;49m[30;43m=[39;49m[30;43m_HF_REPO_TYPE[39;49m[30;43m,[39;49m
+[32m    111[39m [30;43m        [39;49m[30;43mrevision[39;49m[30;43m=[39;49m[30;43mhub_file[39;49m[30;43m.[39;49m[30;43mrevision[39;49m[30;43m,[39;49m
+[32m    112[39m [30;43m        [39;49m[30;43mcache_dir[39;49m[30;43m=[39;49m[30;43mHUB_CACHE_DIR[39;49m[30;43m,[39;49m
+[32m    113[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m    114[39m [38;5;28;01melif[39;00m source == MODELSCOPE:
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114[39m, in [36mvalidate_hf_hub_args.<locals>._inner_fn[39m[34m(*args, **kwargs)[39m
+[32m    112[39m     kwargs = smoothly_deprecate_use_auth_token(fn_name=fn.[34m__name__[39m, has_token=has_token, kwargs=kwargs)
+[32m--> [39m[32m114[39m [38;5;28;01mreturn[39;00m [30;43mfn[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1014[39m, in [36mhf_hub_download[39m[34m(repo_id, filename, subfolder, repo_type, revision, library_name, library_version, cache_dir, local_dir, user_agent, force_download, proxies, etag_timeout, token, local_files_only, headers, endpoint, resume_download, force_filename, local_dir_use_symlinks)[39m
+[32m   1013[39m [38;5;28;01melse[39;00m:
+[32m-> [39m[32m1014[39m     [38;5;28;01mreturn[39;00m [30;43m_hf_hub_download_to_cache_dir[39;49m[30;43m([39;49m
+[32m   1015[39m [30;43m        [39;49m[30;43;03m# Destination[39;49;00m
+[32m   1016[39m [30;43m        [39;49m[30;43mcache_dir[39;49m[30;43m=[39;49m[30;43mcache_dir[39;49m[30;43m,[39;49m
+[32m   1017[39m [30;43m        [39;49m[30;43;03m# File info[39;49;00m
+[32m   1018[39m [30;43m        [39;49m[30;43mrepo_id[39;49m[30;43m=[39;49m[30;43mrepo_id[39;49m[30;43m,[39;49m
+[32m   1019[39m [30;43m        [39;49m[30;43mfilename[39;49m[30;43m=[39;49m[30;43mfilename[39;49m[30;43m,[39;49m
+[32m   1020[39m [30;43m        [39;49m[30;43mrepo_type[39;49m[30;43m=[39;49m[30;43mrepo_type[39;49m[30;43m,[39;49m
+[32m   1021[39m [30;43m        [39;49m[30;43mrevision[39;49m[30;43m=[39;49m[30;43mrevision[39;49m[30;43m,[39;49m
+[32m   1022[39m [30;43m        [39;49m[30;43;03m# HTTP info[39;49;00m
+[32m   1023[39m [30;43m        [39;49m[30;43mendpoint[39;49m[30;43m=[39;49m[30;43mendpoint[39;49m[30;43m,[39;49m
+[32m   1024[39m [30;43m        [39;49m[30;43metag_timeout[39;49m[30;43m=[39;49m[30;43metag_timeout[39;49m[30;43m,[39;49m
+[32m   1025[39m [30;43m        [39;49m[30;43mheaders[39;49m[30;43m=[39;49m[30;43mhf_headers[39;49m[30;43m,[39;49m
+[32m   1026[39m [30;43m        [39;49m[30;43mproxies[39;49m[30;43m=[39;49m[30;43mproxies[39;49m[30;43m,[39;49m
+[32m   1027[39m [30;43m        [39;49m[30;43mtoken[39;49m[30;43m=[39;49m[30;43mtoken[39;49m[30;43m,[39;49m
+[32m   1028[39m [30;43m        [39;49m[30;43;03m# Additional options[39;49;00m
+[32m   1029[39m [30;43m        [39;49m[30;43mlocal_files_only[39;49m[30;43m=[39;49m[30;43mlocal_files_only[39;49m[30;43m,[39;49m
+[32m   1030[39m [30;43m        [39;49m[30;43mforce_download[39;49m[30;43m=[39;49m[30;43mforce_download[39;49m[30;43m,[39;49m
+[32m   1031[39m [30;43m    [39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1121[39m, in [36m_hf_hub_download_to_cache_dir[39m[34m(cache_dir, repo_id, filename, repo_type, revision, endpoint, etag_timeout, headers, proxies, token, local_files_only, force_download)[39m
+[32m   1120[39m     [38;5;66;03m# Otherwise, raise appropriate error[39;00m
+[32m-> [39m[32m1121[39m     [30;43m_raise_on_head_call_error[39;49m[30;43m([39;49m[30;43mhead_call_error[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mforce_download[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mlocal_files_only[39;49m[30;43m)[39;49m
+[32m   1123[39m [38;5;66;03m# From now on, etag, commit_hash, url and size are not None.[39;00m
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1662[39m, in [36m_raise_on_head_call_error[39m[34m(head_call_error, force_download, local_files_only)[39m
+[32m   1657[39m [38;5;28;01melif[39;00m [38;5;28misinstance[39m(head_call_error, (RepositoryNotFoundError, GatedRepoError)) [38;5;129;01mor[39;00m (
+[32m   1658[39m     [38;5;28misinstance[39m(head_call_error, HfHubHTTPError) [38;5;129;01mand[39;00m head_call_error.response.status_code == [32m401[39m
+[32m   1659[39m ):
+[32m   1660[39m     [38;5;66;03m# Repo not found or gated => let's raise the actual error[39;00m
+[32m   1661[39m     [38;5;66;03m# Unauthorized => likely a token issue => let's raise the actual error[39;00m
+[32m-> [39m[32m1662[39m     [38;5;28;01mraise[39;00m head_call_error
+[32m   1663[39m [38;5;28;01melse[39;00m:
+[32m   1664[39m     [38;5;66;03m# Otherwise: most likely a connection issue or Hub downtime => let's warn the user[39;00m
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1550[39m, in [36m_get_metadata_or_catch_error[39m[34m(repo_id, filename, repo_type, revision, endpoint, proxies, etag_timeout, headers, token, local_files_only, relative_filename, storage_folder)[39m
+[32m   1549[39m [38;5;28;01mtry[39;00m:
+[32m-> [39m[32m1550[39m     metadata = [30;43mget_hf_file_metadata[39;49m[30;43m([39;49m
+[32m   1551[39m [30;43m        [39;49m[30;43murl[39;49m[30;43m=[39;49m[30;43murl[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mproxies[39;49m[30;43m=[39;49m[30;43mproxies[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mtimeout[39;49m[30;43m=[39;49m[30;43metag_timeout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mheaders[39;49m[30;43m=[39;49m[30;43mheaders[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mtoken[39;49m[30;43m=[39;49m[30;43mtoken[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mendpoint[39;49m[30;43m=[39;49m[30;43mendpoint[39;49m
+[32m   1552[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m   1553[39m [38;5;28;01mexcept[39;00m EntryNotFoundError [38;5;28;01mas[39;00m http_error:
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:114[39m, in [36mvalidate_hf_hub_args.<locals>._inner_fn[39m[34m(*args, **kwargs)[39m
+[32m    112[39m     kwargs = smoothly_deprecate_use_auth_token(fn_name=fn.[34m__name__[39m, has_token=has_token, kwargs=kwargs)
+[32m--> [39m[32m114[39m [38;5;28;01mreturn[39;00m [30;43mfn[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1467[39m, in [36mget_hf_file_metadata[39m[34m(url, token, proxies, timeout, library_name, library_version, user_agent, headers, endpoint)[39m
+[32m   1466[39m [38;5;66;03m# Retrieve metadata[39;00m
+[32m-> [39m[32m1467[39m r = [30;43m_request_wrapper[39;49m[30;43m([39;49m
+[32m   1468[39m [30;43m    [39;49m[30;43mmethod[39;49m[30;43m=[39;49m[30;43m"[39;49m[30;43mHEAD[39;49m[30;43m"[39;49m[30;43m,[39;49m
+[32m   1469[39m [30;43m    [39;49m[30;43murl[39;49m[30;43m=[39;49m[30;43murl[39;49m[30;43m,[39;49m
+[32m   1470[39m [30;43m    [39;49m[30;43mheaders[39;49m[30;43m=[39;49m[30;43mhf_headers[39;49m[30;43m,[39;49m
+[32m   1471[39m [30;43m    [39;49m[30;43mallow_redirects[39;49m[30;43m=[39;49m[30;43;01mFalse[39;49;00m[30;43m,[39;49m
+[32m   1472[39m [30;43m    [39;49m[30;43mfollow_relative_redirects[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m
+[32m   1473[39m [30;43m    [39;49m[30;43mproxies[39;49m[30;43m=[39;49m[30;43mproxies[39;49m[30;43m,[39;49m
+[32m   1474[39m [30;43m    [39;49m[30;43mtimeout[39;49m[30;43m=[39;49m[30;43mtimeout[39;49m[30;43m,[39;49m
+[32m   1475[39m [30;43m[39;49m[30;43m)[39;49m
+[32m   1476[39m hf_raise_for_status(r)
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:283[39m, in [36m_request_wrapper[39m[34m(method, url, follow_relative_redirects, **params)[39m
+[32m    282[39m [38;5;28;01mif[39;00m follow_relative_redirects:
+[32m--> [39m[32m283[39m     response = [30;43m_request_wrapper[39;49m[30;43m([39;49m
+[32m    284[39m [30;43m        [39;49m[30;43mmethod[39;49m[30;43m=[39;49m[30;43mmethod[39;49m[30;43m,[39;49m
+[32m    285[39m [30;43m        [39;49m[30;43murl[39;49m[30;43m=[39;49m[30;43murl[39;49m[30;43m,[39;49m
+[32m    286[39m [30;43m        [39;49m[30;43mfollow_relative_redirects[39;49m[30;43m=[39;49m[30;43;01mFalse[39;49;00m[30;43m,[39;49m
+[32m    287[39m [30;43m        [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mparams[39;49m[30;43m,[39;49m
+[32m    288[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m    290[39m     [38;5;66;03m# If redirection, we redirect only relative paths.[39;00m
+[32m    291[39m     [38;5;66;03m# This is useful in case of a renamed repository.[39;00m
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:307[39m, in [36m_request_wrapper[39m[34m(method, url, follow_relative_redirects, **params)[39m
+[32m    306[39m response = http_backoff(method=method, url=url, **params)
+[32m--> [39m[32m307[39m [30;43mhf_raise_for_status[39;49m[30;43m([39;49m[30;43mresponse[39;49m[30;43m)[39;49m
+[32m    308[39m [38;5;28;01mreturn[39;00m response
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:453[39m, in [36mhf_raise_for_status[39m[34m(response, endpoint_name)[39m
+[32m    444[39m     message = (
+[32m    445[39m         [33mf[39m[33m"[39m[38;5;132;01m{[39;00mresponse.status_code[38;5;132;01m}[39;00m[33m Client Error.[39m[33m"[39m
+[32m    446[39m         + [33m"[39m[38;5;130;01m\n[39;00m[38;5;130;01m\n[39;00m[33m"[39m
+[32m   (...)[39m[32m    451[39m         [33m"[39m[33m https://huggingface.co/docs/huggingface_hub/authentication[39m[33m"[39m
+[32m    452[39m     )
+[32m--> [39m[32m453[39m     [38;5;28;01mraise[39;00m _format(RepositoryNotFoundError, message, response) [38;5;28;01mfrom[39;00m[38;5;250m [39m[34;01me[39;00m
+[32m    455[39m [38;5;28;01melif[39;00m response.status_code == [32m400[39m:
+
+[31mRepositoryNotFoundError[39m: 401 Client Error. (Request ID: Root=1-6b197042-6613516560237c5e3b5335de;fb7e9fd8-34aa-417c-a5b9-8b361a74e852)
+
+Repository Not Found for url: https://huggingface.co/datasets/Davidham3/UniTE-chengdu/resolve/5d3f46934e88b4d3a67659a0b3dad131d18be910/chengdu.h5.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated. For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+OAuth token has expired: "exp" claim timestamp check failed
+
+The above exception was the direct cause of the following exception:
+
+[31mRuntimeError[39m                              Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 19[39m
+[32m     15[39m embedding_datasets = {
+[32m     16[39m     [33m"chengdu"[39m: UniteChengduEmbeddingDataset(),
+[32m     17[39m     [33m"xian"[39m: UniteXianEmbeddingDataset(),
+[32m     18[39m }
+[32m---> [39m[32m19[39m trips = {
+[32m     20[39m     city: ds.load(table=[33m"trips"[39m, return_as=[33m"pl"[39m).sort([[33m"trip"[39m, [33m"seq_i"[39m], maintain_order=[38;5;28;01mTrue[39;00m)
+[32m     21[39m     [38;5;28;01mfor[39;00m city, ds [38;5;28;01min[39;00m city_datasets.items()
+[32m     22[39m }
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/python/trajdl/datasets/open_source/conf_base.py:832[39m, in [36mOpenSourceDataset.load[39m[34m(self, return_as, table, original_dataset_path, unsafe, source, n_rows)[39m
+[32m    830[39m     [38;5;28;01mif[39;00m unsafe [38;5;129;01mor[39;00m truncated [38;5;129;01mor[39;00m [38;5;28mself[39m._validate_table(name, table):
+[32m    831[39m         [38;5;28;01mreturn[39;00m [38;5;28mself[39m.load_cache(table, return_as=return_as)
+[32m--> [39m[32m832[39m [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_rebuild_and_load[39;49m[30;43m([39;49m
+[32m    833[39m [30;43m    [39;49m[30;43mname[39;49m[30;43m,[39;49m
+[32m    834[39m [30;43m    [39;49m[30;43mtpath[39;49m[30;43m,[39;49m
+[32m    835[39m [30;43m    [39;49m[30;43mn_rows[39;49m[30;43m,[39;49m
+[32m    836[39m [30;43m    [39;49m[30;43mreturn_as[39;49m[30;43m=[39;49m[30;43mreturn_as[39;49m[30;43m,[39;49m
+[32m    837[39m [30;43m    [39;49m[30;43moriginal_dataset_path[39;49m[30;43m=[39;49m[30;43moriginal_dataset_path[39;49m[30;43m,[39;49m
+[32m    838[39m [30;43m    [39;49m[30;43msource[39;49m[30;43m=[39;49m[30;43msource[39;49m[30;43m,[39;49m
+[32m    839[39m [30;43m[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/python/trajdl/datasets/open_source/conf_base.py:879[39m, in [36mOpenSourceDataset._rebuild_and_load[39m[34m(self, name, tpath, n_rows, return_as, original_dataset_path, source)[39m
+[32m    876[39m     need_download = [38;5;28;01mFalse[39;00m
+[32m    878[39m [38;5;28;01mif[39;00m need_download:
+[32m--> [39m[32m879[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43mdownload[39;49m[30;43m([39;49m[30;43msource[39;49m[30;43m=[39;49m[30;43msource[39;49m[30;43m)[39;49m
+[32m    881[39m [38;5;28mself[39m.cache()
+[32m    882[39m table, _ = _read_parquet_table(tpath, n_rows)
+
+[36mFile [39m[32m~/Documents/coder_projects/trajdl_workspace/TrajDL/python/trajdl/datasets/open_source/conf_base.py:714[39m, in [36mOpenSourceDataset.download[39m[34m(self, source)[39m
+[32m    712[39m [38;5;28;01mexcept[39;00m [38;5;167;01mException[39;00m [38;5;28;01mas[39;00m e:
+[32m    713[39m     remove_path([38;5;28mself[39m.path)
+[32m--> [39m[32m714[39m     [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[32m    715[39m         build_download_error_message(
+[32m    716[39m             resolved, hub_file, [38;5;28mself[39m.sha256_original, error=e
+[32m    717[39m         )
+[32m    718[39m     ) [38;5;28;01mfrom[39;00m[38;5;250m [39m[34;01me[39;00m
+[32m    720[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m [38;5;28mself[39m.check_original_dataset([38;5;28mself[39m.path):
+[32m    721[39m     hasher = Hasher(hasher_type=[33m"[39m[33msha256[39m[33m"[39m)
+
+[31mRuntimeError[39m: Dataset download failed from huggingface.
+- repo: Davidham3/UniTE-chengdu@5d3f46934e88b4d3a67659a0b3dad131d18be910
+- file: chengdu.h5
+- expected sha256: 591b27e3a480a5b9346c7bfe0a3240d9ac944bdf1909ce520bb69e15fcfa219e, got: unavailable (401 Client Error. (Request ID: Root=1-6b197042-6613516560237c5e3b5335de;fb7e9fd8-34aa-417c-a5b9-8b361a74e852)
+
+Repository Not Found for url: https://huggingface.co/datasets/Davidham3/UniTE-chengdu/resolve/5d3f46934e88b4d3a67659a0b3dad131d18be910/chengdu.h5.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated. For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+OAuth token has expired: "exp" claim timestamp check failed)
+Hint: behind a network firewall export TRAJDL_DATASET_SOURCE=modelscope (reachable from the domestic ModelScope mirror), or set HF_ENDPOINT=https://hf-mirror.com to use the HuggingFace mirror, or load offline via dataset.load(original_dataset_path=...). 
+

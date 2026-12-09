@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>T2VEC &#8212; TrajDL 0.1.0 documentation</title>
+    <title>T2VEC &#8212; TrajDL 0.2.0a1 documentation</title>
   
   
   
@@ -30,9 +30,9 @@
   <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -42,15 +42,15 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'available_algorithms/t2vec';</script>
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -177,10 +177,12 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/data_manipulation.html">Data Manipulation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tools/grid.html">Grid System</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="../tools/tokenizer.html">Tokenizer</a></li>
 </ul>
 </details></li>
@@ -190,8 +192,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../training/lightning_cli.html">LightningCLI</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../advanced/arrow.html">BaseArrowDataSet</a></li>
+
 </ul>
 </details></li>
 </ul>
@@ -201,53 +212,127 @@
 <li class="toctree-l2"><a class="reference internal" href="tuler.html">TULER</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deepmove.html">DeepMove</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unitraj.html">UniTraj</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Hands-on Example</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../examples/t2vec_example.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/gmvsae_example.html">GMVSAE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/transfertraj_example.html">TransferTraj</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/changelog.html">ChangeLog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supplementary/references.html">Scientific Articles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
@@ -255,37 +340,69 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.locseq.html">trajdl.datasets.base.locseq module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.traj.html">trajdl.datasets.base.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.hier.html">trajdl.datasets.modules.hier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.session.html">trajdl.datasets.sampler.session module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.base.html">trajdl.grid.base module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -294,22 +411,38 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
 </ul>
 </details></li>
 </ul>
@@ -457,7 +590,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -481,7 +614,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -504,16 +637,16 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">摘要</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">预备知识</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">T2VEC算法</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">定义</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">方法建模</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">优化函数</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">正负样本标签采样</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preliminaries">Preliminaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-t2vec-algorithm">The T2VEC Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#definitions">Definitions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-modeling">Method modeling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loss-functions">Loss functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#positive-negative-label-sampling">Positive/negative label sampling</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">代码示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">Code Example</a></li>
 </ul>
             </nav>
         </div>
@@ -527,189 +660,189 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="t2vec">
 <h1>T2VEC<a class="headerlink" href="#t2vec" title="Link to this heading">#</a></h1>
-<p><a class="reference external" href="https://kaiqizhao.github.io/icde18-camera-ready.pdf">[ICDE2018]Deep representation learning for trajectory similarity computation</a></p>
-<section id="id1">
-<h2>1.&nbsp;&nbsp;摘要<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>计算<em>轨迹相似度</em>（trajectory similarity）是轨迹序列领域中的一项重要任务。传统算法一般是基于<em>动态规划</em>（dynamic programming）算法，这些方法存在如下三个主要的缺点：</p>
+<p>Deep representation learning for trajectory similarity computation (ICDE 2018, the original paper PDF link is no longer valid)</p>
+<section id="abstract">
+<h2>1.&nbsp;&nbsp;Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>Computing <em>trajectory similarity</em> is an important task in the trajectory-sequence domain. Traditional algorithms are mostly based on <em>dynamic programming</em>, which suffers from the following main drawbacks:</p>
 <ol class="arabic simple">
-<li><p>时间复杂度<span class="math notranslate nohighlight">\(O(n^2)\)</span></p></li>
-<li><p>针对<em>非均匀</em>（non-uniformity）、<em>低采样率</em>（low sampling rate）以及<em>带噪声</em>（noisy）的轨迹序列效果不佳</p></li>
+<li><p>time complexity <span class="math notranslate nohighlight">\(O(n^2)\)</span></p></li>
+<li><p>poor performance on <em>non-uniform</em>, <em>low-sampling-rate</em>, and <em>noisy</em> trajectory sequences</p></li>
 </ol>
-<p>因此，作者提出了基于seq2seq模型的深度学习方法<strong>T2VEC</strong>（<strong>t</strong>rajectory <strong>to</strong> <strong>v</strong>ector），旨在学习高质量的<em>轨迹嵌入表示</em>（trajectory embedding）以应对上述难点。该篇论文有如下贡献：</p>
+<p>The authors therefore propose <strong>T2VEC</strong> (<strong>t</strong>rajectory <strong>to</strong> <strong>v</strong>ector), a deep-learning method built on the seq2seq model, aiming to learn high-quality <em>trajectory embeddings</em> that address the above difficulties. The paper’s contributions:</p>
 <ol class="arabic simple">
-<li><p>在没有样本标签的情况下，通过序列样本增强的方式来构建学习样本。</p></li>
-<li><p>基于空间近邻的先验，对<em>噪声对比估计损失</em>（noise contrastive estimation）的正标签采样进行改进，提出了<em>空间近邻感知损失</em>（spatial proximity aware loss）</p></li>
+<li><p>Without sample labels, construct learning samples through sequence-sample augmentation.</p></li>
+<li><p>Improve the positive-label sampling of the <em>noise contrastive estimation</em> loss using the spatial-proximity prior, proposing the <em>spatial proximity aware loss</em>.</p></li>
 </ol>
-<p>通过以上的方式，T2VEC能够更好的表征轨迹序列中位置距离相关的信息。</p>
+<p>In this way, T2VEC better represents the distance-related information of locations in trajectory sequences.</p>
 </section>
-<section id="id2">
-<h2>2.&nbsp;&nbsp;预备知识<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>seq2seq模型的结构如<a class="reference internal" href="#seq2seq-arch">图1</a>，输入是token序列 <span class="math notranslate nohighlight">\(\mathrm{x}\)</span>，输出是token序列 <span class="math notranslate nohighlight">\(\mathrm{y}\)</span>:</p>
+<section id="preliminaries">
+<h2>2.&nbsp;&nbsp;Preliminaries<a class="headerlink" href="#preliminaries" title="Link to this heading">#</a></h2>
+<p>The seq2seq model structure is shown in <a class="reference internal" href="#seq2seq-arch">Figure 1</a>; the input is a token sequence <span class="math notranslate nohighlight">\(\mathrm{x}\)</span> and the output is a token sequence <span class="math notranslate nohighlight">\(\mathrm{y}\)</span>:</p>
 <figure class="align-center" id="seq2seq-arch">
-<a class="reference internal image-reference" href="../_images/t2vec_seq2seq_model.jpg"><img alt="seq2seq模型结构" src="../_images/t2vec_seq2seq_model.jpg" style="width: 600px;" />
+<a class="reference internal image-reference" href="../_images/t2vec_seq2seq_model.jpg"><img alt="seq2seq model structure" src="../_images/t2vec_seq2seq_model.jpg" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-text">图1. seq2seq模型结构（图源：<a class="reference external" href="https://kaiqizhao.github.io/icde18-camera-ready.pdf">T2VEC</a>）</span><a class="headerlink" href="#seq2seq-arch" title="Link to this image">#</a></p>
+<p><span class="caption-text">Figure 1. seq2seq model structure (source: T2VEC paper, original PDF link no longer valid)</span><a class="headerlink" href="#seq2seq-arch" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>根据seq2seq模型的链式法则，可得到如下公式:</p>
+<p>From the chain rule of the seq2seq model we obtain:</p>
 <div class="math notranslate nohighlight" id="equation-chain-rule-1">
 <span class="eqno">(1)<a class="headerlink" href="#equation-chain-rule-1" title="Link to this equation">#</a></span>\[
 \mathbb{P}(y_1,...,y_{|y|} \vert x_1,...,x_{|x|}) = \mathbb{P}(y_1 \vert x) \prod_{t=2}^{|y|} \mathbb{P}(y_t \vert y_{1:t-1},x)
 \]</div>
-<p>输入的轨迹序列<span class="math notranslate nohighlight">\(\mathrm{x}\)</span>经过<em>编码器</em>（encoder）输出为固定维度（如<span class="math notranslate nohighlight">\(d=512\)</span>）的向量表示<span class="math notranslate nohighlight">\(v\)</span>，在RNN系列的模型中即为编码器最后一个<em>单元</em>（unit）输出隐藏状态（hidden state），所以<a class="reference internal" href="#equation-chain-rule-1">(1)</a> 可以简化成如下:</p>
+<p>The input trajectory sequence <span class="math notranslate nohighlight">\(\mathrm{x}\)</span> passes through the <em>encoder</em> and outputs a fixed-dimension (e.g. <span class="math notranslate nohighlight">\(d=512\)</span>) vector representation <span class="math notranslate nohighlight">\(v\)</span>; in RNN-family models this is the hidden state output by the encoder’s last <em>unit</em>, so <a class="reference internal" href="#equation-chain-rule-1">(1)</a> simplifies to:</p>
 <div class="math notranslate nohighlight" id="equation-chain-rule-2">
 <span class="eqno">(2)<a class="headerlink" href="#equation-chain-rule-2" title="Link to this equation">#</a></span>\[
   \mathbb{P}(y_t \vert y_{1:t-1}, x) = \mathbb{P}(y_t \vert y_{1:t-1}, v)
 \]</div>
-<p><em>解码器</em>（decoder）在每一个时间<span class="math notranslate nohighlight">\(t\)</span>上都会将<span class="math notranslate nohighlight">\(v\)</span>和<span class="math notranslate nohighlight">\(y_{1:t-1}\)</span>解码成隐状态<span class="math notranslate nohighlight">\(h_{t}\)</span>:</p>
+<p>The <em>decoder</em> turns <span class="math notranslate nohighlight">\(v\)</span> and <span class="math notranslate nohighlight">\(y_{1:t-1}\)</span> into the hidden state <span class="math notranslate nohighlight">\(h_{t}\)</span> at every time step <span class="math notranslate nohighlight">\(t\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-decoding">
 <span class="eqno">(3)<a class="headerlink" href="#equation-decoding" title="Link to this equation">#</a></span>\[\begin{split}
   h_t = f_{dec}(v, y_{1:t-1}) = \begin{cases} f_{dec}(v, EOS) &amp; t=1 \\ f_{dec}(h_{t-1}, y_{t-1}) &amp;  t &gt;= 2, \end{cases}
 \end{split}\]</div>
-<p>所以，<span class="math notranslate nohighlight">\(\mathbb{P}(y_t \vert y_{1:t-1}, v)\)</span>可以被建模成:</p>
+<p>So <span class="math notranslate nohighlight">\(\mathbb{P}(y_t \vert y_{1:t-1}, v)\)</span> can be modeled as:</p>
 <div class="math notranslate nohighlight" id="equation-post-prob">
 <span class="eqno">(4)<a class="headerlink" href="#equation-post-prob" title="Link to this equation">#</a></span>\[
   \mathbb{P}(y_t=u \vert y_{1:t-1}, v) = \mathbb{P}(y_t=u|h_t)=\frac{\exp(W_u^Th_t)}{\sum_{v \in V}\exp(W_v^Th_t)}
 \]</div>
-<p><span class="math notranslate nohighlight">\(W^T\)</span>是从<em>隐状态空间</em>（hidden state space）映射到<em>词表</em>（vocabulary）的映射矩阵，<span class="math notranslate nohighlight">\(u\)</span>表示词表中的一个候选元素，<span class="math notranslate nohighlight">\(W_u^T\)</span>定义为该映射矩阵的第<span class="math notranslate nohighlight">\(u\)</span>行，<span class="math notranslate nohighlight">\(V\)</span>表示字典空间的大小。</p>
-<p>综合上述公式<a class="reference internal" href="#equation-chain-rule-1">(1)</a><a class="reference internal" href="#equation-chain-rule-2">(2)</a><a class="reference internal" href="#equation-decoding">(3)</a><a class="reference internal" href="#equation-post-prob">(4)</a>，显然，从输入<span class="math notranslate nohighlight">\(\mathrm{x}\)</span>经过seq2seq模型获得输出<span class="math notranslate nohighlight">\(\mathrm{y}\)</span>，在有监督学习的范式下，模型训练可以使用交叉熵损失。</p>
+<p><span class="math notranslate nohighlight">\(W^T\)</span> is the mapping matrix from the <em>hidden state space</em> to the <em>vocabulary</em>, <span class="math notranslate nohighlight">\(u\)</span> is a candidate element of the vocabulary, <span class="math notranslate nohighlight">\(W_u^T\)</span> is row <span class="math notranslate nohighlight">\(u\)</span> of that matrix, and <span class="math notranslate nohighlight">\(V\)</span> denotes the size of the dictionary space.</p>
+<p>Combining Eqs. <a class="reference internal" href="#equation-chain-rule-1">(1)</a>, <a class="reference internal" href="#equation-chain-rule-2">(2)</a>, <a class="reference internal" href="#equation-decoding">(3)</a> and <a class="reference internal" href="#equation-post-prob">(4)</a>: obtaining the output <span class="math notranslate nohighlight">\(\mathrm{y}\)</span> from the input <span class="math notranslate nohighlight">\(\mathrm{x}\)</span> through the seq2seq model, the model can be trained with the cross-entropy loss under the supervised-learning paradigm.</p>
 </section>
-<section id="id3">
-<h2>3.&nbsp;&nbsp;T2VEC算法<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<section id="id4">
-<h3>3.1.&nbsp;&nbsp;定义<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<p>在进行方法建模之前，先来做如下定义：</p>
+<section id="the-t2vec-algorithm">
+<h2>3.&nbsp;&nbsp;The T2VEC Algorithm<a class="headerlink" href="#the-t2vec-algorithm" title="Link to this heading">#</a></h2>
+<section id="definitions">
+<h3>3.1.&nbsp;&nbsp;Definitions<a class="headerlink" href="#definitions" title="Link to this heading">#</a></h3>
+<p>Before the method modeling, we define:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(T\)</span>：<em>轨迹序列</em>（trajectory sequence），真实世界中采集到的离散轨迹点序列。</p></li>
-<li><p><span class="math notranslate nohighlight">\(R\)</span>：<em>隐藏路径</em>（underlying route），<em>隐藏状态空间</em>（hidden state space）中的连续分布，从该分布中采样可以得到一条真实世界中的离散轨迹序列。该分布无直接的解析解（即我们无法写出该分布的数学公式），我们仅能够观测到该分布在真实世界中的采样——轨迹序列的集合。</p></li>
-<li><p><span class="math notranslate nohighlight">\(P_\theta(T|R)\)</span>：先验分布，直接对该分布采样即可获得隐藏路径<span class="math notranslate nohighlight">\(R\)</span>的一条轨迹序列样本<span class="math notranslate nohighlight">\(T\)</span></p></li>
-<li><p><span class="math notranslate nohighlight">\(Q_\phi(R|T)\)</span>：后验分布，该分布基于轨迹序列样本<span class="math notranslate nohighlight">\(T\)</span>来推理该样本在隐藏状态空间中的分布<span class="math notranslate nohighlight">\(R\)</span>，该分布也没有解析解。</p></li>
+<li><p><span class="math notranslate nohighlight">\(T\)</span>: a <em>trajectory sequence</em>, a sequence of discrete trajectory points collected in the real world.</p></li>
+<li><p><span class="math notranslate nohighlight">\(R\)</span>: the <em>underlying route</em>, a continuous distribution in the <em>hidden state space</em>; sampling from this distribution yields a discrete trajectory sequence in the real world. The distribution has no direct closed form (we cannot write its mathematical formula); we can only observe its real-world samples — the set of trajectory sequences.</p></li>
+<li><p><span class="math notranslate nohighlight">\(P_\theta(T|R)\)</span>: the prior distribution; sampling it directly yields a trajectory-sequence sample <span class="math notranslate nohighlight">\(T\)</span> of the underlying route <span class="math notranslate nohighlight">\(R\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(Q_\phi(R|T)\)</span>: the posterior distribution, which infers from a trajectory-sequence sample <span class="math notranslate nohighlight">\(T\)</span> the distribution <span class="math notranslate nohighlight">\(R\)</span> in the hidden state space; this distribution also has no closed form.</p></li>
 </ul>
 <figure class="align-center" id="latent-model">
-<a class="reference internal image-reference" href="../_images/latent_space.svg"><img alt="隐藏路径建模" src="../_images/latent_space.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../_images/latent_space.svg"><img alt="Underlying-route modeling" src="../_images/latent_space.svg" style="width: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-text">图2. 隐藏状态空间建模</span><a class="headerlink" href="#latent-model" title="Link to this image">#</a></p>
+<p><span class="caption-text">Figure 2. Hidden state space modeling</span><a class="headerlink" href="#latent-model" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>此类建模方式已经是深度学习较为常用的建模方法，如果需要更进一步的了解，可以参见<a class="reference external" href="https://arxiv.org/pdf/1312.6114">Auto-Encoding Variational Bayes</a>。</p>
+<p>This style of modeling is already common in deep learning; for a deeper understanding see <a class="reference external" href="https://arxiv.org/pdf/1312.6114">Auto-Encoding Variational Bayes</a>.</p>
 </div>
-<p>在上面的定义中，认为<span class="math notranslate nohighlight">\(R\)</span>是<span class="math notranslate nohighlight">\(T\)</span>在连续的向量空间中的压缩表示，如果能够有一个模型能够对这个隐藏状态分布有较好的建模，那么<span class="math notranslate nohighlight">\(R\)</span>就是<span class="math notranslate nohighlight">\(T\)</span>较好的<em>向量表征</em>（vector representation）。假如这个模型已经得到了，那么输出轨迹<span class="math notranslate nohighlight">\(T\)</span>就可以拿到<span class="math notranslate nohighlight">\(T\)</span>对应的向量表示<span class="math notranslate nohighlight">\(R\)</span>。</p>
-<p>对于此类轨迹序列相关的表征问题，很容易想到使用RNN系列的模型，但此处的关键是如何进行模型的训练。</p>
+<p>In the definitions above, <span class="math notranslate nohighlight">\(R\)</span> is regarded as the compressed representation of <span class="math notranslate nohighlight">\(T\)</span> in a continuous vector space: if a model can capture this hidden state distribution well, <span class="math notranslate nohighlight">\(R\)</span> is a good <em>vector representation</em> of <span class="math notranslate nohighlight">\(T\)</span>. Given such a model, feeding in trajectory <span class="math notranslate nohighlight">\(T\)</span> yields <span class="math notranslate nohighlight">\(T\)</span>’s vector representation <span class="math notranslate nohighlight">\(R\)</span>.</p>
+<p>For this kind of trajectory-sequence representation problem, RNN-family models come immediately to mind; the crux is how to train the model.</p>
 </section>
-<section id="id5">
-<h3>3.2.&nbsp;&nbsp;方法建模<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<p>T2VEC算法的目标是给定轨迹<span class="math notranslate nohighlight">\(T\)</span>，能够通过模型生成其在隐藏状态空间中的向量表示，即隐藏路径<span class="math notranslate nohighlight">\(R\)</span>，用如下公式来进行描述：</p>
+<section id="method-modeling">
+<h3>3.2.&nbsp;&nbsp;Method modeling<a class="headerlink" href="#method-modeling" title="Link to this heading">#</a></h3>
+<p>T2VEC’s goal is: given trajectory <span class="math notranslate nohighlight">\(T\)</span>, generate its vector representation in the hidden state space — the underlying route <span class="math notranslate nohighlight">\(R\)</span> — described as:</p>
 <div class="math notranslate nohighlight" id="equation-max-post-prob">
 <span class="eqno">(5)<a class="headerlink" href="#equation-max-post-prob" title="Link to this equation">#</a></span>\[
 \mathcal{L} = \max\mathbb{P}(R|T)
 \]</div>
-<p>在上文的定义中已经提及，<span class="math notranslate nohighlight">\(T\)</span>是真实世界中的轨迹序列点而<span class="math notranslate nohighlight">\(R\)</span>是建模过程中假设出来的隐藏状态变量，并不是真实能够观测到的，也很难直接获得<span class="math notranslate nohighlight">\(R\)</span>分布的解析解。换言之，我们无法通过一个参数已知的数学公式或模型直接计算出给定<span class="math notranslate nohighlight">\(T\)</span>条件下的<span class="math notranslate nohighlight">\(R\)</span>的值。</p>
-<p>所以在T2VEC中又作如下建模：假设某路径<span class="math notranslate nohighlight">\(R\)</span>有两条能够观测到的轨迹序列分别是<span class="math notranslate nohighlight">\(T_a\)</span>和<span class="math notranslate nohighlight">\(T_b\)</span>（<span class="math notranslate nohighlight">\(R\)</span>是连续空间中的分布，可以有很多采样的轨迹序列样本）。这两条轨迹序列都是非均匀的（因为真实的轨迹序列是非均匀的），但是<span class="math notranslate nohighlight">\(T_a\)</span>以低采样率采样而<span class="math notranslate nohighlight">\(T_b\)</span>是以高采样率采样。因此，我们认为相比于<span class="math notranslate nohighlight">\(T_a\)</span>，<span class="math notranslate nohighlight">\(T_b\)</span>更接近<span class="math notranslate nohighlight">\(R\)</span>，所以可得如下关系:</p>
+<p>As noted in the definitions, <span class="math notranslate nohighlight">\(T\)</span> is a real-world trajectory-sequence point set while <span class="math notranslate nohighlight">\(R\)</span> is a hidden state variable assumed during modeling — never directly observed, and a closed form of its distribution is hard to obtain. In other words, we cannot compute the value of <span class="math notranslate nohighlight">\(R\)</span> given <span class="math notranslate nohighlight">\(T\)</span> directly from any mathematical formula or model with known parameters.</p>
+<p>T2VEC therefore models as follows: suppose a route <span class="math notranslate nohighlight">\(R\)</span> has two observable trajectory sequences <span class="math notranslate nohighlight">\(T_a\)</span> and <span class="math notranslate nohighlight">\(T_b\)</span> (<span class="math notranslate nohighlight">\(R\)</span> is a distribution in a continuous space and can have many sampled trajectory-sequence samples). Both sequences are non-uniform (real trajectory sequences are non-uniform), but <span class="math notranslate nohighlight">\(T_a\)</span> is sampled at a low rate while <span class="math notranslate nohighlight">\(T_b\)</span> at a high rate. We then regard <span class="math notranslate nohighlight">\(T_b\)</span> as closer to <span class="math notranslate nohighlight">\(R\)</span> than <span class="math notranslate nohighlight">\(T_a\)</span>, giving the relation:</p>
 <div class="math notranslate nohighlight" id="equation-sim-by-sampling">
 <span class="eqno">(6)<a class="headerlink" href="#equation-sim-by-sampling" title="Link to this equation">#</a></span>\[
   \max \mathbb{P}(R|T_a) \approx \max \mathbb{P}(T_b|T_a)
 \]</div>
-<p>注意，因为<span class="math notranslate nohighlight">\(R\)</span>是隐藏变量，分布无从得知，所以也无法直接从<span class="math notranslate nohighlight">\(R\)</span>采样获得到<span class="math notranslate nohighlight">\((T_a, T_b)\)</span>这样的观测样本组合，我们也没有“标签”来得知两条序列是否由同一个分布产生的。所以在这里，作者使用了如下的巧妙方式来构建了样本组合<span class="math notranslate nohighlight">\((T_a, T_b)\)</span>:</p>
+<p>Note that because <span class="math notranslate nohighlight">\(R\)</span> is a hidden variable whose distribution is unknown, we cannot sample <span class="math notranslate nohighlight">\(R\)</span> to obtain observation pairs <span class="math notranslate nohighlight">\((T_a, T_b)\)</span>, and we have no “labels” telling whether two sequences were generated by the same distribution. The authors therefore construct the sample pairs <span class="math notranslate nohighlight">\((T_a, T_b)\)</span> with the following clever device:</p>
 <ul class="simple">
-<li><p>在真实数据集中随机采样一条轨迹序列<span class="math notranslate nohighlight">\(T_{original}\)</span>，然后以采样率<span class="math notranslate nohighlight">\(r_a\)</span>从<span class="math notranslate nohighlight">\(T_{original}\)</span>随机采样一条序列<span class="math notranslate nohighlight">\(T_a\)</span>，以采样率<span class="math notranslate nohighlight">\(r_b\)</span>从<span class="math notranslate nohighlight">\(T_{original}\)</span>随机采样一条序列<span class="math notranslate nohighlight">\(T_b\)</span>，其中<span class="math notranslate nohighlight">\(r_b &gt; r_a\)</span>，此时，就获得了一对来源于同一个路径<span class="math notranslate nohighlight">\(R\)</span>的观测样本组合<span class="math notranslate nohighlight">\((T_a, T_b)\)</span>（基于上文假设的条件下）。</p></li>
+<li><p>Randomly sample a trajectory sequence <span class="math notranslate nohighlight">\(T_{original}\)</span> from the real dataset, then randomly sample a sequence <span class="math notranslate nohighlight">\(T_a\)</span> from <span class="math notranslate nohighlight">\(T_{original}\)</span> at rate <span class="math notranslate nohighlight">\(r_a\)</span> and a sequence <span class="math notranslate nohighlight">\(T_b\)</span> from <span class="math notranslate nohighlight">\(T_{original}\)</span> at rate <span class="math notranslate nohighlight">\(r_b\)</span>, with <span class="math notranslate nohighlight">\(r_b &gt; r_a\)</span>; this yields an observation pair <span class="math notranslate nohighlight">\((T_a, T_b)\)</span> originating from the same route <span class="math notranslate nohighlight">\(R\)</span> (under the assumptions above).</p></li>
 </ul>
-<p>通过这种方式，就解决了计算<span class="math notranslate nohighlight">\(\max\mathbb{P}(R|T)\)</span>时的标签问题。在seq2seq<em>编码器-解码器</em>（encoder-decoder）架构中, 输入是<span class="math notranslate nohighlight">\(T_a\)</span>，标签是<span class="math notranslate nohighlight">\(T_b\)</span>，使用编码器将<span class="math notranslate nohighlight">\(T_a\)</span>编码成高维的向量表示<span class="math notranslate nohighlight">\(v\)</span>，此时<span class="math notranslate nohighlight">\(v\)</span>即为上文方法建模中的隐藏路径<span class="math notranslate nohighlight">\(R\)</span>的向量表示，再通过解码器逐步解码生成<span class="math notranslate nohighlight">\(\tilde{T}_b\)</span>。</p>
-<p>模型训练之后，如果<span class="math notranslate nohighlight">\(\tilde{T}_b\)</span>和<span class="math notranslate nohighlight">\(T_b\)</span>足够接近（比如在最小均方误差或交叉熵损失的衡量指标下），那么说明模型很好的捕获了轨迹序列<span class="math notranslate nohighlight">\(T\)</span>的向量特征<span class="math notranslate nohighlight">\(v\)</span>。</p>
-<p>更近一步的，为了使得模型学习到的特征对数据中的噪声更加的鲁棒，在构建样本的时候针对样本进行了不同程度上的<em>扭曲</em>(distortion，在这里表现为添加噪声)，如下:</p>
+<p>This resolves the label problem in computing <span class="math notranslate nohighlight">\(\max\mathbb{P}(R|T)\)</span>. In the seq2seq <em>encoder-decoder</em> architecture, the input is <span class="math notranslate nohighlight">\(T_a\)</span>, the label is <span class="math notranslate nohighlight">\(T_b\)</span>; the encoder turns <span class="math notranslate nohighlight">\(T_a\)</span> into a high-dimensional vector representation <span class="math notranslate nohighlight">\(v\)</span> — precisely the vector representation of the hidden route <span class="math notranslate nohighlight">\(R\)</span> in the modeling above — and the decoder generates <span class="math notranslate nohighlight">\(\tilde{T}_b\)</span> step by step.</p>
+<p>After training, if <span class="math notranslate nohighlight">\(\tilde{T}_b\)</span> is sufficiently close to <span class="math notranslate nohighlight">\(T_b\)</span> (e.g. under the mean squared error or cross-entropy measures), the model has captured the vector features <span class="math notranslate nohighlight">\(v\)</span> of trajectory sequences <span class="math notranslate nohighlight">\(T\)</span> well.</p>
+<p>Further, to make the learned features more robust to noise in the data, the sample construction applies different degrees of <em>distortion</em> (manifesting here as added noise) to the samples:</p>
 <ul>
-<li><p>对于序列 <span class="math notranslate nohighlight">\(T_a\)</span> ，随机采样其中的一个轨迹点 <span class="math notranslate nohighlight">\(P(p_x, p_y)\)</span> ，对其添加高斯扰动:</p>
+<li><p>For the sequence <span class="math notranslate nohighlight">\(T_a\)</span>, randomly pick a trajectory point <span class="math notranslate nohighlight">\(P(p_x, p_y)\)</span> and add Gaussian perturbation:</p>
 <div class="math notranslate nohighlight" id="equation-distortion-1">
 <span class="eqno">(7)<a class="headerlink" href="#equation-distortion-1" title="Link to this equation">#</a></span>\[
   p\prime_x=p_x + 30·d_x
   \]</div>
-<div class="math notranslate nohighlight" id="equation-distortion-1">
-<span class="eqno">(8)<a class="headerlink" href="#equation-distortion-1" title="Link to this equation">#</a></span>\[
+<div class="math notranslate nohighlight" id="equation-distortion-2">
+<span class="eqno">(8)<a class="headerlink" href="#equation-distortion-2" title="Link to this equation">#</a></span>\[
   p\prime_y = p_y + 30·d_y
   \]</div>
 </li>
 </ul>
-<p>其中，<span class="math notranslate nohighlight">\(d_x \sim Gaussian(0,1), d_y \sim Gaussian(0,1)\)</span>。通过此种样本的构建方式，结合模型的训练，能够很好的应对之前所提到的三个问题: <strong>非均匀分布</strong>、 <strong>低采样率</strong>、 <strong>带噪声</strong>。</p>
+<p>where <span class="math notranslate nohighlight">\(d_x \sim Gaussian(0,1), d_y \sim Gaussian(0,1)\)</span>. This sample-construction scheme, combined with model training, copes well with the three problems raised earlier: <strong>non-uniformity</strong>, <strong>low sampling rate</strong>, and <strong>noise</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>在没有标签的情况下，通过对原样本的增强（采样、扭曲、掩码等）操作，生成新的样本并与原样本构成一对样本来训练模型，是如今无监督对比学习的常用样本构建方式，比如计算机视觉领域的<a class="reference external" href="https://arxiv.org/pdf/2111.06377">MAE(2021)</a>、自然语言处理领域的<a class="reference external" href="https://arxiv.org/pdf/1810.04805">BERT(2019)</a>。</p>
+<p>Without labels, augmenting the original sample (sampling, distortion, masking, etc.), pairing the new sample with the original one, and training on such pairs is today’s common unsupervised contrastive sample construction — e.g. <a class="reference external" href="https://arxiv.org/pdf/2111.06377">MAE(2021)</a> in computer vision and <a class="reference external" href="https://arxiv.org/pdf/1810.04805">BERT(2019)</a> in natural language processing.</p>
 </div>
 </section>
-<section id="id6">
-<h3>3.3.&nbsp;&nbsp;优化函数<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
-<p>在<a class="reference internal" href="#equation-post-prob">(4)</a>中，不难看出，解码器的输出头实际上是一个分类模型，将综合了历史轨迹序列特征和编码器特征的隐藏变量<span class="math notranslate nohighlight">\(h_t\)</span>经过一个线性层（<span class="math notranslate nohighlight">\(W\)</span>）和<span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span>层之后输出词表中每一个位置元素的预测概率。</p>
-<p>对于此分类问题的损失函数，在基于seq2seq的自然语言处理任务中一般使用<em>负对数似然损失</em>（negative log-likelihood loss）：</p>
+<section id="loss-functions">
+<h3>3.3.&nbsp;&nbsp;Loss functions<a class="headerlink" href="#loss-functions" title="Link to this heading">#</a></h3>
+<p>In <a class="reference internal" href="#equation-post-prob">(4)</a> we can see the decoder’s output head is actually a classification model: the hidden variable <span class="math notranslate nohighlight">\(h_t\)</span>, combining historical trajectory-sequence features and encoder features, passes through a linear layer (<span class="math notranslate nohighlight">\(W\)</span>) and a <span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span> layer to output the predicted probability of every location element in the vocabulary.</p>
+<p>For this classification problem’s loss, seq2seq-based natural language processing tasks typically use the <em>negative log-likelihood loss</em>:</p>
 <div class="math notranslate nohighlight" id="equation-nll-loss">
 <span class="eqno">(9)<a class="headerlink" href="#equation-nll-loss" title="Link to this equation">#</a></span>\[
   \mathcal{L_1}=-\log \prod_{t}\mathbb{P}(y_t \vert y_{1:t-1}, x)
 \]</div>
-<p>该损失如果直接用于轨迹序列的任务，则会存在如下缺点: 假设在时间点<span class="math notranslate nohighlight">\(t\)</span>上的标签是<span class="math notranslate nohighlight">\(y_t\)</span> ，此外还有另外两个候选结果，<span class="math notranslate nohighlight">\(y_1\)</span>和<span class="math notranslate nohighlight">\(y_2\)</span>，并且<span class="math notranslate nohighlight">\(\mathrm{distance}(y_t, y_1)&gt;\mathrm{distance}(y_t, y_2)\)</span>，此时损失函数对于两者的惩罚是相同权重的，这是不合理的，应该对于距离标签<span class="math notranslate nohighlight">\(y_t\)</span>更远的候选标签<span class="math notranslate nohighlight">\(y_1\)</span>施加更多的惩罚，在<a class="reference internal" href="#equation-nll-loss">(9)</a>中没有体现这种空间近邻关系，而这种空间近邻的先验知识是可以引入到损失函数中的。</p>
-<p>因此，T2VEC中提出了基于空间距离加权的损失函数，即<em>空间近邻感知损失</em>（spatial proximity aware loss），如下:</p>
+<p>Applied directly to the trajectory-sequence task, this loss has a drawback: suppose the label at time <span class="math notranslate nohighlight">\(t\)</span> is <span class="math notranslate nohighlight">\(y_t\)</span>, two other candidates are <span class="math notranslate nohighlight">\(y_1\)</span> and <span class="math notranslate nohighlight">\(y_2\)</span> with <span class="math notranslate nohighlight">\(\mathrm{distance}(y_t, y_1)&gt;\mathrm{distance}(y_t, y_2)\)</span> — the loss penalizes both with equal weight, which is unreasonable: the candidate <span class="math notranslate nohighlight">\(y_1\)</span> farther from the label <span class="math notranslate nohighlight">\(y_t\)</span> should receive a larger penalty. <a class="reference internal" href="#equation-nll-loss">(9)</a> does not express this spatial-neighbor relation, yet this spatial-proximity prior can be brought into the loss.</p>
+<p>T2VEC therefore proposes the spatial-distance-weighted loss, the <em>spatial proximity aware loss</em>:</p>
 <div class="math notranslate nohighlight" id="equation-spa-loss">
 <span class="eqno">(10)<a class="headerlink" href="#equation-spa-loss" title="Link to this equation">#</a></span>\[
   \mathcal{L_2}=-\sum_{t=1}^{|y|}\sum_{u \in V}w_{uy_t} \log \frac{\exp(W_u^Th_t)}{\sum_{v \in V}\exp(W_v^Th_t)}
 \]</div>
-<p>其中:</p>
+<p>where:</p>
 <div class="math notranslate nohighlight" id="equation-spa-weight">
 <span class="eqno">(11)<a class="headerlink" href="#equation-spa-weight" title="Link to this equation">#</a></span>\[
   w_{uy_t}=\frac{\exp(-||u-y_t||_2/\theta)}{\sum_{v \in V}\exp(-||v - y_t||_2/\theta)}
 \]</div>
-<p>可以看出，其中<span class="math notranslate nohighlight">\(u\)</span>为词表中的候选标签，<span class="math notranslate nohighlight">\(y_t\)</span>为真实的标签，<span class="math notranslate nohighlight">\(||u-y_t||_2\)</span>定义为两个网格中心点的<em>欧式距离</em>（euclidean distance）。此时，<span class="math notranslate nohighlight">\(w_{uy_t}\)</span>候选标签和真实标签的距离经过<span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span>函数归一化的权重，当<span class="math notranslate nohighlight">\(||u-y_t||_2\)</span>越大则<span class="math notranslate nohighlight">\(w_{uy_t}\)</span>越大，损失的惩罚比重更大。</p>
-<p>当模型要预测的类别较少时，比如ResNet在ImageNet数据集只有1000个类别，<span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span>函数的计算是没有问题的，但是当模型要预测的类别非常大时，比如在轨迹序列领域和自然语言处理领域中词表可能是万级别的大小，此时<span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span>的计算会很慢并且难以训练。</p>
-<p>也就是说，<a class="reference internal" href="#equation-spa-loss">(10)</a>在训练时需要对整个词表做两次求和计算,当字典很大时，计算复杂度很大。</p>
+<p>Here <span class="math notranslate nohighlight">\(u\)</span> is a candidate label in the vocabulary, <span class="math notranslate nohighlight">\(y_t\)</span> is the true label, and <span class="math notranslate nohighlight">\(||u-y_t||_2\)</span> is the <em>euclidean distance</em> between the two grid centers. <span class="math notranslate nohighlight">\(w_{uy_t}\)</span> is thus the softmax-normalized weight of the distance between the candidate label and the true label: the larger <span class="math notranslate nohighlight">\(||u-y_t||_2\)</span>, the larger <span class="math notranslate nohighlight">\(w_{uy_t}\)</span> and the larger its share of the penalty.</p>
+<p>When the model predicts few classes — e.g. ResNet classifies only 1000 classes on ImageNet — computing the <span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span> is fine; but when the class count is huge — vocabularies in the trajectory-sequence and NLP domains can reach tens of thousands — the <span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span> becomes very slow and hard to train.</p>
+<p>That is, <a class="reference internal" href="#equation-spa-loss">(10)</a> requires two sums over the whole vocabulary during training, so its computational complexity is large when the dictionary is big.</p>
 <div class="math notranslate nohighlight" id="equation-spa-loss-2">
 <span class="eqno">(12)<a class="headerlink" href="#equation-spa-loss-2" title="Link to this equation">#</a></span>\[
   \sum_{u \in V}w_{uy_t}(w_{u}^Th_t-\log \sum_{v \in V} \exp(W_v^Th_t))
 \]</div>
-<p>对于这种问题，对于此类问题，自然语言处理领域通常的解决方法是<em>噪声对比估计</em>（noise constrative estimation）。</p>
+<p>For this type of problem, the usual solution from the NLP domain is <em>noise constrative estimation</em>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>关于噪声对比估计，可以参见<a class="reference external" href="http://proceedings.mlr.press/v9/gutmann10a/gutmann10a.pdf">NCE</a>和<a class="reference external" href="https://www.tensorflow.org/extras/candidate_sampling.pdf">Candidate Sampling</a>。</p>
+<p>On noise contrastive estimation, see <a class="reference external" href="http://proceedings.mlr.press/v9/gutmann10a/gutmann10a.pdf">NCE</a> and <a class="reference external" href="https://www.tensorflow.org/extras/candidate_sampling.pdf">Candidate Sampling</a>.</p>
 </div>
 </section>
-<section id="id7">
-<h3>3.4.&nbsp;&nbsp;正负样本标签采样<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
-<p>作者基于对真实数据的观察，得出如下两个结论：</p>
+<section id="positive-negative-label-sampling">
+<h3>3.4.&nbsp;&nbsp;Positive/negative label sampling<a class="headerlink" href="#positive-negative-label-sampling" title="Link to this heading">#</a></h3>
+<p>From observations of the real data the authors draw two conclusions:</p>
 <ul class="simple">
-<li><p>除了和真实标签<span class="math notranslate nohighlight">\(y_t\)</span>相邻近的候选标签之外，<a class="reference internal" href="#equation-spa-weight">(11)</a>中绝大部分<span class="math notranslate nohighlight">\(w_{uy_t}\)</span>都非常小;</p></li>
-<li><p>对于<a class="reference internal" href="#equation-spa-loss">(10)</a>，无需精确计算而仅近似计算即可。</p></li>
+<li><p>Apart from the candidate labels close to the true label <span class="math notranslate nohighlight">\(y_t\)</span>, the vast majority of <span class="math notranslate nohighlight">\(w_{uy_t}\)</span> in <a class="reference internal" href="#equation-spa-weight">(11)</a> are extremely small;</p></li>
+<li><p>For <a class="reference internal" href="#equation-spa-loss">(10)</a>, an approximate rather than exact computation suffices.</p></li>
 </ul>
-<p>基于以上两点，T2VEC中提出了近似计算<a class="reference internal" href="#equation-spa-loss">(10)</a><a class="reference internal" href="#equation-spa-weight">(11)</a>的方法(也及改进的NCE算法):</p>
+<p>Based on these, T2VEC proposes approximating <a class="reference internal" href="#equation-spa-loss">(10)</a> and <a class="reference internal" href="#equation-spa-weight">(11)</a> (an improved NCE algorithm):</p>
 <ul class="simple">
-<li><p>候选标签集合: 计算权重只用计算<span class="math notranslate nohighlight">\(K\)</span>个距离<span class="math notranslate nohighlight">\(y_t\)</span>最近的网格即可，定义为<span class="math notranslate nohighlight">\(\mathcal{N}_K(y_t)\)</span>。</p></li>
-<li><p>负标签集合：使用NCE中的方法来采样负标签集合，即从<span class="math notranslate nohighlight">\(V-\mathcal{N}_K(y_t)\)</span>中采样负标签集合 <span class="math notranslate nohighlight">\(\mathcal{O}(y_t)\)</span>，其中<span class="math notranslate nohighlight">\(V\)</span>表示词表全集。</p></li>
+<li><p>Candidate label set: the weights need only be computed for the <span class="math notranslate nohighlight">\(K\)</span> grids closest to <span class="math notranslate nohighlight">\(y_t\)</span>, defined as <span class="math notranslate nohighlight">\(\mathcal{N}_K(y_t)\)</span>.</p></li>
+<li><p>Negative label set: sample it with the NCE method, i.e. from <span class="math notranslate nohighlight">\(V-\mathcal{N}_K(y_t)\)</span>, giving the negative label set <span class="math notranslate nohighlight">\(\mathcal{O}(y_t)\)</span>, where <span class="math notranslate nohighlight">\(V\)</span> is the full vocabulary.</p></li>
 </ul>
-<p>所以公式<a class="reference internal" href="#equation-spa-loss">(10)</a><a class="reference internal" href="#equation-spa-weight">(11)</a>可以进一步推导为如下:</p>
+<p>Hence Eqs. <a class="reference internal" href="#equation-spa-loss">(10)</a> and <a class="reference internal" href="#equation-spa-weight">(11)</a> further derive to:</p>
 <div class="math notranslate nohighlight" id="equation-spa-loss-with-nce">
 <span class="eqno">(13)<a class="headerlink" href="#equation-spa-loss-with-nce" title="Link to this equation">#</a></span>\[
   \mathcal{L}_3=-\sum_{t=1}^{|y|}\sum_{u \in \mathcal{N}_k(y_t)}w_{uy_t}(W_u^Th_t-\log\sum_{v \in \mathcal{NO}}\exp(W_v^Th_t))
 \]</div>
-<p>其中，</p>
-<div class="math notranslate nohighlight" id="equation-spa-weigth-with-nce">
-<span class="eqno">(14)<a class="headerlink" href="#equation-spa-weigth-with-nce" title="Link to this equation">#</a></span>\[
+<p>where,</p>
+<div class="math notranslate nohighlight" id="equation-spa-weight-with-nce">
+<span class="eqno">(14)<a class="headerlink" href="#equation-spa-weight-with-nce" title="Link to this equation">#</a></span>\[
   w_{uy_t}=\frac{exp(-||u-y_t||_2/\theta)}{\sum_{v \in \mathcal{N}_K(y_t)}\exp(-||v-y_t||_2/\theta)}
 \]</div>
-<div class="math notranslate nohighlight" id="equation-nce-canidate-set">
-<span class="eqno">(15)<a class="headerlink" href="#equation-nce-canidate-set" title="Link to this equation">#</a></span>\[
+<div class="math notranslate nohighlight" id="equation-nce-candidate-set">
+<span class="eqno">(15)<a class="headerlink" href="#equation-nce-candidate-set" title="Link to this equation">#</a></span>\[
   \mathcal{NO}=\mathcal{N}_K(y_t) \cup \mathcal{O}(y_t)
 \]</div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>对于负标签采样的方法，可参见Tensorflow中的<a class="reference external" href="https://www.tensorflow.org/api_docs/python/tf/nn/sampled_softmax_loss">sampled_softmax_loss</a>和<a class="reference external" href="https://github.com/tensorflow/tensorflow/blob/v2.16.1/tensorflow/python/ops/candidate_sampling_ops.py">log_uniform_candidate_sampler</a> 的实现。</p>
+<p>For negative-label sampling, see Tensorflow’s <a class="reference external" href="https://www.tensorflow.org/api_docs/python/tf/nn/sampled_softmax_loss">sampled_softmax_loss</a> and the <a class="reference external" href="https://github.com/tensorflow/tensorflow/blob/v2.16.1/tensorflow/python/ops/candidate_sampling_ops.py">log_uniform_candidate_sampler</a> implementation.</p>
 </div>
 </section>
 </section>
-<section id="id8">
-<h2>4.&nbsp;&nbsp;代码示例<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
-<p>我们以<code class="docutils literal notranslate"><span class="pre">Notebook</span></code>的形式，使用<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>来实现T2VEC算法在Porto数据集上的训练和推理，参见<a class="reference internal" href="../examples/t2vec_example.html"><span class="std std-doc">T2VEC实践</span></a>。</p>
+<section id="code-example">
+<h2>4.&nbsp;&nbsp;Code Example<a class="headerlink" href="#code-example" title="Link to this heading">#</a></h2>
+<p>We implement T2VEC training and inference on the Porto dataset with <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> in notebook form; see the <a class="reference internal" href="../examples/t2vec_example.html"><span class="std std-doc">T2VEC code example</span></a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <ol class="arabic simple">
-<li><p>本文介绍了轨迹相似度任务、现状和难点。</p></li>
-<li><p>本文介绍了T2VEC算法，该算法基于seq2seq模型，使用样本对比增强和空间近邻的损失函数进行改进，能够捕获到高质量的序列表征。</p></li>
+<li><p>This section covered the trajectory-similarity task, its state of the art, and its difficulties.</p></li>
+<li><p>This section covered the T2VEC algorithm, which builds on the seq2seq model and improves it with sample-contrast augmentation and a spatial-proximity loss, capturing high-quality sequence representations.</p></li>
 </ol>
 </div>
 </section>
@@ -755,22 +888,23 @@
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">摘要</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">预备知识</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">T2VEC算法</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">定义</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">方法建模</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">优化函数</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">正负样本标签采样</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preliminaries">Preliminaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-t2vec-algorithm">The T2VEC Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#definitions">Definitions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-modeling">Method modeling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loss-functions">Loss functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#positive-negative-label-sampling">Positive/negative label sampling</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">代码示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">Code Example</a></li>
 </ul>
   </nav></div>
 

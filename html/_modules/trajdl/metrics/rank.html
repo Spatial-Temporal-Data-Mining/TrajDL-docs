@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>trajdl.metrics.rank &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/trajdl/metrics/rank';</script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../../../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../available_algorithms/index.html">Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for trajdl.metrics.rank</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright 2026 All authors of TrajDL</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#    http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="sd">&quot;&quot;&quot;Retrieval-family metric cores extracted as-is from the benchmark scripts.</span>
+
+<span class="sd">Wave-6 batch-B Task 1 (design decision C9).  This module is a *registry* of</span>
+<span class="sd">the mean-rank / hit-ratio math</span>
+<span class="sd">that previously lived inside the per-algorithm evaluation scripts.  It is an</span>
+<span class="sd">as-is extraction, **not** a semantic unification:</span>
+
+<span class="sd">* every family function body was transplanted verbatim -- the signature and</span>
+<span class="sd">  the import plumbing are the only allowed edits (migration discipline);</span>
+<span class="sd">* where the families disagree (tie convention, index base, precision, score</span>
+<span class="sd">  direction) the disagreement is promoted to a parameter axis of the generic</span>
+<span class="sd">  closed-form organizer :func:`rank_from_distances`; the axis values are only</span>
+<span class="sd">  ever the combinations that actually occur at the recorded source sites;</span>
+<span class="sd">* the closed form is **never** merged with the argsort paths (C9): the</span>
+<span class="sd">  argsort-based sites rank through ``argsort`` rather than through a comparison</span>
+<span class="sd">  count, and those paths are kept exactly as their authors wrote them.  Bit</span>
+<span class="sd">  identity, not algebraic elegance, is the gate here.</span>
+
+<span class="sd">Line numbers of the source sites refer to the files as tracked in this</span>
+<span class="sd">repository.</span>
+
+<span class="sd">Family registry</span>
+<span class="sd">---------------</span>
+<span class="sd">==================================================  ==================================  ====================================================================</span>
+<span class="sd">Core                                                Source site (file:lines)            Live tier</span>
+<span class="sd">==================================================  ==================================  ====================================================================</span>
+<span class="sd">:func:`rank_from_distances` (closed-form            organizer -- no live site of        documents the axis registry; its T2VEC combination</span>
+<span class="sd">organizer)                                          its own (see the T2VEC row)         is its golden-bound live tier (next row, pinned</span>
+<span class="sd">                                                                                        bit-identical by the tie-boundary unit tests:</span>
+<span class="sd">                                                                                        ``strictly_less`` x ``zero_indexed=True`` x</span>
+<span class="sd">                                                                                        ``distance_metric=l2``); no script routes here (C9)</span>
+<span class="sd">:func:`mean_rank_t2vec`                             ``scripts/benchmark/t2vec/          ``L2 x strictly_less x 0-idx x float64-CPU`` -- the first</span>
+<span class="sd">                                                    scripts/evaluate.py`` L44-L69       golden-bound live tier of the closed form above: the</span>
+<span class="sd">                                                                                        site pairs ground truth by label and counts</span>
+<span class="sd">                                                                                        ``(gt_dis &gt; dis).sum(axis=1)`` (strictly-greater count)</span>
+<span class="sd">:func:`mean_rank_trjsr`                             ``scripts/benchmark/trjsr/          ``L1 x last_among_ties x 0-idx x float64`` (``torch.cdist</span>
+<span class="sd">                                                    scripts/evaluate.py`` L92-L134      p=1`` on the caller&#39;s device; float64 guards tie drift)</span>
+<span class="sd">:func:`mean_rank_trajcl`                            ``scripts/benchmark/trajcl/         ``L1 x pessimistic_le x 1-idx`` (``torch.cdist p=1`` on the</span>
+<span class="sd">                                                    scripts/evaluate.py`` L107-L139     caller&#39;s device; dtype of the stored embeddings, no cast)</span>
+<span class="sd">:func:`mean_rank_scores_argsort_trajmamba`          ``scripts/benchmark/trajmamba/      argsort double-sort on score rows (higher is better), tie</span>
+<span class="sd">                                                    scripts/train.py`` L66-L69          order = ``argsort`` stability, output +1 (1-idx), float32</span>
+<span class="sd">:func:`top_n_accuracy`                              ``scripts/benchmark/trajmamba/      membership in ``argsort(-preds)[:, :n]``, tie order =</span>
+<span class="sd">                                                    scripts/train.py`` L49-L51          ``argsort`` stability, denominator = ``truths.shape[0]``</span>
+<span class="sd">:func:`search_metrics`                              ``scripts/benchmark/trajmamba/      dict assembly: acc@1 / acc@5 / mean_rank of one score matrix</span>
+<span class="sd">                                                    scripts/train.py`` L71-L73</span>
+<span class="sd">:func:`mr_blue`                                     ``scripts/benchmark/blue/           ``pessimistic_le x 1-idx x dot-product scores x round-5`` (the</span>
+<span class="sd">                                                    scripts/similarity_eval.py``        call site&#39;s matrix is ``query @ [label; database].T``, higher</span>
+<span class="sd">                                                    L28-L31                             is better; float32 as stored)</span>
+<span class="sd">:func:`hit_ratio`                                   ``scripts/benchmark/blue/           HR@k membership of ``truth[i]`` in ``pred[i, :k]`` (descending</span>
+<span class="sd">                                                    scripts/similarity_eval.py``        score index matrix built at the call site), ``round(hit/n, 5)``</span>
+<span class="sd">                                                    L34-L43</span>
+<span class="sd">==================================================  ==================================  ====================================================================</span>
+
+<span class="sd">Equivalence notes between the tie modes (documented, never collapsed):</span>
+
+<span class="sd">* ``last_among_ties`` (TrjSR, 0-indexed) is the *same* last-among-ties position</span>
+<span class="sd">  as the 1-indexed ``&lt;=`` counting of the TrajCL site, which this stack will</span>
+<span class="sd">  register as ``pessimistic_le``::</span>
+
+<span class="sd">      pessimistic_le(zero_indexed=False) == last_among_ties(zero_indexed=True) + 1</span>
+
+<span class="sd">* ``strictly_less`` (the registered T2VEC tier) is the optimistic end: a</span>
+<span class="sd">  query tied with ``m`` database rows gets ``rank = #(d &lt; gt)``, i.e. the</span>
+<span class="sd">  first among ties, 0-indexed.  The site counts the *dual* form -- rows</span>
+<span class="sd">  strictly farther than the ground truth -- so over a database of ``M``</span>
+<span class="sd">  rows the complement runs through the BLUE-side counting direction::</span>
+
+<span class="sd">      #(gt &gt; d) == M - #(d &gt;= gt)      (exact; the pessimistic &gt;= census)</span>
+
+<span class="sd">  while the strict ``&lt;`` reading of the same count holds up to the site&#39;s</span>
+<span class="sd">  float32 L2 drift.  Both identities are pinned on tie-heavy matrices by</span>
+<span class="sd">  ``py_tests/metrics/test_rank.py``, not just stated.</span>
+
+<span class="sd">The TrajMamba tier ranks through double ``argsort`` instead of a comparison</span>
+<span class="sd">count: tied rows receive some assignment inside the tie block determined by</span>
+<span class="sd">the sort implementation, not by a documented rule.  That behaviour is kept</span>
+<span class="sd">exactly as written (C9); it is deliberately *not* re-expressed through the</span>
+<span class="sd">closed form above.</span>
+
+<span class="sd">The evaluation-track core ``trajdl.evaluation.similarity.</span>
+<span class="sd">SimilarityRetrievalEvaluator._compute_ranks`` deliberately does **not**</span>
+<span class="sd">delegate here and this module does not delegate there (decision C11): the two</span>
+<span class="sd">cores coexist by design, because routing the UniTE matrix through this code</span>
+<span class="sd">would invalidate a frozen matrix ledger for zero numerical gain.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;hit_ratio&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mean_rank_scores_argsort_trajmamba&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mean_rank_t2vec&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mean_rank_trajcl&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mean_rank_trjsr&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mr_blue&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;rank_from_distances&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;search_metrics&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;top_n_accuracy&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># Parameter axes.  Values are restricted to the tiers recorded at the source</span>
+<span class="c1"># sites above; anything else would be an invented semantic (design section 2,</span>
+<span class="c1"># anti-goal &quot;parameter dump&quot;), hence the explicit ValueError guards.</span>
+<span class="n">DISTANCE_METRICS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;l1&quot;</span><span class="p">,</span> <span class="s2">&quot;l2&quot;</span><span class="p">)</span>
+<span class="n">TIE_MODES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;strictly_less&quot;</span><span class="p">,</span> <span class="s2">&quot;last_among_ties&quot;</span><span class="p">,</span> <span class="s2">&quot;pessimistic_le&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="rank_from_distances">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.rank_from_distances">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rank_from_distances</span><span class="p">(</span>
+    <span class="n">dists</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">gt_dists</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">distance_metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;l1&quot;</span><span class="p">,</span>
+    <span class="n">tie_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;last_among_ties&quot;</span><span class="p">,</span>
+    <span class="n">zero_indexed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Per-query rank of a ground-truth distance inside a distance matrix.</span>
+
+<span class="sd">    This is the *organizing* closed form of the distance-based tiers: it</span>
+<span class="sd">    exposes the axes the recorded live tiers span without merging any family</span>
+<span class="sd">    into it (the family functions keep their own verbatim paths).  See the</span>
+<span class="sd">    module docstring for the registry and the equivalence notes.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dists : torch.Tensor</span>
+<span class="sd">        ``(num_query, num_db)`` distance matrix, lower is closer.</span>
+<span class="sd">    gt_dists : torch.Tensor</span>
+<span class="sd">        ``(num_query,)`` ground-truth distance of each query.  Broadcast</span>
+<span class="sd">        against ``dists`` as a column vector.</span>
+<span class="sd">    distance_metric : {&quot;l1&quot;, &quot;l2&quot;}</span>
+<span class="sd">        Metric label of the tier being expressed.  It documents (and gates)</span>
+<span class="sd">        the axis; the comparison math itself is metric-agnostic once the</span>
+<span class="sd">        matrix exists -- exactly as at the source sites, where the metric is</span>
+<span class="sd">        fixed by the distance call (``torch.cdist(..., p=1)`` for TrjSR /</span>
+<span class="sd">        TrajCL, ``sklearn.euclidean_distances`` for T2VEC).</span>
+<span class="sd">    tie_mode : {&quot;strictly_less&quot;, &quot;last_among_ties&quot;, &quot;pessimistic_le&quot;}</span>
+<span class="sd">        * ``strictly_less``: ``rank = #(d &lt; gt)`` -- T2VEC tier (with</span>
+<span class="sd">          ``zero_indexed=True``; live body registered as</span>
+<span class="sd">          :func:`mean_rank_t2vec`, which counts the dual ``#(gt &gt; d)``).</span>
+<span class="sd">        * ``last_among_ties``: ``rank = #(d &lt; gt) + #(d == gt) - 1`` -- TrjSR</span>
+<span class="sd">          tier (with ``zero_indexed=True``).</span>
+<span class="sd">        * ``pessimistic_le``: ``rank = #(d &lt;= gt)`` -- TrajCL tier (with</span>
+<span class="sd">          ``zero_indexed=False``).</span>
+<span class="sd">    zero_indexed : bool</span>
+<span class="sd">        Output index base.  Every counting rule above has a *natural* base --</span>
+<span class="sd">        ``#(d &lt; gt)`` and the last-among-ties closed form are naturally</span>
+<span class="sd">        0-indexed, ``#(d &lt;= gt)`` is naturally 1-indexed -- and this axis only</span>
+<span class="sd">        shifts the result onto the requested base without changing the tie</span>
+<span class="sd">        convention.  Each live tier keeps its own historical base: TrjSR /</span>
+<span class="sd">        T2VEC ``True``, TrajCL ``False``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    torch.Tensor</span>
+<span class="sd">        ``(num_query,)`` ranks as float tensor (mean-reduction friendly).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">distance_metric</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">DISTANCE_METRICS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;distance_metric must be one of </span><span class="si">{</span><span class="n">DISTANCE_METRICS</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">distance_metric</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">tie_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">TIE_MODES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tie_mode must be one of </span><span class="si">{</span><span class="n">TIE_MODES</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">tie_mode</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">gt</span> <span class="o">=</span> <span class="n">gt_dists</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tie_mode</span> <span class="o">==</span> <span class="s2">&quot;strictly_less&quot;</span><span class="p">:</span>
+        <span class="c1"># naturally 0-indexed</span>
+        <span class="n">rank</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dists</span> <span class="o">&lt;</span> <span class="n">gt</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+        <span class="n">natural_zero_indexed</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">tie_mode</span> <span class="o">==</span> <span class="s2">&quot;last_among_ties&quot;</span><span class="p">:</span>
+        <span class="c1"># naturally 0-indexed</span>
+        <span class="n">n_strictly_less</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dists</span> <span class="o">&lt;</span> <span class="n">gt</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">n_equal</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dists</span> <span class="o">==</span> <span class="n">gt</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">rank</span> <span class="o">=</span> <span class="p">(</span><span class="n">n_strictly_less</span> <span class="o">+</span> <span class="n">n_equal</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+        <span class="n">natural_zero_indexed</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>  <span class="c1"># pessimistic_le</span>
+        <span class="c1"># #d &lt;= gt already counts the ground truth itself, i.e. a 1-indexed</span>
+        <span class="c1"># position (the same number as last_among_ties plus one)</span>
+        <span class="n">rank</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">dists</span><span class="p">,</span> <span class="n">gt</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+        <span class="n">natural_zero_indexed</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">zero_indexed</span> <span class="o">!=</span> <span class="n">natural_zero_indexed</span><span class="p">:</span>
+        <span class="n">rank</span> <span class="o">=</span> <span class="n">rank</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">natural_zero_indexed</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rank</span></div>
+
+
+
+<div class="viewcode-block" id="mean_rank_trjsr">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_trjsr">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mean_rank_trjsr</span><span class="p">(</span>
+    <span class="n">query_vec</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">db_vec</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;TrjSR mean-rank tier: L1, last-among-ties, 0-indexed, float64.</span>
+
+<span class="sd">    Verbatim extraction of ``_compute_mean_rank`` from</span>
+<span class="sd">    ``scripts/benchmark/trjsr/scripts/evaluate.py`` L92-L134; only the name</span>
+<span class="sd">    and the import plumbing changed.  The</span>
+<span class="sd">    float32 tie-drift guard comment below is part of the registered site and</span>
+<span class="sd">    travels with the body.</span>
+
+<span class="sd">    Ground truth for row ``i`` is ``db[i]`` (paired by row index in</span>
+<span class="sd">    ``generate_eval_data.py``).  Returns the **0-indexed** rank averaged over</span>
+<span class="sd">    queries, matching the official ``mutilprocess_test.py::get_rank``::</span>
+
+<span class="sd">        score = dist[i]                       # GT distance</span>
+<span class="sd">        rank  = np.where(np.sort(dist) == score)[0][-1]</span>
+
+<span class="sd">    The closed-form equivalent (used here for GPU efficiency) is::</span>
+
+<span class="sd">        rank = (count of d  &lt; gt) + (count of d == gt) - 1</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">num_query</span> <span class="o">=</span> <span class="n">query_vec</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">db_vec</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">num_query</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;db size (</span><span class="si">{</span><span class="n">db_vec</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">) must be &gt;= query size (</span><span class="si">{</span><span class="n">num_query</span><span class="si">}</span><span class="s2">); &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;ground-truth pairs require the first </span><span class="si">{</span><span class="n">num_query</span><span class="si">}</span><span class="s2"> db rows to match.&quot;</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Use float64 to match the official evaluation precision: the official</span>
+    <span class="c1"># mutilprocess_test.py loads float32 embeddings into numpy and computes</span>
+    <span class="c1"># L1 distances via np.sum(np.absolute(...)), which auto-promotes to</span>
+    <span class="c1"># float64.  Using float32 here would introduce rounding differences in</span>
+    <span class="c1"># the 1280-dim sum, affecting tie-breaking in rank computation.</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">query_vec</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">db_vec</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+    <span class="c1"># (num_query, num_db) L1 distance matrix</span>
+    <span class="n">dists</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cdist</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="c1"># Ground-truth distance per query: dists[i, i]</span>
+    <span class="n">gt_idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_query</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">gt_dists</span> <span class="o">=</span> <span class="n">dists</span><span class="p">[</span><span class="n">gt_idx</span><span class="p">,</span> <span class="n">gt_idx</span><span class="p">]</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># (num_query, 1)</span>
+
+    <span class="c1"># 0-indexed rank with last-tie semantics:</span>
+    <span class="c1">#   rank = #{d &lt; gt} + #{d == gt} - 1</span>
+    <span class="n">n_strictly_less</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dists</span> <span class="o">&lt;</span> <span class="n">gt_dists</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">n_equal</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dists</span> <span class="o">==</span> <span class="n">gt_dists</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="p">(</span><span class="n">n_strictly_less</span> <span class="o">+</span> <span class="n">n_equal</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">rank</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="mean_rank_trajcl">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_trajcl">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mean_rank_trajcl</span><span class="p">(</span>
+    <span class="n">vec_in_query</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">labels_in_query</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">vec_in_db</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">labels_in_db</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">db_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;TrajCL mean-rank tier: L1 cdist, pessimistic ``&lt;=`` count, 1-indexed.</span>
+
+<span class="sd">    Verbatim extraction of the per-``db_size`` metric block of ``main()`` from</span>
+<span class="sd">    ``scripts/benchmark/trajcl/scripts/evaluate.py`` L107-L139.  The tier</span>
+<span class="sd">    inherits the dtype of the stored embeddings (no</span>
+<span class="sd">    cast at the site); its tie convention is the 1-indexed mirror of TrjSR&#39;s</span>
+<span class="sd">    last-among-ties mode::</span>
+
+<span class="sd">        pessimistic_le(zero_indexed=False) == last_among_ties(zero_indexed=True) + 1</span>
+
+<span class="sd">    The caller keeps the ``f&quot;mean_rank: {mean_rank:.2f}&quot;`` formatting; the</span>
+<span class="sd">    ``db_size &gt; len(vec_in_db)`` guard stays script-side with its warning print</span>
+<span class="sd">    (evaluation orchestration, design section 2 non-goal).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Move vectors to device (GPU) for fast distance computation</span>
+    <span class="n">query_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">vec_in_query</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">db_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">vec_in_db</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+    <span class="c1"># Compute L1 (cityblock) distance matrix on GPU: (num_query, db_size)</span>
+    <span class="n">dists</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cdist</span><span class="p">(</span><span class="n">query_tensor</span><span class="p">,</span> <span class="n">db_tensor</span><span class="p">[:</span><span class="n">db_size</span><span class="p">],</span> <span class="n">p</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Find query&#39;s location in db based on exact label matching</span>
+    <span class="n">query_in_db_loc</span> <span class="o">=</span> <span class="n">labels_in_query</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">labels_in_db</span><span class="p">[:</span><span class="n">db_size</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span>
+        <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Ensure every query has at least one match in the truncated DB</span>
+    <span class="k">assert</span> <span class="n">query_in_db_loc</span><span class="o">.</span><span class="n">any</span><span class="p">(</span>
+        <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">&quot;Some queries have no ground truth match in DB (size </span><span class="si">{</span><span class="n">db_size</span><span class="si">}</span><span class="s2">)!&quot;</span>
+
+    <span class="c1"># Extract the distance of the matched ground truth</span>
+    <span class="n">query_in_db_loc_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">query_in_db_loc</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+    <span class="n">target_dists</span> <span class="o">=</span> <span class="n">dists</span><span class="p">[</span><span class="n">query_in_db_loc_tensor</span><span class="p">]</span>
+
+    <span class="c1"># Calculate rank: count how many db items have distance &lt;= target distance</span>
+    <span class="c1"># Uses &#39;&lt;=&#39; comparison (pessimistic ranking for ties, matches original TrajCL)</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">le</span><span class="p">(</span><span class="n">dists</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">target_dists</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+
+    <span class="n">mean_rank</span> <span class="o">=</span> <span class="n">rank</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">mean_rank</span></div>
+
+
+
+<div class="viewcode-block" id="mean_rank_t2vec">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_t2vec">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mean_rank_t2vec</span><span class="p">(</span>
+    <span class="n">dis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">labels_in_query</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">labels_in_db</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;T2VEC mean-rank tier: label-paired L2 matrix, strictly-greater count, 0-idx.</span>
+
+<span class="sd">    Verbatim extraction of the per-``db_size`` metric block of the eval loop</span>
+<span class="sd">    from ``scripts/benchmark/t2vec/scripts/evaluate.py`` L44-L69: the label</span>
+<span class="sd">    pairing, its completeness assert and the rank</span>
+<span class="sd">    counting are transplanted exactly as written (the assert&#39;s diagnostic</span>
+<span class="sd">    message is a local addition; the metric semantics remain verbatim); the</span>
+<span class="sd">    print formatting and the file loading stayed at the script (stdout</span>
+<span class="sd">    surface / orchestration).</span>
+
+<span class="sd">    The *distance matrix itself* is not part of the tier: the live site</span>
+<span class="sd">    builds it with ``sklearn.metrics.pairwise.euclidean_distances`` (L2 on</span>
+<span class="sd">    CPU) and the C14 builder-check ruling keeps that construction at the</span>
+<span class="sd">    script -- a distance utility, not metric semantics (the C5 kernel census</span>
+<span class="sd">    in the compliance checker deliberately omits</span>
+<span class="sd">    ``euclidean_distances``) -- exactly like BLUE&#39;s descending-score argsort</span>
+<span class="sd">    stays at its call site.</span>
+
+<span class="sd">    The count ``(gt &gt; dis).sum(axis=1)`` is the optimistic first-among-ties</span>
+<span class="sd">    end of the registry (``strictly_less`` on the natural 0-indexed base):</span>
+<span class="sd">    rows at the *same* distance as the ground truth are not counted, and</span>
+<span class="sd">    because the site compares against the full ``num_query x num_db``</span>
+<span class="sd">    matrix, the rank spans ``[0, num_db)`` -- the query&#39;s own row included</span>
+<span class="sd">    in the count whenever it is strictly closer.  Distances and labels are</span>
+<span class="sd">    compared as given (no cast): the tier inherits whatever dtype the</span>
+<span class="sd">    caller&#39;s distance call produced (float32 embeddings through sklearn at</span>
+<span class="sd">    the live site), while the returned mean is numpy float64 over int64</span>
+<span class="sd">    counts -- the printed golden stdout surface.</span>
+
+<span class="sd">    First golden-bound live tier of the closed-form organizer:</span>
+<span class="sd">    ``py_tests/metrics/test_rank.py`` pins ``rank_from_distances</span>
+<span class="sd">    (tie_mode=&quot;strictly_less&quot;, zero_indexed=True, distance_metric=&quot;l2&quot;)``</span>
+<span class="sd">    bit-identical to this body over tie-heavy matrices, while this verbatim</span>
+<span class="sd">    path -- not the organizer -- is what the script calls (C9).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># (num_query, num_db), 看一下query在db里面的位置</span>
+    <span class="n">query_in_db_loc</span> <span class="o">=</span> <span class="n">labels_in_query</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">labels_in_db</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># 这里要保证每个query一定在db里面都出现了</span>
+    <span class="k">assert</span> <span class="n">query_in_db_loc</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;some queries have no ground truth label in the db, offending query &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;rows: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="o">~</span><span class="n">query_in_db_loc</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="p">)</span>
+
+    <span class="c1"># (num_query,), 看一下query在db里面测算的距离是多少</span>
+    <span class="n">query_dis_in_db</span> <span class="o">=</span> <span class="n">dis</span><span class="p">[</span><span class="n">query_in_db_loc</span><span class="p">]</span>
+
+    <span class="c1"># (num_query,), 找当前的距离在db里面是第几小的，也就是看db里面有多少数字比当前dis小，以此得到rank</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="p">(</span><span class="n">query_dis_in_db</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">dis</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">rank</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="top_n_accuracy">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.top_n_accuracy">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">top_n_accuracy</span><span class="p">(</span><span class="n">truths</span><span class="p">,</span> <span class="n">preds</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Top-n accuracy of score rows against integer truth ids (TrajMamba tier).</span>
+
+<span class="sd">    Verbatim extraction from ``scripts/benchmark/trajmamba/scripts/train.py``</span>
+<span class="sd">    L49-L51.  Membership is tested inside</span>
+<span class="sd">    ``np.argsort(-preds, axis=1)[:, :n]``: tied scores are ordered by the</span>
+<span class="sd">    sort implementation itself, which is kept as-is (C9).  Denominator is</span>
+<span class="sd">    ``truths.shape[0]`` exactly as at the site.</span>
+
+<span class="sd">    Two generations of acc@k coexist on purpose (decision C10): the</span>
+<span class="sd">    evaluation-track :func:`trajdl.metrics.loc_pred.next_loc_metrics` computes</span>
+<span class="sd">    ``acc{n}`` with ``torch.topk`` over logits (tie order by topk internals,</span>
+<span class="sd">    key names ``acc1``/``acc5``), while this tier reproduces the TrajMamba</span>
+<span class="sd">    author formula (numpy argsort on scores, key style ``acc@n`` at the call</span>
+<span class="sd">    sites).  They are never merged.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">best_n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">preds</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="p">:</span><span class="n">n</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="nb">float</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">truth</span> <span class="ow">in</span> <span class="n">best_n</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">truth</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">truths</span><span class="p">)))</span>
+        <span class="o">/</span> <span class="n">truths</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="mean_rank_scores_argsort_trajmamba">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_scores_argsort_trajmamba">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mean_rank_scores_argsort_trajmamba</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">target_indices</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;TrajMamba mean-rank tier: double ``argsort`` on score rows, +1.</span>
+
+<span class="sd">    Verbatim extraction of ``mean_rank`` from</span>
+<span class="sd">    ``scripts/benchmark/trajmamba/scripts/train.py`` L66-L69.  Higher scores</span>
+<span class="sd">    rank better; the rank of the target column</span>
+<span class="sd">    is its position in the descending order produced by double ``argsort``</span>
+<span class="sd">    plus one.  Tied rows are ordered by the sort implementation, not by a</span>
+<span class="sd">    documented counting rule, so this path stays separate from the</span>
+<span class="sd">    closed-form organizer (C9) -- the TrajMamba golden rerun compares the</span>
+<span class="sd">    emitted ``&quot;metrics&quot;`` block byte-for-byte, which is only meaningful</span>
+<span class="sd">    while the argsort path is preserved exactly.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">ranks</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">target_indices</span><span class="p">)),</span> <span class="n">target_indices</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)])</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="search_metrics">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.search_metrics">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">search_metrics</span><span class="p">(</span><span class="n">pres</span><span class="p">,</span> <span class="n">labels</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;TrajMamba search-stage dict: acc@1 / acc@5 / mean_rank.</span>
+
+<span class="sd">    Verbatim extraction from ``scripts/benchmark/trajmamba/scripts/train.py``</span>
+<span class="sd">    L71-L73; the ``mean_rank`` identifier resolves to</span>
+<span class="sd">    :func:`mean_rank_scores_argsort_trajmamba` after the extraction (import</span>
+<span class="sd">    plumbing only).  The printed key order of the call site is unchanged</span>
+<span class="sd">    because the dict literal keeps the source order.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;acc@1&quot;</span><span class="p">:</span> <span class="n">top_n_accuracy</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">pres</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">&quot;acc@5&quot;</span><span class="p">:</span> <span class="n">top_n_accuracy</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">pres</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+        <span class="s2">&quot;mean_rank&quot;</span><span class="p">:</span> <span class="n">mean_rank_scores_argsort_trajmamba</span><span class="p">(</span><span class="n">pres</span><span class="p">,</span> <span class="n">labels</span><span class="p">),</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="mr_blue">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.mr_blue">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mr_blue</span><span class="p">(</span><span class="n">dists</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;BLUE retrieval mean-rank tier: pessimistic ``&gt;=`` count over score rows.</span>
+
+<span class="sd">    Verbatim extraction of ``mr`` from</span>
+<span class="sd">    ``scripts/benchmark/blue/scripts/similarity_eval.py`` L28-L31.  The call</span>
+<span class="sd">    site feeds *dot-product similarities* (higher is</span>
+<span class="sd">    better), so ``np.greater_equal(dists.T, np.diag(dists))`` counts, for each</span>
+<span class="sd">    query, the database columns at least as similar as the ground truth -- the</span>
+<span class="sd">    pessimistic last-among-ties rank on the 1-indexed natural base, matching</span>
+<span class="sd">    the TrajCL convention one index shift away from TrjSR&#39;s::</span>
+
+<span class="sd">        pessimistic_le(zero_indexed=False) == last_among_ties(zero_indexed=True) + 1</span>
+
+<span class="sd">    The ``round(..., 5)`` reporting rounding is part of the golden stdout</span>
+<span class="sd">    surface and is therefore part of the tier.  Like the TrajCL tier this is</span>
+<span class="sd">    a matrix-counting path kept verbatim (C9); the closed-form organizer</span>
+<span class="sd">    documents the same mode but no script is rerouted through it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">dists</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">greater_equal</span><span class="p">(</span><span class="n">dists</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">targets</span><span class="p">))</span> <span class="o">/</span> <span class="n">dists</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="hit_ratio">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.metrics.rank.html#trajdl.metrics.rank.hit_ratio">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hit_ratio</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">pred</span><span class="p">,</span> <span class="n">ks</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;BLUE hit-ratio core: HR@k membership of the truth index in top-k rows.</span>
+
+<span class="sd">    Verbatim extraction of ``hit_ratio`` from</span>
+<span class="sd">    ``scripts/benchmark/blue/scripts/similarity_eval.py`` L34-L43.  ``pred``</span>
+<span class="sd">    is the descending-score index matrix produced by</span>
+<span class="sd">    the *call site* (``np.argsort(...)[:, ::-1]`` -- that argsort is dispatch</span>
+<span class="sd">    plumbing and stays in the script); ``truth[i]`` is the ground-truth column</span>
+<span class="sd">    for row ``i``.  Values are ``round(hit / n, 5)`` exactly as at the site.</span>
+
+<span class="sd">    The HR core deliberately does not merge with the TrajMamba</span>
+<span class="sd">    :func:`top_n_accuracy` tier (C9): the two share a concept but differ in</span>
+<span class="sd">    input contract (index matrix vs score matrix), per-row tie order and</span>
+<span class="sd">    rounding, so each benchmark keeps its registered formula.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">hit_k</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">:</span>
+        <span class="n">top_k_pred</span> <span class="o">=</span> <span class="n">pred</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">pred_i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">top_k_pred</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">truth</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">in</span> <span class="n">pred_i</span><span class="p">:</span>
+                <span class="n">hit</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">hit_k</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">hit</span> <span class="o">/</span> <span class="n">pred</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">5</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">hit_k</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

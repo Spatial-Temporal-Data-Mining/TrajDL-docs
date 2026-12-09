@@ -3,8 +3,8 @@ trajdl.common package
 
 .. automodule:: trajdl.common
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------
@@ -14,3 +14,4 @@ Submodules
 
    trajdl.common.enum
    trajdl.common.samples
+   trajdl.common.stats

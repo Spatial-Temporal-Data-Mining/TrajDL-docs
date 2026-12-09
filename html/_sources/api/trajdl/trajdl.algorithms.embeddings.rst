@@ -3,8 +3,8 @@ trajdl.algorithms.embeddings package
 
 .. automodule:: trajdl.algorithms.embeddings
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------
@@ -14,3 +14,6 @@ Submodules
 
    trajdl.algorithms.embeddings.base
    trajdl.algorithms.embeddings.ctle
+   trajdl.algorithms.embeddings.position
+   trajdl.algorithms.embeddings.tale
+   trajdl.algorithms.embeddings.w2v

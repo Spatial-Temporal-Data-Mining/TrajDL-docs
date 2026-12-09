@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>trajdl.datasets.open_source package &#8212; TrajDL 0.1.0 documentation</title>
+    <title>trajdl.datasets.open_source package &#8212; TrajDL 0.2.0a1 documentation</title>
   
   
   
@@ -30,9 +30,9 @@
   <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -42,19 +42,19 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=a1637f0b"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/trajdl/trajdl.datasets.open_source';</script>
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="trajdl.datasets.open_source.conf module" href="trajdl.datasets.open_source.conf.html" />
-    <link rel="prev" title="trajdl.datasets.modules.tuler module" href="trajdl.datasets.modules.tuler.html" />
+    <link rel="prev" title="trajdl.datasets.modules.w2v module" href="trajdl.datasets.modules.w2v.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -175,10 +175,12 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/data_manipulation.html">Data Manipulation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../tools/grid.html">Grid System</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="../../tools/tokenizer.html">Tokenizer</a></li>
 </ul>
 </details></li>
@@ -188,8 +190,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../training/lightning_cli.html">LightningCLI</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
 </ul>
 </details></li>
 </ul>
@@ -199,53 +210,127 @@
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tuler.html">TULER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/t2vec.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/deepmove.html">DeepMove</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/unitraj.html">UniTraj</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Hands-on Example</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/t2vec_example.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/gmvsae_example.html">GMVSAE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/transfertraj_example.html">TransferTraj</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/changelog.html">ChangeLog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supplementary/references.html">Scientific Articles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="trajdl.html">TrajDL</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.common.enum.html">trajdl.common.enum module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.stats.html">trajdl.common.stats module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="trajdl.datasets.html">trajdl.datasets package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
@@ -253,37 +338,69 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.locseq.html">trajdl.datasets.base.locseq module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.traj.html">trajdl.datasets.base.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.hier.html">trajdl.datasets.modules.hier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 current active has-children"><a class="current reference internal" href="#">trajdl.datasets.open_source package</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.session.html">trajdl.datasets.sampler.session module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.base.html">trajdl.grid.base module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -292,22 +409,38 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
 </ul>
 </details></li>
 </ul>
@@ -455,7 +588,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -479,7 +612,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -521,69 +654,390 @@
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareISTDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareISTDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareISTDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareISTDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareISTDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareISTDataset.dataset_name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareJKTDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareJKTDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareJKTDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareJKTDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareJKTDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareJKTDataset.dataset_name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareNYCDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareNYCDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareNYCDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareNYCDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset.mmh3_tables</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareTKYDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareTKYDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareTKYDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.FoursquareTKYDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset.mmh3_tables</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset"><code class="docutils literal notranslate"><span class="pre">GowallaDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.TABLES</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.cache"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.cache()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.dataset_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.mmh3_cache"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.mmh3_cache</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.hf"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.ms"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.ms</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.sha256_original</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.size"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.size</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.GowallaDataset.url"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.url</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.dataset_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.size"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.size</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.url"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.url</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.sha256_original</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.mmh3_cache"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.mmh3_cache</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.check_original_dataset"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.check_original_dataset()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.download"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.download()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.load_cache"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load_cache()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.load"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.TABLES</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.cache"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.cache()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.set_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.set_path()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id0"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.cache()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.cache_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.cache_path</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id1"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.check_original_dataset()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id2"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.dataset_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id3"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.download()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id4"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id5"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load_cache()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id6"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.mmh3_cache</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.cache_dir"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.cache_dir</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.check_original_dataset"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.check_original_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.download"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.download()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.hf"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.load"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.load_cache"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load_cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.meta_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.meta_path</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.ms"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.ms</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.path</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id7"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.set_path()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.set_url"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.set_url()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id8"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.sha256_original</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id9"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.size</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#id10"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.url</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.primary_table"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.primary_table</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.set_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.set_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.size"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.size</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.OpenSourceDataset.table_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.table_path()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset"><code class="docutils literal notranslate"><span class="pre">PortoDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">PortoDataset.TABLES</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.cache"><code class="docutils literal notranslate"><span class="pre">PortoDataset.cache()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">PortoDataset.dataset_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.mmh3_cache"><code class="docutils literal notranslate"><span class="pre">PortoDataset.mmh3_cache</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.hf"><code class="docutils literal notranslate"><span class="pre">PortoDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">PortoDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.ms"><code class="docutils literal notranslate"><span class="pre">PortoDataset.ms</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">PortoDataset.sha256_original</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.size"><code class="docutils literal notranslate"><span class="pre">PortoDataset.size</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.PortoDataset.url"><code class="docutils literal notranslate"><span class="pre">PortoDataset.url</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.raw_files"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.raw_files</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.raw_sha256"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.raw_sha256</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.raw_sizes"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.raw_sizes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteChengduEmbeddingDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.raw_files"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.raw_files</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.raw_sha256"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.raw_sha256</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.raw_sizes"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.raw_sizes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.UniteXianEmbeddingDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.cache"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.check_original_dataset"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.check_original_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.download"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.download()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.hf"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.load"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.ms"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.raw_files"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.raw_files</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.raw_sha256"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.raw_sha256</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.raw_sizes"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.raw_sizes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf.html#trajdl.datasets.open_source.conf.WorldTraceDataset.size"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.size</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.cache"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.cache_dir"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.cache_dir</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.check_original_dataset"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.check_original_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.download"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.download()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.hf"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.load"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.load_cache"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.load_cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.meta_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.meta_path</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.ms"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.path</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.primary_table"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.primary_table</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.set_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.set_path()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.size"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.size</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.OpenSourceDataset.table_path"><code class="docutils literal notranslate"><span class="pre">OpenSourceDataset.table_path()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.ROW_GROUP_TARGET_BYTES"><code class="docutils literal notranslate"><span class="pre">ROW_GROUP_TARGET_BYTES</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.fsync_dir"><code class="docutils literal notranslate"><span class="pre">fsync_dir()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.fsync_file"><code class="docutils literal notranslate"><span class="pre">fsync_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.leaf_codec_paths"><code class="docutils literal notranslate"><span class="pre">leaf_codec_paths()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.parquet_write_options"><code class="docutils literal notranslate"><span class="pre">parquet_write_options()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html#trajdl.datasets.open_source.conf_base.pin_zero_null_flags"><code class="docutils literal notranslate"><span class="pre">pin_zero_null_flags()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.BATCH_ROWS_ENV"><code class="docutils literal notranslate"><span class="pre">BATCH_ROWS_ENV</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.DEFAULT_BATCH_ROWS"><code class="docutils literal notranslate"><span class="pre">DEFAULT_BATCH_ROWS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareISTDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareISTDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareISTDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareISTDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareISTDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareISTDataset.dataset_name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareJKTDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareJKTDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareJKTDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareJKTDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareJKTDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareJKTDataset.dataset_name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareNYCDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareNYCDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareNYCDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareNYCDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">FoursquareNYCDataset.mmh3_tables</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareTKYDataset"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareTKYDataset.city"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset.city</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareTKYDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.FoursquareTKYDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">FoursquareTKYDataset.mmh3_tables</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.TIST2015_CHECKINS_COLUMNS"><code class="docutils literal notranslate"><span class="pre">TIST2015_CHECKINS_COLUMNS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html#trajdl.datasets.open_source.conf_foursquare.tist2015_batch_rows"><code class="docutils literal notranslate"><span class="pre">tist2015_batch_rows()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset"><code class="docutils literal notranslate"><span class="pre">GowallaDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.cache"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.hf"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.ms"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html#trajdl.datasets.open_source.conf_gowalla.GowallaDataset.size"><code class="docutils literal notranslate"><span class="pre">GowallaDataset.size</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset"><code class="docutils literal notranslate"><span class="pre">PortoDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">PortoDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.cache"><code class="docutils literal notranslate"><span class="pre">PortoDataset.cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">PortoDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.hf"><code class="docutils literal notranslate"><span class="pre">PortoDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">PortoDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.ms"><code class="docutils literal notranslate"><span class="pre">PortoDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">PortoDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.PortoDataset.size"><code class="docutils literal notranslate"><span class="pre">PortoDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html#trajdl.datasets.open_source.conf_porto.read_porto_trips"><code class="docutils literal notranslate"><span class="pre">read_porto_trips()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.POINT_LAT"><code class="docutils literal notranslate"><span class="pre">POINT_LAT</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.POINT_LNG"><code class="docutils literal notranslate"><span class="pre">POINT_LNG</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.POINT_ORDER_KEY"><code class="docutils literal notranslate"><span class="pre">POINT_ORDER_KEY</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.SEQ_COLUMN"><code class="docutils literal notranslate"><span class="pre">SEQ_COLUMN</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.TRIPS_TABLE_SCHEMA"><code class="docutils literal notranslate"><span class="pre">TRIPS_TABLE_SCHEMA</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.TRIP_KEY"><code class="docutils literal notranslate"><span class="pre">TRIP_KEY</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteChengduDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.raw_files"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.raw_files</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.raw_sha256"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.raw_sha256</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.raw_sizes"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.raw_sizes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteChengduEmbeddingDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteChengduEmbeddingDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteXianDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.hf"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.ms"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.raw_files"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.raw_files</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.raw_sha256"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.raw_sha256</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.raw_sizes"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.raw_sizes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.UniteXianEmbeddingDataset.size"><code class="docutils literal notranslate"><span class="pre">UniteXianEmbeddingDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.points_to_trip_rows"><code class="docutils literal notranslate"><span class="pre">points_to_trip_rows()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html#trajdl.datasets.open_source.conf_unite.trip_rows_to_points"><code class="docutils literal notranslate"><span class="pre">trip_rows_to_points()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.BUILD_WORKERS_ENV"><code class="docutils literal notranslate"><span class="pre">BUILD_WORKERS_ENV</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.DEFAULT_BUILD_WORKERS"><code class="docutils literal notranslate"><span class="pre">DEFAULT_BUILD_WORKERS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.META_ROW_GROUP_BYTES"><code class="docutils literal notranslate"><span class="pre">META_ROW_GROUP_BYTES</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.OPTIONAL_CORPUS_COLUMNS"><code class="docutils literal notranslate"><span class="pre">OPTIONAL_CORPUS_COLUMNS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.PENDING_HARVEST"><code class="docutils literal notranslate"><span class="pre">PENDING_HARVEST</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.ROW_GROUP_POINTS"><code class="docutils literal notranslate"><span class="pre">ROW_GROUP_POINTS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.RSS_GROUP_BUDGET_BYTES"><code class="docutils literal notranslate"><span class="pre">RSS_GROUP_BUDGET_BYTES</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.TABLE_BUILDERS"><code class="docutils literal notranslate"><span class="pre">TABLE_BUILDERS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.TASK_RAW_BYTES"><code class="docutils literal notranslate"><span class="pre">TASK_RAW_BYTES</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.cache"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.check_original_dataset"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.check_original_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.download"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.download()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.hf"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.load"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.ms"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.raw_files"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.raw_files</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.raw_sha256"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.raw_sha256</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.raw_sizes"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.raw_sizes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.WorldTraceDataset.size"><code class="docutils literal notranslate"><span class="pre">WorldTraceDataset.size</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.check_meta_json"><code class="docutils literal notranslate"><span class="pre">check_meta_json()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.parse_trajectory_member_csv"><code class="docutils literal notranslate"><span class="pre">parse_trajectory_member_csv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.resolve_build_workers"><code class="docutils literal notranslate"><span class="pre">resolve_build_workers()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html#trajdl.datasets.open_source.conf_worldtrace.stream_table"><code class="docutils literal notranslate"><span class="pre">stream_table()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html#trajdl.datasets.open_source.foursquare.read_tist2015"><code class="docutils literal notranslate"><span class="pre">read_tist2015()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html#trajdl.datasets.open_source.foursquare.read_tsmc2014_txt"><code class="docutils literal notranslate"><span class="pre">read_tsmc2014_txt()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html#trajdl.datasets.open_source.foursquare.reencode_latin1"><code class="docutils literal notranslate"><span class="pre">reencode_latin1()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html#trajdl.datasets.open_source.foursquare.tist_checkin_batches"><code class="docutils literal notranslate"><span class="pre">tist_checkin_batches()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html#trajdl.datasets.open_source.foursquare.tist_poi_dimension"><code class="docutils literal notranslate"><span class="pre">tist_poi_dimension()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.h5_frame.html#trajdl.datasets.open_source.h5_frame.read_fixed_frame_store"><code class="docutils literal notranslate"><span class="pre">read_fixed_frame_store()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html#trajdl.datasets.open_source.hasher.Hasher"><code class="docutils literal notranslate"><span class="pre">Hasher</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html#trajdl.datasets.open_source.hasher.Hasher.digest_arrow"><code class="docutils literal notranslate"><span class="pre">Hasher.digest_arrow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html#trajdl.datasets.open_source.hasher.Hasher.digest_arrow_stable"><code class="docutils literal notranslate"><span class="pre">Hasher.digest_arrow_stable()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html#trajdl.datasets.open_source.hasher.Hasher.digest_file"><code class="docutils literal notranslate"><span class="pre">Hasher.digest_file()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html#trajdl.datasets.open_source.hasher.Hasher.digest_parquet"><code class="docutils literal notranslate"><span class="pre">Hasher.digest_parquet()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html#trajdl.datasets.open_source.hasher.Hasher.init_hasher"><code class="docutils literal notranslate"><span class="pre">Hasher.init_hasher()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.HubFile"><code class="docutils literal notranslate"><span class="pre">HubFile</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.HubFile.filename"><code class="docutils literal notranslate"><span class="pre">HubFile.filename</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.HubFile.repo_id"><code class="docutils literal notranslate"><span class="pre">HubFile.repo_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.HubFile.revision"><code class="docutils literal notranslate"><span class="pre">HubFile.revision</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.build_download_error_message"><code class="docutils literal notranslate"><span class="pre">build_download_error_message()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.download_hub_file"><code class="docutils literal notranslate"><span class="pre">download_hub_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.link_into_place"><code class="docutils literal notranslate"><span class="pre">link_into_place()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.hub.html#trajdl.datasets.open_source.hub.resolve_source"><code class="docutils literal notranslate"><span class="pre">resolve_source()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset"><code class="docutils literal notranslate"><span class="pre">PekDataset</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.TABLES"><code class="docutils literal notranslate"><span class="pre">PekDataset.TABLES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.cache"><code class="docutils literal notranslate"><span class="pre">PekDataset.cache()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.dataset_name"><code class="docutils literal notranslate"><span class="pre">PekDataset.dataset_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.hf"><code class="docutils literal notranslate"><span class="pre">PekDataset.hf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.mmh3_tables"><code class="docutils literal notranslate"><span class="pre">PekDataset.mmh3_tables</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.ms"><code class="docutils literal notranslate"><span class="pre">PekDataset.ms</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.sha256_original"><code class="docutils literal notranslate"><span class="pre">PekDataset.sha256_original</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.open_source.pek.html#trajdl.datasets.open_source.pek.PekDataset.size"><code class="docutils literal notranslate"><span class="pre">PekDataset.size</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html#trajdl.datasets.open_source.tale_reproduction.reproduce_author_checkins"><code class="docutils literal notranslate"><span class="pre">reproduce_author_checkins()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html#trajdl.datasets.open_source.tale_reproduction.transform_tist2015"><code class="docutils literal notranslate"><span class="pre">transform_tist2015()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html#trajdl.datasets.open_source.tale_reproduction.transform_tsmc2014"><code class="docutils literal notranslate"><span class="pre">transform_tsmc2014()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.transfertraj_assets.html#trajdl.datasets.open_source.transfertraj_assets.build_transfertraj_assets"><code class="docutils literal notranslate"><span class="pre">build_transfertraj_assets()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.transfertraj_assets.html#trajdl.datasets.open_source.transfertraj_assets.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.utils.html#trajdl.datasets.open_source.utils.decompress_gz"><code class="docutils literal notranslate"><span class="pre">decompress_gz()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.utils.html#trajdl.datasets.open_source.utils.download_file"><code class="docutils literal notranslate"><span class="pre">download_file()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.utils.html#trajdl.datasets.open_source.utils.remove_path"><code class="docutils literal notranslate"><span class="pre">remove_path()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.utils.html#trajdl.datasets.open_source.utils.unzip_file"><code class="docutils literal notranslate"><span class="pre">unzip_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.HUB_CSV_HEADER"><code class="docutils literal notranslate"><span class="pre">HUB_CSV_HEADER</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.HUB_SAMPLE_CSV_ZIP_ENTRY"><code class="docutils literal notranslate"><span class="pre">HUB_SAMPLE_CSV_ZIP_ENTRY</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.WORLDTRACE_SAMPLE_PKL_SHA256"><code class="docutils literal notranslate"><span class="pre">WORLDTRACE_SAMPLE_PKL_SHA256</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.convert_corpus_zip_to_l2"><code class="docutils literal notranslate"><span class="pre">convert_corpus_zip_to_l2()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.csv_text_to_frame"><code class="docutils literal notranslate"><span class="pre">csv_text_to_frame()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.frame_row_to_csv_text"><code class="docutils literal notranslate"><span class="pre">frame_row_to_csv_text()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.hub_sample_csv_path"><code class="docutils literal notranslate"><span class="pre">hub_sample_csv_path()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.iter_corpus_csvs"><code class="docutils literal notranslate"><span class="pre">iter_corpus_csvs()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html#trajdl.datasets.open_source.worldtrace.register_sample_pickle"><code class="docutils literal notranslate"><span class="pre">register_sample_pickle()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -603,12 +1057,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="trajdl.datasets.modules.tuler.html"
+       href="trajdl.datasets.modules.w2v.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">trajdl.datasets.modules.tuler module</p>
+        <p class="prev-next-title">trajdl.datasets.modules.w2v module</p>
       </div>
     </a>
     <a class="right-next"
@@ -631,11 +1085,12 @@
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submodules">Submodules</a></li>
 </ul>

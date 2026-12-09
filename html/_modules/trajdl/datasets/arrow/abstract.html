@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>trajdl.datasets.arrow.abstract &#8212; TrajDL 0.1.0 documentation</title>
+    <title>trajdl.datasets.arrow.abstract &#8212; TrajDL 0.2.0a1 documentation</title>
   
   
   
@@ -29,9 +29,9 @@
   <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -41,12 +41,12 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../../../_static/documentation_options.js?v=a1637f0b"></script>
-    <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/trajdl/datasets/arrow/abstract';</script>
     <link rel="icon" href="../../../../_static/favicon.ico"/>
@@ -174,10 +174,12 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../data/data_manipulation.html">Data Manipulation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tools/grid.html">Grid System</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="../../../../tools/tokenizer.html">Tokenizer</a></li>
 </ul>
 </details></li>
@@ -187,8 +189,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../training/lightning_cli.html">LightningCLI</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
 </ul>
 </details></li>
 </ul>
@@ -198,53 +209,127 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/tuler.html">TULER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/t2vec.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/deepmove.html">DeepMove</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/unitraj.html">UniTraj</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../examples/index.html">Hands-on Example</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../examples/t2vec_example.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../examples/gmvsae_example.html">GMVSAE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/transfertraj_example.html">TransferTraj</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../supplementary/changelog.html">ChangeLog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../supplementary/references.html">Scientific Articles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
@@ -252,37 +337,69 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.base.locseq.html">trajdl.datasets.base.locseq module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.base.traj.html">trajdl.datasets.base.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.hier.html">trajdl.datasets.modules.hier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.sampler.session.html">trajdl.datasets.sampler.session module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.grid.base.html">trajdl.grid.base module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -291,22 +408,38 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
 </ul>
 </details></li>
 </ul>
@@ -374,7 +507,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -438,26 +571,233 @@
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
 
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
-<span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Generator</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">import</span> <span class="nn">polars</span> <span class="k">as</span> <span class="nn">pl</span>
-<span class="kn">import</span> <span class="nn">pyarrow</span> <span class="k">as</span> <span class="nn">pa</span>
-<span class="kn">import</span> <span class="nn">pyarrow.parquet</span> <span class="k">as</span> <span class="nn">pq</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">orjson</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.compute</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.parquet</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">tenumerate</span>
 
-<span class="kn">from</span> <span class="nn">...common.enum</span> <span class="kn">import</span> <span class="n">ArrowColName</span>
-<span class="kn">from</span> <span class="nn">..base</span> <span class="kn">import</span> <span class="n">BaseSeq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...</span><span class="w"> </span><span class="kn">import</span> <span class="n">CoordinateSystem</span><span class="p">,</span> <span class="n">LocSeq</span><span class="p">,</span> <span class="n">LocSeqView</span><span class="p">,</span> <span class="n">Trajectory</span><span class="p">,</span> <span class="n">TrajectoryView</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span> <span class="k">as</span> <span class="n">TRAJDL_VERSION</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...common.enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrowColName</span><span class="p">,</span> <span class="n">SeqType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_record_batch_builder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRAJ_ARROW_SCHEMA</span>
+
+<span class="n">CORE_TABLE_FILENAME</span> <span class="o">=</span> <span class="s2">&quot;core_table.parquet&quot;</span>
+<span class="n">FEATURE_TABLE_FILENAME</span> <span class="o">=</span> <span class="s2">&quot;feature_table.parquet&quot;</span>
+<span class="n">META_FILENAME</span> <span class="o">=</span> <span class="s2">&quot;meta.json&quot;</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="df_to_arrow">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.df_to_arrow">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">df_to_arrow</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an accepted table form into a pyarrow.Table.</span>
+
+<span class="sd">    This is the single raw-table funnel of the Arrow dataset surface:</span>
+<span class="sd">    ``init_from_table`` (both Arrow datasets and the DataModule family) and</span>
+<span class="sd">    ``set_feature_table`` all route their non-dataset inputs through here,</span>
+<span class="sd">    so the accepted set ``{&#39;pyarrow.Table&#39;}`` — the contract&#39;s one coherent</span>
+<span class="sd">    table shape set (data-boundary contract C1, narrowed by the polars-free</span>
+<span class="sd">    runtime ruling 13: the polars arm was deleted, ``pa.table(...)`` /</span>
+<span class="sd">    ``pyarrow.parquet.read_table`` is the documented migration path) — is</span>
+<span class="sd">    enforced identically at every entry point.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    table : pa.Table</span>
+<span class="sd">        The input table; pyarrow is the only supported form (the polars</span>
+<span class="sd">        input arm was removed by the polars-free runtime ruling — convert</span>
+<span class="sd">        with pyarrow before entering).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``table`` is not a pyarrow.Table.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">table</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`table` should be an instance of {&#39;pyarrow.Table&#39;}&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="check_columns_exist">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.check_columns_exist">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_columns_exist</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span> <span class="n">required_columns</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify that all required columns exist in an Arrow table.</span>
+
+<span class="sd">    Shared predicate for the ``check_table`` implementations of the Arrow</span>
+<span class="sd">    dataset subclasses.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    table : pa.Table</span>
+<span class="sd">        The table to inspect.</span>
+<span class="sd">    required_columns : Iterable[str]</span>
+<span class="sd">        Column names that must be present in the table.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If any required column is missing; the message names the offending</span>
+<span class="sd">        column(s).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">required_columns</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">column_names</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Missing required column(s): </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">. &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;Present columns: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">column_names</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="points_column">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.points_column">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">points_column</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">allow_nulls</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return column ``name`` of a points table as a single contiguous Array.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``allow_nulls`` is False and the column contains nulls.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">combine_chunks</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">allow_nulls</span> <span class="ow">and</span> <span class="n">arr</span><span class="o">.</span><span class="n">null_count</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Column &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; must not contain nulls.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">arr</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_epoch_seconds</span><span class="p">(</span><span class="n">arr</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a timestamp column to int64 epoch seconds.</span>
+
+<span class="sd">    Integer columns are taken as epoch seconds as-is; ``timestamp`` columns</span>
+<span class="sd">    of any unit / timezone are floored (not truncated toward zero, so</span>
+<span class="sd">    pre-1970 sub-second values round down) to whole seconds.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_integer</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">arr</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">int64</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_timestamp</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
+        <span class="c1"># Drop the timezone first: Arrow stores UTC values, so this is a</span>
+        <span class="c1"># metadata-only cast and the flooring below happens in UTC.</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">timestamp</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">unit</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">arr</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">unit</span> <span class="o">!=</span> <span class="s2">&quot;s&quot;</span><span class="p">:</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">floor_temporal</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">&quot;second&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">timestamp</span><span class="p">(</span><span class="s2">&quot;s&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">arr</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">int64</span><span class="p">())</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;Column &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; must be an integer (epoch seconds) or timestamp &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;column, got </span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">.&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_group_contiguous_runs</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Locate the runs of a key column grouped contiguously.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    key : pa.Array</span>
+<span class="sd">        Null-free key column; equal keys must be adjacent.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    offsets : pa.Array</span>
+<span class="sd">        int64, length ``n_groups + 1``: group ``i`` spans</span>
+<span class="sd">        ``[offsets[i], offsets[i + 1])``.</span>
+<span class="sd">    first_idx : pa.Array</span>
+<span class="sd">        int64, length ``n_groups``: index of each group&#39;s first row, in</span>
+<span class="sd">        first-appearance order.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a key value occurs in more than one run (not contiguous).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="n">first_idx</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">pa</span><span class="o">.</span><span class="n">int64</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">not_equal</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">key</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">run_starts</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">pc</span><span class="o">.</span><span class="n">indices_nonzero</span><span class="p">(</span><span class="n">changed</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">int64</span><span class="p">())</span>
+        <span class="n">first_idx</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">concat_arrays</span><span class="p">([</span><span class="n">pa</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="n">pa</span><span class="o">.</span><span class="n">int64</span><span class="p">()),</span> <span class="n">run_starts</span><span class="p">])</span>
+    <span class="c1"># One aggregate scalar per call (not per row).</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">first_idx</span><span class="p">)</span> <span class="o">!=</span> <span class="n">pc</span><span class="o">.</span><span class="n">count_distinct</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">as_py</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;points must be grouped contiguously by seq_key&quot;</span><span class="p">)</span>
+    <span class="n">offsets</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">concat_arrays</span><span class="p">([</span><span class="n">first_idx</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">n</span><span class="p">],</span> <span class="n">pa</span><span class="o">.</span><span class="n">int64</span><span class="p">())])</span>
+    <span class="k">return</span> <span class="n">offsets</span><span class="p">,</span> <span class="n">first_idx</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coord_system_name</span><span class="p">(</span><span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the meta.json sidecar name of a coordinate system.</span>
+
+<span class="sd">    PyO3 enum doesn&#39;t have .name, so we extract it from the string representation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">coord_system</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">coord_system</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coord_system_from_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Recover the coordinate system from its meta.json sidecar name.</span>
+
+<span class="sd">    PyO3 enum doesn&#39;t support subscripting, use getattr instead.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">CoordinateSystem</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_sidecar_coord</span><span class="p">(</span>
+    <span class="bp">cls</span><span class="p">,</span> <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sidecar</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Turn the construction gate&#39;s rejection of a sidecar-parsed coord into</span>
+<span class="sd">    cache guidance: a persisted meta.json declares the coordinate system, and</span>
+<span class="sd">    the only repair for a sidecar that violates the class policy is to</span>
+<span class="sd">    regenerate the cache — a constructor argument is not reachable here.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="n">_check_coord_system</span><span class="p">(</span><span class="n">coord_system</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">sidecar</span><span class="si">}</span><span class="s2"> declares coord_system=&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">_coord_system_name</span><span class="p">(</span><span class="n">coord_system</span><span class="p">)</span><span class="si">!r}</span><span class="s2">, which </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does &quot;</span>
+            <span class="s2">&quot;not accept: the coordinate system is decided at construction and &quot;</span>
+            <span class="s2">&quot;read from this sidecar on load. Regenerate the cache (save/share) &quot;</span>
+            <span class="s2">&quot;with the current TrajDL version.&quot;</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_meta_payload</span><span class="p">(</span><span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The single construction point for the meta.json sidecar content.</span>
+
+<span class="sd">    ``save()`` (persisted to disk) and ``share()`` (written into /dev/shm)</span>
+<span class="sd">    both produce the sidecar through this function, and ``load()`` and</span>
+<span class="sd">    ``load_from_shm()`` both parse it through ``_coord_system_from_name`` —</span>
+<span class="sd">    the persisted and shared-memory paths share a single basis for</span>
+<span class="sd">    coord_system.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="n">TRAJDL_VERSION</span><span class="p">,</span> <span class="s2">&quot;coord_system&quot;</span><span class="p">:</span> <span class="n">_coord_system_name</span><span class="p">(</span><span class="n">coord_system</span><span class="p">)}</span>
 
 
 <div class="viewcode-block" id="BaseArrowDataset">
 <a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset">[docs]</a>
-<span class="k">class</span> <span class="nc">BaseArrowDataset</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span> <span class="n">unsafe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BaseArrowDataset</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span>
+        <span class="n">unsafe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Initialize the BaseArrowDataset.</span>
 
@@ -467,19 +807,81 @@
 <span class="sd">            The input Arrow table to initialize the dataset.</span>
 <span class="sd">        unsafe : bool, optional</span>
 <span class="sd">            If set to True, the correctness of the input table will not be checked.</span>
+<span class="sd">        coord_system : CoordinateSystem, optional</span>
+<span class="sd">            The coordinate system of the trajectory data. Mandatory (checked</span>
+<span class="sd">            by ``_check_coord_system``) for datasets that carry coordinates;</span>
+<span class="sd">            ``None`` (checked by ``_check_coord_system``) for datasets that</span>
+<span class="sd">            carry no coordinate semantics.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If unsafe is False and the table fails the validation check.</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``coord_system`` violates the subclass&#39;s coordinate policy.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_coord_system</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_coord_system</span><span class="p">(</span><span class="n">coord_system</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">unsafe</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">check_table</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">table</span> <span class="o">=</span> <span class="n">table</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">core_table</span> <span class="o">=</span> <span class="n">table</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_coord_system</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span> <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Enforce the subclass&#39;s coordinate-system construction policy.</span>
+
+<span class="sd">        Called by ``__init__`` before anything else, so every construction</span>
+<span class="sd">        path (direct construction, ``init_from_arrow``, ``init_from_table``,</span>
+<span class="sd">        ``init_from_seqs``, ``load``, ``load_from_shm``, row slicing) funnels</span>
+<span class="sd">        through the same gate. The coordinate system is decided once, at</span>
+<span class="sd">        construction time; runtime never infers numbers into a coordinate</span>
+<span class="sd">        system.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        coord_system : CoordinateSystem | None</span>
+<span class="sd">            The value passed to the constructor.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        CoordinateSystem | None</span>
+<span class="sd">            The validated value to store on the dataset.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the value violates the subclass&#39;s policy.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        Subclass policies are deliberately opposite: a trajectory dataset</span>
+<span class="sd">        requires an explicit coordinate system (a raw table carries none, so</span>
+<span class="sd">        a default would silently mislabel the data), while a location-sequence</span>
+<span class="sd">        dataset requires ``None`` (it has no coordinate semantics at all).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+            <span class="s2">&quot;Subclasses should implement this method.&quot;</span>
+        <span class="p">)</span>  <span class="c1"># pragma: no cover</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">seq</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">coord_system</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the coordinate system of the dataset.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        CoordinateSystem | None</span>
+<span class="sd">            The coordinate system of the trajectory data; ``None`` for</span>
+<span class="sd">            datasets without coordinate semantics (``LocSeqDataset``).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coord_system</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">seq</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the SEQ column from the Arrow table.</span>
 
@@ -488,10 +890,10 @@
 <span class="sd">        pa.lib.ChunkedArray</span>
 <span class="sd">            The SEQ column as a ChunkedArray.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">SEQ</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">SEQ</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">entity_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">entity_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the ENTITY_ID column from the Arrow table.</span>
 
@@ -500,46 +902,10 @@
 <span class="sd">        pa.lib.ChunkedArray</span>
 <span class="sd">            The ENTITY_ID column as a ChunkedArray.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">ENTITY_ID</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">ENTITY_ID</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">ts_seq</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get the TS_SEQ column from the Arrow table.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        pa.lib.ChunkedArray</span>
-<span class="sd">            The TS_SEQ column as a ChunkedArray.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">TS_SEQ</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">ts_delta</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get the TS_DELTA column from the Arrow table.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        pa.lib.ChunkedArray</span>
-<span class="sd">            The TS_DELTA column as a ChunkedArray.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">TS_DELTA</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">dis_delta</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Get the DIS_DELTA column from the Arrow table.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        pa.lib.ChunkedArray</span>
-<span class="sd">            The DIS_DELTA column as a ChunkedArray.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">DIS_DELTA</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">start_ts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start_ts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the START_TS column from the Arrow table.</span>
 
@@ -548,13 +914,25 @@
 <span class="sd">        pa.lib.ChunkedArray</span>
 <span class="sd">            The START_TS column as a ChunkedArray.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">START_TS</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">START_TS</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ts_seq</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the TS_SEQ column from the Arrow table.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pa.lib.ChunkedArray</span>
+<span class="sd">            The TS_SEQ column as a ChunkedArray.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">TS_SEQ</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BaseArrowDataset.schema">
 <a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.schema">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">schema</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">Schema</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">schema</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">Schema</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Abstract method to define the Arrow schema for the dataset.</span>
 
@@ -576,7 +954,7 @@
 <div class="viewcode-block" id="BaseArrowDataset.check_table">
 <a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.check_table">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">check_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Check the validity of the input table.</span>
 
@@ -597,10 +975,188 @@
         <span class="p">)</span>  <span class="c1"># pragma: no cover</span></div>
 
 
+<div class="viewcode-block" id="BaseArrowDataset.init_from_seqs">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.init_from_seqs">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_from_seqs</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">seqs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">LocSeq</span> <span class="o">|</span> <span class="n">Trajectory</span><span class="p">],</span>
+        <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8192</span><span class="p">,</span>
+        <span class="n">use_rust</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize the dataset from an iterable of location sequences.</span>
+
+<span class="sd">        A single ``for`` loop drives both the LocSeq and Trajectory paths:</span>
+<span class="sd">        each sequence is type-checked against the subclass&#39;s schema as it</span>
+<span class="sd">        is consumed, accumulated into a per-batch buffer, and — once the</span>
+<span class="sd">        buffer reaches ``chunk_size`` — handed to either the Rust</span>
+<span class="sd">        ``RecordBatch`` builder (``use_rust=True``, default; ~10× faster</span>
+<span class="sd">        on large inputs) or the legacy Python ``pa.RecordBatch.from_pydict``</span>
+<span class="sd">        path (``use_rust=False``, kept for parity testing and as a</span>
+<span class="sd">        fallback). Generators and lists are treated identically; nothing</span>
+<span class="sd">        about the public API depends on the input being materialized.</span>
+
+<span class="sd">        For ``TrajectoryDataset``, the coordinate system is **inferred</span>
+<span class="sd">        from the inputs**: every ``Trajectory`` already carries its own</span>
+<span class="sd">        ``coord_system``, so the dataset&#39;s coord_system is simply the</span>
+<span class="sd">        single value shared by all inputs. Mixed coordinate systems</span>
+<span class="sd">        within one call are rejected. There is no separate</span>
+<span class="sd">        ``coord_system`` parameter — that would be a redundant second</span>
+<span class="sd">        source of truth, and a wrong value would silently mislabel the</span>
+<span class="sd">        dataset. To project trajectories into another coordinate system,</span>
+<span class="sd">        do so explicitly before calling (e.g.</span>
+<span class="sd">        ``traj.to_web_mercator()``); this method never rewrites</span>
+<span class="sd">        coordinate values.</span>
+
+<span class="sd">        ``LocSeqDataset`` has no coordinates of its own; the dataset&#39;s</span>
+<span class="sd">        ``coord_system`` is always ``None``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        seqs : Iterable[LocSeq | Trajectory]</span>
+<span class="sd">            Sequence objects to ingest. Generators are fully supported and</span>
+<span class="sd">            preferred for large inputs to keep peak memory bounded by</span>
+<span class="sd">            ``chunk_size`` items at a time.</span>
+<span class="sd">        chunk_size : int, optional</span>
+<span class="sd">            Number of sequences accumulated before flushing into a</span>
+<span class="sd">            ``pa.RecordBatch``. Default: 8192.</span>
+<span class="sd">        use_rust : bool, optional</span>
+<span class="sd">            If ``True`` (default), each chunk is converted via the Rust</span>
+<span class="sd">            zero-copy builder under ``trajdl.datasets.arrow.builder``.</span>
+<span class="sd">            If ``False``, the chunk is built via Python&#39;s</span>
+<span class="sd">            ``pa.RecordBatch.from_pydict`` — slower but useful for</span>
+<span class="sd">            equivalence testing and as a portability fallback.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        BaseArrowDataset</span>
+<span class="sd">            A new dataset whose ``core_table`` is the concatenation of all</span>
+<span class="sd">            per-chunk ``RecordBatch`` instances.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``chunk_size &lt;= 0``; if any sequence&#39;s runtime type does</span>
+<span class="sd">            not match the schema; or, on the Trajectory path, if the</span>
+<span class="sd">            input sequences carry zero or more than one distinct</span>
+<span class="sd">            coordinate system.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">chunk_size</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;chunk_size must be positive.&quot;</span><span class="p">)</span>
+
+        <span class="n">is_traj_schema</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">schema</span><span class="p">()</span> <span class="o">==</span> <span class="n">TRAJ_ARROW_SCHEMA</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">schema</span><span class="p">()</span>
+
+        <span class="n">expected_type</span> <span class="o">=</span> <span class="n">Trajectory</span> <span class="k">if</span> <span class="n">is_traj_schema</span> <span class="k">else</span> <span class="n">LocSeq</span>
+        <span class="n">builder</span> <span class="o">=</span> <span class="n">make_record_batch_builder</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">use_rust</span><span class="o">=</span><span class="n">use_rust</span><span class="p">)</span>
+
+        <span class="n">batches</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">pa</span><span class="o">.</span><span class="n">RecordBatch</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># Only populated on the Trajectory path; LocSeq has no coordinates.</span>
+        <span class="n">all_coord_systems</span><span class="p">:</span> <span class="nb">set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_flush_chunk</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">builder</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="n">batches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">seq</span> <span class="ow">in</span> <span class="n">tenumerate</span><span class="p">(</span><span class="n">seqs</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s2">&quot;constructing dataset&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seq</span><span class="p">,</span> <span class="n">expected_type</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;item at index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2"> is </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;expected </span><span class="si">{</span><span class="n">expected_type</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> for this dataset&quot;</span>
+                <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">is_traj_schema</span><span class="p">:</span>
+                <span class="n">all_coord_systems</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">coord_system</span><span class="p">)</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="p">(</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">chunk_size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">_flush_chunk</span><span class="p">()</span>
+
+        <span class="n">_flush_chunk</span><span class="p">()</span>
+
+        <span class="n">arrow_table</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="o">.</span><span class="n">from_batches</span><span class="p">(</span><span class="n">batches</span><span class="p">,</span> <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">)</span>
+
+        <span class="c1"># Trajectory: infer coord_system from inputs (single source of</span>
+        <span class="c1"># truth). Empty input → 0 coord systems → error, matching the</span>
+        <span class="c1"># historical contract.</span>
+        <span class="c1"># LocSeq: coord_system is always None (no coordinates).</span>
+        <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">is_traj_schema</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_coord_systems</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;only 1 coordinate system should exists in seqs&quot;</span><span class="p">)</span>
+            <span class="n">coord_system</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">all_coord_systems</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="n">arrow_table</span><span class="p">,</span> <span class="n">coord_system</span><span class="o">=</span><span class="n">coord_system</span><span class="p">)</span></div>
+
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init_from_grouped_points</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">points</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">seq_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">point_values</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span>
+        <span class="n">ts</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">entity_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Shared vectorized core of the subclasses&#39; ``init_from_points``.</span>
+
+<span class="sd">        ``point_values`` is the per-point ``seq`` child array already in the</span>
+<span class="sd">        schema&#39;s value type (one entry per row of ``points``); it is grouped</span>
+<span class="sd">        into one ``seq`` list per run of ``seq_key`` via the run offsets.</span>
+<span class="sd">        The caller is responsible for checking that the named columns exist.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">offsets</span><span class="p">,</span> <span class="n">first_idx</span> <span class="o">=</span> <span class="n">_group_contiguous_runs</span><span class="p">(</span><span class="n">points_column</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">seq_key</span><span class="p">))</span>
+        <span class="n">n_groups</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">first_idx</span><span class="p">)</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">schema</span><span class="p">()</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_field_type</span><span class="p">(</span><span class="n">col</span><span class="p">:</span> <span class="n">ArrowColName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">DataType</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">schema</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">col</span><span class="o">.</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">type</span>
+
+        <span class="n">seq</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">LargeListArray</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span>
+            <span class="n">offsets</span><span class="p">,</span> <span class="n">point_values</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">_field_type</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">SEQ</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">entity_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">entity_ids</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">nulls</span><span class="p">(</span><span class="n">n_groups</span><span class="p">,</span> <span class="n">_field_type</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">ENTITY_ID</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">entity_ids</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">take</span><span class="p">(</span>
+                <span class="n">points_column</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">entity_id</span><span class="p">,</span> <span class="n">allow_nulls</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">first_idx</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">_field_type</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">ENTITY_ID</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">ts</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">start_ts</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">nulls</span><span class="p">(</span><span class="n">n_groups</span><span class="p">,</span> <span class="n">_field_type</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">START_TS</span><span class="p">))</span>
+            <span class="n">ts_seq</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">nulls</span><span class="p">(</span><span class="n">n_groups</span><span class="p">,</span> <span class="n">_field_type</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">TS_SEQ</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ts_values</span> <span class="o">=</span> <span class="n">_epoch_seconds</span><span class="p">(</span><span class="n">points_column</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">ts</span><span class="p">),</span> <span class="n">ts</span><span class="p">)</span>
+            <span class="n">start_ts</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">ts_values</span><span class="p">,</span> <span class="n">first_idx</span><span class="p">)</span>
+            <span class="n">ts_seq</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">LargeListArray</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span>
+                <span class="n">offsets</span><span class="p">,</span> <span class="n">ts_values</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">_field_type</span><span class="p">(</span><span class="n">ArrowColName</span><span class="o">.</span><span class="n">TS_SEQ</span><span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">ArrowColName</span><span class="o">.</span><span class="n">SEQ</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">seq</span><span class="p">,</span>
+            <span class="n">ArrowColName</span><span class="o">.</span><span class="n">ENTITY_ID</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">entity_ids</span><span class="p">,</span>
+            <span class="n">ArrowColName</span><span class="o">.</span><span class="n">START_TS</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">start_ts</span><span class="p">,</span>
+            <span class="n">ArrowColName</span><span class="o">.</span><span class="n">TS_SEQ</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">ts_seq</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">columns</span><span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">],</span> <span class="n">schema</span><span class="o">=</span><span class="n">schema</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">,</span> <span class="n">coord_system</span><span class="o">=</span><span class="n">coord_system</span><span class="p">)</span>
+
 <div class="viewcode-block" id="BaseArrowDataset.init_from_arrow">
 <a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.init_from_arrow">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">init_from_arrow</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_from_arrow</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span>
+        <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span><span class="p">,</span>
+    <span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Initialize the dataset from an Arrow table.</span>
 
@@ -608,6 +1164,8 @@
 <span class="sd">        ----------</span>
 <span class="sd">        table : pa.Table</span>
 <span class="sd">            The Arrow table to initialize the dataset.</span>
+<span class="sd">        coord_system : CoordinateSystem</span>
+<span class="sd">            The coordinate system of the trajectory data.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -630,22 +1188,26 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">arrays</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
         <span class="n">new_table</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span><span class="n">arrays</span><span class="p">,</span> <span class="n">schema</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">schema</span><span class="p">())</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="n">new_table</span><span class="p">)</span>  <span class="c1"># Updated to return the new_table</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="n">new_table</span><span class="p">,</span> <span class="n">coord_system</span><span class="o">=</span><span class="n">coord_system</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BaseArrowDataset.init_from_table">
 <a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.init_from_table">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">init_from_table</span><span class="p">(</span>
-        <span class="bp">cls</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_from_table</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">,</span>
+        <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Initialize the dataset from a Polars, Pandas, or Arrow table.</span>
+<span class="sd">        Initialize the dataset from an Arrow table.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        table : Union[pa.Table, pl.DataFrame, pd.DataFrame]</span>
+<span class="sd">        table : pa.Table</span>
 <span class="sd">            The input table to initialize the dataset.</span>
+<span class="sd">        coord_system : CoordinateSystem</span>
+<span class="sd">            The coordinate system of the trajectory data.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -657,46 +1219,46 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If the input is not one of the accepted table types.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
-            <span class="n">arrow_table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">to_arrow</span><span class="p">()</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
-            <span class="n">arrow_table</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="o">.</span><span class="n">from_pandas</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">):</span>
-            <span class="n">arrow_table</span> <span class="o">=</span> <span class="n">table</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;`table` should be an instance of {&#39;pyarrow.Table&#39;, &#39;polars.DataFrame&#39;, &#39;pandas.DataFrame&#39;}&quot;</span>
-            <span class="p">)</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">init_from_arrow</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="n">arrow_table</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">init_from_arrow</span><span class="p">(</span>
+            <span class="n">table</span><span class="o">=</span><span class="n">df_to_arrow</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">),</span> <span class="n">coord_system</span><span class="o">=</span><span class="n">coord_system</span>
+        <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="BaseArrowDataset.init_from_parquet">
-<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.init_from_parquet">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">init_from_parquet</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init_from_parquet</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">coord_system</span><span class="p">:</span> <span class="n">CoordinateSystem</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Initialize the dataset from a Parquet file.</span>
+<span class="sd">        Initialize the dataset from the core Parquet file (internal method).</span>
+
+<span class="sd">        This method is used internally by load() to read the core table</span>
+<span class="sd">        (core_table.parquet) of a saved dataset. The core table contains</span>
+<span class="sd">        the essential sequence data (seq, entity_id, start_ts, ts_seq).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        path : str</span>
-<span class="sd">            The file path to the Parquet file.</span>
+<span class="sd">            The file path to the core Parquet file (e.g., dataset_dir/core_table.parquet).</span>
+<span class="sd">            This should be an explicit file path, not a directory.</span>
+<span class="sd">        coord_system : CoordinateSystem</span>
+<span class="sd">            The coordinate system of the trajectory data.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        BaseArrowDataset</span>
-<span class="sd">            An instance of the dataset initialized from the Parquet file.</span>
+<span class="sd">            An instance of the dataset initialized from the core Parquet file.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
-<span class="sd">        Due to differences in handling List[List[Float32]] across different frameworks,</span>
-<span class="sd">        it is recommended to read the file using PyArrow and try to convert types where necessary.</span>
+<span class="sd">        For loading a complete dataset including feature tables, use load() instead.</span>
+<span class="sd">        This method only reads the core table and does not handle feature tables.</span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">arrow_table</span> <span class="o">=</span> <span class="n">pq</span><span class="o">.</span><span class="n">read_table</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">init_from_arrow</span><span class="p">(</span><span class="n">arrow_table</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">init_from_arrow</span><span class="p">(</span><span class="n">pq</span><span class="o">.</span><span class="n">read_table</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">coord_system</span><span class="o">=</span><span class="n">coord_system</span><span class="p">)</span>
 
-
-    <span class="k">def</span> <span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the number of rows in the dataset.</span>
 
@@ -705,9 +1267,9 @@
 <span class="sd">        int</span>
 <span class="sd">            The number of rows in the dataset.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Retrieve a single row from the dataset.</span>
 
@@ -721,9 +1283,20 @@
 <span class="sd">        BaseArrowDataset</span>
 <span class="sd">            A new dataset containing the requested rows.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">unsafe</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span>
+            <span class="n">table</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="n">unsafe</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">coord_system</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_coord_system</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># empty-table disposition: see __getitems__ — an empty-but-present</span>
+        <span class="c1"># feature_table must travel with the sliced dataset rather than be</span>
+        <span class="c1"># dropped by a truthy check.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ds</span>
+        <span class="n">ds</span><span class="o">.</span><span class="n">set_feature_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">ds</span>
 
-    <span class="k">def</span> <span class="nf">__getitems__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getitems__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -732,57 +1305,239 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        indices : List[Union[int, Iterable[int], Iterable[np.int64], np.ndarray]]</span>
-<span class="sd">            The indices of the rows to retrieve.</span>
+<span class="sd">            A list of indices. Can be a flat list of integers or a list of iterables which will be flattened.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        BaseArrowDataset</span>
 <span class="sd">            A new dataset containing the requested rows.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Named raw fast path (data-boundary keep-list, collate dispatch):</span>
+        <span class="c1"># the all-int check is the container validation — a flat run of</span>
+        <span class="c1"># Python/numpy integers is what a plain</span>
+        <span class="c1"># DataLoader collate hands over (rows are addressed by the schema&#39;s</span>
+        <span class="c1"># own table slicing, never by positional column arithmetic); any</span>
+        <span class="c1"># other element shape takes the flatten branch, which additionally</span>
+        <span class="c1"># absorbs the nested one-element lists a BatchSampler emits around</span>
+        <span class="c1"># numpy index arrays.</span>
         <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="k">for</span> <span class="n">tmp</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">):</span>
             <span class="n">new_indices</span> <span class="o">=</span> <span class="n">indices</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">new_indices</span> <span class="o">=</span> <span class="p">(</span><span class="n">idx</span> <span class="k">for</span> <span class="n">index_list</span> <span class="ow">in</span> <span class="n">indices</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">index_list</span><span class="p">)</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">new_indices</span><span class="p">)</span>
-        <span class="n">table</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">concat_tables</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">,</span> <span class="n">unsafe</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">new_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">idx</span> <span class="k">for</span> <span class="n">index_list</span> <span class="ow">in</span> <span class="n">indices</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">index_list</span><span class="p">]</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">new_indices</span><span class="p">)</span>
+        <span class="n">core_table</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">concat_tables</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+        <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span>
+            <span class="n">table</span><span class="o">=</span><span class="n">core_table</span><span class="p">,</span> <span class="n">unsafe</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">coord_system</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_coord_system</span>
+        <span class="p">)</span>
+        <span class="c1"># `is not None` rather than truthiness: a 0-row feature_table is a</span>
+        <span class="c1"># present table, and a truthy check silently dropped it instead of</span>
+        <span class="c1"># letting set_feature_table enforce the row-alignment invariant.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ds</span>
 
-<div class="viewcode-block" id="BaseArrowDataset.save">
-<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.save">[docs]</a>
-    <span class="k">def</span> <span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Save the dataset to a Parquet file.</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">new_indices</span><span class="p">)</span>
+        <span class="n">ds</span><span class="o">.</span><span class="n">set_feature_table</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">concat_tables</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">ds</span>
+
+<div class="viewcode-block" id="BaseArrowDataset.get_feature">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.get_feature">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">feature_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get a single feature value by row index and column name.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        path : Union[str, Path]</span>
-<span class="sd">            The file path to save the dataset.</span>
+<span class="sd">        idx : int</span>
+<span class="sd">            Row index.</span>
+<span class="sd">        feature_col : str</span>
+<span class="sd">            Column name in the feature table.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Any</span>
+<span class="sd">            The Python-native value at ``feature_table[feature_col][idx]``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``feature_table`` is None or ``feature_col`` does not exist.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;feature_table is None. You should set feature_table at first.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">feature_col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="o">.</span><span class="n">column_names</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;feature_col: </span><span class="si">{</span><span class="n">feature_col</span><span class="si">}</span><span class="s2"> not exists.&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">[</span><span class="n">feature_col</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">as_py</span><span class="p">()</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">feature_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Names of the feature-table columns (empty list when no feature table is set).</span>
+
+<span class="sd">        Public read face of the feature schema: cross-module code asks *which*</span>
+<span class="sd">        features exist through this accessor instead of reaching into the</span>
+<span class="sd">        dataset&#39;s internal table attributes (data-boundary contract C11).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list[str]</span>
+<span class="sd">            Column names in feature-table order; ``[]`` when no feature table</span>
+<span class="sd">            has been set via :meth:`set_feature_table`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="o">.</span><span class="n">column_names</span><span class="p">)</span>
+
+<div class="viewcode-block" id="BaseArrowDataset.get_feature_column">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.get_feature_column">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_feature_column</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pa</span><span class="o">.</span><span class="n">ChunkedArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whole feature column as a ``pa.ChunkedArray`` (column-level sibling of :meth:`get_feature`).</span>
+
+<span class="sd">        Serves columnar consumers (the zero-copy ``trajdl.datasets.arrow.convert``</span>
+<span class="sd">        helpers, vectorized numpy reads) on the sanctioned accessor route: the</span>
+<span class="sd">        returned object is the same chunked column a direct</span>
+<span class="sd">        ``feature_table[feature_col]`` read produced, without exposing the</span>
+<span class="sd">        internal table itself (data-boundary contract C11).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        feature_col : str</span>
+<span class="sd">            Column name in the feature table.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pa.ChunkedArray</span>
+<span class="sd">            The whole column, chunking preserved (no copy, no rechunk).</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If no feature table is set or ``feature_col`` does not exist.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;feature_table is None. You should set feature_table at first.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">feature_col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="o">.</span><span class="n">column_names</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;feature_col: </span><span class="si">{</span><span class="n">feature_col</span><span class="si">}</span><span class="s2"> not exists.&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">[</span><span class="n">feature_col</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.iter_feature">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.iter_feature">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iter_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;feature_table is None. You should set feature_table at first.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">feature_col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="o">.</span><span class="n">column_names</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;feature_col: </span><span class="si">{</span><span class="n">feature_col</span><span class="si">}</span><span class="s2"> not exists.&quot;</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">[</span><span class="n">feature_col</span><span class="p">]:</span>
+            <span class="k">yield</span> <span class="n">item</span><span class="o">.</span><span class="n">as_py</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.set_feature_table">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.set_feature_table">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_feature_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">feature_table</span> <span class="o">=</span> <span class="n">df_to_arrow</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">feature_table</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;size of feature_table should be equal to current dataset.&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span> <span class="o">=</span> <span class="n">feature_table</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.with_feature_table">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.with_feature_table">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">with_feature_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">feature_table</span><span class="p">:</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_feature_table</span><span class="p">(</span><span class="n">feature_table</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.save">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">force</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save the dataset to a folder.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str | Path</span>
+<span class="sd">            The folder to save the dataset.</span>
+
+<span class="sd">        force: bool, optional</span>
+<span class="sd">            If set to True, TrajDL will overwrite some files in this folder.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
-<span class="sd">        If the provided path does not end with &#39;.parquet&#39;, it will be appended automatically.</span>
+<span class="sd">        The dataset is stored in a folder that contains:</span>
+<span class="sd">        - core_table.parquet: The core data (seq, entity_id, start_ts, ts_seq)</span>
+<span class="sd">        - feature_table.parquet: Optional feature data</span>
+<span class="sd">        - meta.json: Metadata including coordinate system</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span> <span class="o">!=</span> <span class="s2">&quot;.parquet&quot;</span><span class="p">:</span>
-            <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">&quot;.parquet&quot;</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">path</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">force</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">FileExistsError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;path </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> already exists.&quot;</span><span class="p">)</span>
 
-        <span class="n">folder</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">parent</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">pq</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span></div>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">pq</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="p">,</span> <span class="n">p</span> <span class="o">/</span> <span class="n">CORE_TABLE_FILENAME</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">:</span>
+            <span class="n">pq</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">,</span> <span class="n">p</span> <span class="o">/</span> <span class="n">FEATURE_TABLE_FILENAME</span><span class="p">)</span>
+
+        <span class="c1"># Save metadata (coord_system travels in the meta.json sidecar)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="n">META_FILENAME</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">orjson</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">_meta_payload</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_coord_system</span><span class="p">)))</span></div>
 
 
-<div class="viewcode-block" id="BaseArrowDataset.to_polars">
-<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.to_polars">[docs]</a>
-    <span class="k">def</span> <span class="nf">to_polars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">pl</span><span class="o">.</span><span class="n">from_arrow</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="BaseArrowDataset.sub_classes_construction">
-<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.sub_classes_construction">[docs]</a>
-    <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">sub_classes_construction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BaseSeq</span><span class="p">:</span>
+<div class="viewcode-block" id="BaseArrowDataset.load">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.load">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        这个方法是将table的一行数据转换为单条序列的实例</span>
+<span class="sd">        Load the dataset from a folder.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str | Path</span>
+<span class="sd">            The folder to load the dataset.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">path</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;path </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> not found.&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Load metadata if exists (for backward compatibility)</span>
+        <span class="n">meta_path</span> <span class="o">=</span> <span class="n">p</span> <span class="o">/</span> <span class="n">META_FILENAME</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">meta_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;cannot find </span><span class="si">{</span><span class="n">meta_path</span><span class="si">}</span><span class="s2">, consider to upgrade your TrajDL version.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_path</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">meta</span> <span class="o">=</span> <span class="n">orjson</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+        <span class="n">coord_system</span> <span class="o">=</span> <span class="n">_coord_system_from_name</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;coord_system&quot;</span><span class="p">))</span>
+        <span class="n">_check_sidecar_coord</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">coord_system</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">meta_path</span><span class="p">))</span>
+
+        <span class="n">ds</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_init_from_parquet</span><span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="n">CORE_TABLE_FILENAME</span><span class="p">,</span> <span class="n">coord_system</span><span class="o">=</span><span class="n">coord_system</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="n">FEATURE_TABLE_FILENAME</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">ds</span><span class="o">.</span><span class="n">set_feature_table</span><span class="p">(</span><span class="n">pq</span><span class="o">.</span><span class="n">read_table</span><span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="n">FEATURE_TABLE_FILENAME</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">ds</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.seq_type">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.seq_type">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">seq_type</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SeqType</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the trajectory sequence type of the dataset.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
             <span class="s2">&quot;Subclasses should implement this method.&quot;</span>
@@ -791,14 +1546,122 @@
 
 <div class="viewcode-block" id="BaseArrowDataset.iter_as_seqs">
 <a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.iter_as_seqs">[docs]</a>
-    <span class="k">def</span> <span class="nf">iter_as_seqs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">cols</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">col_name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">col_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">schema</span><span class="p">()</span><span class="o">.</span><span class="n">names</span>
-        <span class="p">}</span>
-        <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="p">)):</span>
-            <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">sub_classes_construction</span><span class="p">(</span>
-                <span class="o">**</span><span class="p">{</span><span class="n">col_name</span><span class="p">:</span> <span class="n">col</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">as_py</span><span class="p">()</span> <span class="k">for</span> <span class="n">col_name</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-            <span class="p">)</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iter_as_seqs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="p">)):</span>
+            <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_view</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.share">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.share">[docs]</a>
+    <span class="nd">@contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">share</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the dataset into /dev/shm and yield a ``shm_handle``.</span>
+
+<span class="sd">        The handle maps file names (``core_table.parquet`` / optional</span>
+<span class="sd">        ``feature_table.parquet``) to their shared-memory paths, and always</span>
+<span class="sd">        carries a ``meta.json`` sidecar entry so that the coordinate system</span>
+<span class="sd">        travels with the handle—``load_from_shm()`` then reconstructs the</span>
+<span class="sd">        dataset under the very same coord_system semantics as ``load()``.</span>
+<span class="sd">        All files (meta sidecar included) are removed when the context exits.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">shm_handle</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">prefix</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;/dev/shm/TrajDLDataset.</span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">core_table_path</span> <span class="o">=</span> <span class="n">prefix</span> <span class="o">+</span> <span class="s2">&quot;_&quot;</span> <span class="o">+</span> <span class="n">CORE_TABLE_FILENAME</span>
+            <span class="n">shm_handle</span> <span class="o">=</span> <span class="p">{</span><span class="n">CORE_TABLE_FILENAME</span><span class="p">:</span> <span class="n">core_table_path</span><span class="p">}</span>
+
+            <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">OSFile</span><span class="p">(</span><span class="n">core_table_path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sink</span><span class="p">:</span>
+                <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">ipc</span><span class="o">.</span><span class="n">new_file</span><span class="p">(</span><span class="n">sink</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="o">.</span><span class="n">schema</span><span class="p">)</span> <span class="k">as</span> <span class="n">writer</span><span class="p">:</span>
+                    <span class="n">writer</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">:</span>
+                <span class="n">feature_table_path</span> <span class="o">=</span> <span class="n">prefix</span> <span class="o">+</span> <span class="s2">&quot;_&quot;</span> <span class="o">+</span> <span class="n">FEATURE_TABLE_FILENAME</span>
+                <span class="n">shm_handle</span><span class="p">[</span><span class="n">FEATURE_TABLE_FILENAME</span><span class="p">]</span> <span class="o">=</span> <span class="n">feature_table_path</span>
+                <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">OSFile</span><span class="p">(</span><span class="n">feature_table_path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sink</span><span class="p">:</span>
+                    <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">ipc</span><span class="o">.</span><span class="n">new_file</span><span class="p">(</span><span class="n">sink</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="o">.</span><span class="n">schema</span><span class="p">)</span> <span class="k">as</span> <span class="n">writer</span><span class="p">:</span>
+                        <span class="n">writer</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">feature_table</span><span class="p">)</span>
+
+            <span class="c1"># The meta.json sidecar mirrors the one save() writes on disk, so</span>
+            <span class="c1"># load_from_shm() recovers coord_system through the very same</span>
+            <span class="c1"># parser as load(). coord_system has no guessable default:</span>
+            <span class="c1"># handles without the sidecar are rejected outright (see</span>
+            <span class="c1"># load_from_shm).</span>
+            <span class="n">meta_path</span> <span class="o">=</span> <span class="n">prefix</span> <span class="o">+</span> <span class="s2">&quot;_&quot;</span> <span class="o">+</span> <span class="n">META_FILENAME</span>
+            <span class="n">shm_handle</span><span class="p">[</span><span class="n">META_FILENAME</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta_path</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">orjson</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">_meta_payload</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_coord_system</span><span class="p">)))</span>
+
+            <span class="k">yield</span> <span class="n">shm_handle</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">shm_handle</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Cleaning up shared memory files from context: </span><span class="si">{</span><span class="n">shm_handle</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">shm_handle</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+                            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+                    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error removing shared memory file </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.load_from_shm">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.load_from_shm">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_from_shm</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">shm_handle</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">&quot;BaseArrowDataset&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reconstruct the dataset from files written by ``share()``.</span>
+
+<span class="sd">        The coordinate system is recovered from the ``meta.json`` sidecar</span>
+<span class="sd">        entry of ``shm_handle`` (same sidecar content and parser as the</span>
+<span class="sd">        on-disk ``load()``), so no coord_system parameter is needed here.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``shm_handle`` carries no ``meta.json`` sidecar (e.g. a stale</span>
+<span class="sd">            handle produced by an older ``share()``); the coord_system is</span>
+<span class="sd">            never assumed, the handle must be regenerated.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">meta_path</span> <span class="o">=</span> <span class="n">shm_handle</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">META_FILENAME</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">meta_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;shm_handle carries no </span><span class="si">{</span><span class="n">META_FILENAME</span><span class="si">}</span><span class="s2"> sidecar; regenerate it &quot;</span>
+                <span class="s2">&quot;with share() from this TrajDL version — coord_system is read &quot;</span>
+                <span class="s2">&quot;from the sidecar and never assumed.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_path</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">meta</span> <span class="o">=</span> <span class="n">orjson</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+        <span class="n">coord_system</span> <span class="o">=</span> <span class="n">_coord_system_from_name</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;coord_system&quot;</span><span class="p">))</span>
+        <span class="n">_check_sidecar_coord</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">coord_system</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">meta_path</span><span class="p">))</span>
+
+        <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">memory_map</span><span class="p">(</span><span class="n">shm_handle</span><span class="p">[</span><span class="n">CORE_TABLE_FILENAME</span><span class="p">],</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">ipc</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
+                <span class="n">ds</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">init_from_arrow</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">read_all</span><span class="p">(),</span> <span class="n">coord_system</span><span class="o">=</span><span class="n">coord_system</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">FEATURE_TABLE_FILENAME</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">shm_handle</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ds</span>
+        <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">memory_map</span><span class="p">(</span><span class="n">shm_handle</span><span class="p">[</span><span class="n">FEATURE_TABLE_FILENAME</span><span class="p">],</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">pa</span><span class="o">.</span><span class="n">ipc</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="k">as</span> <span class="n">reader</span><span class="p">:</span>
+                <span class="n">ds</span><span class="o">.</span><span class="n">set_feature_table</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">read_all</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">ds</span></div>
+
+
+<div class="viewcode-block" id="BaseArrowDataset.get_view">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html#trajdl.datasets.arrow.abstract.BaseArrowDataset.get_view">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_view</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LocSeqView</span> <span class="o">|</span> <span class="n">TrajectoryView</span><span class="p">:</span>
+        <span class="n">constructor</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq_type</span><span class="p">()</span> <span class="o">==</span> <span class="n">SeqType</span><span class="o">.</span><span class="n">LOC_SEQ</span><span class="p">:</span>
+            <span class="c1"># LocSeq has no coordinate semantics: the view takes no</span>
+            <span class="c1"># coord_system at all (LocSeq-None is by design, not a default).</span>
+            <span class="n">constructor</span> <span class="o">=</span> <span class="n">LocSeqView</span>
+            <span class="k">return</span> <span class="n">constructor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq_type</span><span class="p">()</span> <span class="o">==</span> <span class="n">SeqType</span><span class="o">.</span><span class="n">TRAJECTORY</span><span class="p">:</span>
+            <span class="c1"># Construction guaranteed a real coordinate system</span>
+            <span class="c1"># (_check_coord_system), so the view always receives one.</span>
+            <span class="n">constructor</span> <span class="o">=</span> <span class="n">TrajectoryView</span>
+            <span class="k">return</span> <span class="n">constructor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">core_table</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">coord_system</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_coord_system</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;do not support this seq_type&quot;</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

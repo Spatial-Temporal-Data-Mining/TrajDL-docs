@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TrajDL - 基于深度学习的轨迹序列算法包 &#8212; TrajDL 0.1.0 documentation</title>
+    <title>TrajDL - A Deep Learning Toolkit for Trajectory Sequences &#8212; TrajDL 0.2.0a1 documentation</title>
   
   
   
@@ -30,9 +30,9 @@
   <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -42,15 +42,13 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="_static/documentation_options.js?v=a1637f0b"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/documentation_options.js?v=7906e006"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -178,10 +176,12 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="data/sequence_and_dataset.html">Sequence and Dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data/data_manipulation.html">Data Manipulation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="tools/grid.html">Grid System</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="tools/tokenizer.html">Tokenizer</a></li>
 </ul>
 </details></li>
@@ -191,8 +191,17 @@
 <li class="toctree-l2"><a class="reference internal" href="training/lightning_cli.html">LightningCLI</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="advanced/arrow.html">BaseArrowDataSet</a></li>
+
 </ul>
 </details></li>
 </ul>
@@ -202,53 +211,127 @@
 <li class="toctree-l2"><a class="reference internal" href="available_algorithms/tuler.html">TULER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="available_algorithms/t2vec.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/deepmove.html">DeepMove</a></li>
 <li class="toctree-l2"><a class="reference internal" href="available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="available_algorithms/unitraj.html">UniTraj</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Hands-on Example</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="examples/t2vec_example.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/gmvsae_example.html">GMVSAE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/transfertraj_example.html">TransferTraj</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary/changelog.html">ChangeLog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supplementary/references.html">Scientific Articles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
@@ -256,37 +339,69 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.base.locseq.html">trajdl.datasets.base.locseq module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.base.traj.html">trajdl.datasets.base.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.hier.html">trajdl.datasets.modules.hier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.sampler.session.html">trajdl.datasets.sampler.session module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.grid.base.html">trajdl.grid.base module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -295,22 +410,38 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
 </ul>
 </details></li>
 </ul>
@@ -458,7 +589,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -493,7 +624,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>TrajDL - 基于深度学习的轨迹序列算法包</h1>
+    <h1>TrajDL - A Deep Learning Toolkit for Trajectory Sequences</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -507,23 +638,21 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="trajdl">
-<h1>TrajDL - 基于深度学习的轨迹序列算法包<a class="headerlink" href="#trajdl" title="Link to this heading">#</a></h1>
-<hr class="docutils" />
+  <section class="tex2jax_ignore mathjax_ignore" id="trajdl-a-deep-learning-toolkit-for-trajectory-sequences">
+<h1>TrajDL - A Deep Learning Toolkit for Trajectory Sequences<a class="headerlink" href="#trajdl-a-deep-learning-toolkit-for-trajectory-sequences" title="Link to this heading">#</a></h1>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>在1.0.0版本发布前，当前文档的内容可能会发生变化。</p>
-<p><em>English documentation will be provided in subsequent versions.</em></p>
+<p>Before the 1.0.0 release, this documentation is subject to change.</p>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>提供了轨迹数据挖掘领域中的多个SOTA深度学习模型的实现，为研究人员、工程师提供易用、高效、可靠的开发工具，可以快速开展实验和应用开发。</p>
+<p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> implements multiple SOTA deep learning models from the trajectory data mining field, giving researchers and engineers an easy-to-use, efficient, and reliable development tool for rapidly running experiments and application development.</p>
 <dl class="simple myst">
-<dt>基于Arrow，Pytorch和Lightning</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>的数据部分构建在<code class="docutils literal notranslate"><span class="pre">Arrow</span></code>之上，模型部分构建在<code class="docutils literal notranslate"><span class="pre">Pytorch</span></code>之上，训练与验证流程构建在<code class="docutils literal notranslate"><span class="pre">Lightning</span></code>之上，充分结合各个框架工具的优势。</p>
+<dt>Built on Arrow, PyTorch, and Lightning</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> builds its data layer on <code class="docutils literal notranslate"><span class="pre">Arrow</span></code>, its models on <code class="docutils literal notranslate"><span class="pre">PyTorch</span></code>, and its training and validation flows on <code class="docutils literal notranslate"><span class="pre">Lightning</span></code>, fully combining the strengths of each framework.</p>
 </dd>
-<dt>高效的工具</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>提供了高效的工具，比如高效的<code class="docutils literal notranslate"><span class="pre">Dataset</span></code>，<code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code>，<code class="docutils literal notranslate"><span class="pre">GridSystem</span></code>。出色的零拷贝特性可以显著降低数据的处理时间，节省内存使用。高效的<code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code>和<code class="docutils literal notranslate"><span class="pre">GridSystem</span></code>可以随时转换数据，无需预先处理数据。</p>
+<dt>Efficient tools</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> provides efficient tools such as <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code>, and <code class="docutils literal notranslate"><span class="pre">GridSystem</span></code>. Zero-copy support significantly reduces data processing time and memory use. The efficient <code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code> and <code class="docutils literal notranslate"><span class="pre">GridSystem</span></code> can convert data at any time, with no pre-processing required.</p>
 </dd>
-<dt>可扩展性</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>高度模块化，不会约束用户的代码，用户可以随时从<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>里面取出自己需要使用的工具。<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>还打通了与<code class="docutils literal notranslate"><span class="pre">Polars</span></code>，<code class="docutils literal notranslate"><span class="pre">Pandas</span></code>，<code class="docutils literal notranslate"><span class="pre">PyArrow</span></code>等工具的接口，用户使用常用的科学计算工具处理后的数据可以轻松导入到<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>的数据体系。另外<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>同时支持API与配置文件两种方式开展实验与开发，尽可能提升用户体验。</p>
+<dt>Extensibility</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> is highly modular and does not constrain user code — users can extract exactly the tools they need from <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>, whenever they need them. <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> also interoperates with <code class="docutils literal notranslate"><span class="pre">Polars</span></code>, <code class="docutils literal notranslate"><span class="pre">Pandas</span></code>, and <code class="docutils literal notranslate"><span class="pre">PyArrow</span></code>, so data processed with common scientific-computing tools imports easily into <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>’s data system. <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> also supports both APIs and configuration files for experiments and development, improving the user experience.</p>
 </dd>
-<dt>SOTA模型的实验复现脚本</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>提供了SOTA模型的复现脚本，用户可以通过脚本重现论文内的实验结果，部分场景下<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>具备比论文场景更优的效果。</p>
+<dt>Reproduction scripts for SOTA models</dt><dd><p><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> provides reproduction scripts for SOTA models, so users can reproduce the experimental results reported in the papers; in some scenarios <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> outperforms the results reported in the original papers.</p>
 </dd>
 </dl>
 <hr class="docutils" />
@@ -533,9 +662,9 @@
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-rocket sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a23.699 23.699 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.305 1.305 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.305 1.305 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a23.668 23.668 0 0 1 1.542-1.594l1.304-1.23A10.753 10.753 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.275 22.275 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744a.545.545 0 0 1 .034.034l1.743 1.858 3.288-2.192a22.263 22.263 0 0 0 3.854-3.257l1.228-1.303a9.251 9.251 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.252 9.252 0 0 0-6.344 2.518ZM6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.236.236 0 0 1-.18-.067.236.236 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5Zm-.592-8.588L8.17 9.017c.23-.346.47-.685.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112c-.333.248-.672.487-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8Z"></path></svg> 高效的数据管理</div>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>提供了<strong>公开数据集</strong>的管理工具，用户可以轻松下载公开数据集开展自己的实验，内置的缓存功能可以显著加快实验速度。</p>
-<p class="sd-card-text">同时<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>还提供了基于<code class="docutils literal notranslate"><span class="pre">Arrow</span></code>的<strong>高效数据管理</strong>工具，可以帮助用户从不同粒度实现序列数据的管理，其<strong>出色的扩展性</strong>支持用户直接导入<code class="docutils literal notranslate"><span class="pre">Polars</span></code>，<code class="docutils literal notranslate"><span class="pre">Pandas</span></code>，<code class="docutils literal notranslate"><span class="pre">PyArrow</span></code>处理后的数据，训练过程中也不会因为多进程导致数据的拷贝复制，<strong>显著节省内存</strong>。</p>
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-rocket sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a23.699 23.699 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.305 1.305 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.305 1.305 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a23.668 23.668 0 0 1 1.542-1.594l1.304-1.23A10.753 10.753 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.275 22.275 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744a.545.545 0 0 1 .034.034l1.743 1.858 3.288-2.192a22.263 22.263 0 0 0 3.854-3.257l1.228-1.303a9.251 9.251 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.252 9.252 0 0 0-6.344 2.518ZM6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.236.236 0 0 1-.18-.067.236.236 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5Zm-.592-8.588L8.17 9.017c.23-.346.47-.685.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112c-.333.248-.672.487-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8Z"></path></svg> Efficient data management</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> provides management tools for <strong>public datasets</strong>, so users can easily download public datasets to run their own experiments, and the built-in caching markedly speeds up experiments.</p>
+<p class="sd-card-text">At the same time, <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> offers <strong>efficient data management</strong> tools built on <code class="docutils literal notranslate"><span class="pre">Arrow</span></code>, helping users manage sequence data at different granularities; its <strong>excellent extensibility</strong> lets users directly import data processed by <code class="docutils literal notranslate"><span class="pre">Polars</span></code>, <code class="docutils literal notranslate"><span class="pre">Pandas</span></code>, and <code class="docutils literal notranslate"><span class="pre">PyArrow</span></code>, and training does not duplicate data across worker processes, <strong>saving memory significantly</strong>.</p>
 </div>
 <div class="sd-card-footer docutils">
 <p class="sd-card-text"><a class="reference internal" href="data/index.html"><span class="doc std std-doc">Learn more »</span></a></p>
@@ -546,8 +675,8 @@
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-tools sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.875 2.292a.114.114 0 0 0-.032.018A7.239 7.239 0 0 0 4.75 8.25a7.248 7.248 0 0 0 3.654 6.297c.57.327.982.955.941 1.682v.002l-.317 6.058a.75.75 0 1 1-1.498-.078l.317-6.062v-.004c.006-.09-.047-.215-.188-.296A8.749 8.749 0 0 1 3.25 8.25a8.738 8.738 0 0 1 3.732-7.169 1.547 1.547 0 0 1 1.709-.064c.484.292.809.835.809 1.46v4.714a.25.25 0 0 0 .119.213l2.25 1.385c.08.05.182.05.262 0l2.25-1.385a.25.25 0 0 0 .119-.213V2.478c0-.626.325-1.169.81-1.461a1.547 1.547 0 0 1 1.708.064 8.741 8.741 0 0 1 3.732 7.17 8.747 8.747 0 0 1-4.41 7.598c-.14.081-.193.206-.188.296v.004l.318 6.062a.75.75 0 1 1-1.498.078l-.317-6.058v-.002c-.041-.727.37-1.355.94-1.682A7.247 7.247 0 0 0 19.25 8.25a7.239 7.239 0 0 0-3.093-5.94.114.114 0 0 0-.032-.018l-.01-.001c-.003 0-.014 0-.031.01-.036.022-.084.079-.084.177V7.19c0 .608-.315 1.172-.833 1.49l-2.25 1.385a1.75 1.75 0 0 1-1.834 0l-2.25-1.384A1.752 1.752 0 0 1 8 7.192V2.477c0-.098-.048-.155-.084-.176a.068.068 0 0 0-.031-.011l-.01.001Z"></path></svg> 易用的Tokenizer与网格系统</div>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>提供了高效的<code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code>与网格系统<code class="docutils literal notranslate"><span class="pre">GridSystem</span></code>。<code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code>可以快速完成<strong>Vocabulary的构建</strong>，<strong>Special Tokens的管理</strong>，<strong>快速的位置映射</strong>。<code class="docutils literal notranslate"><span class="pre">GridSystem</span></code>可以将区域划分成网格，将经纬度转换成位置id。<code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code>与<code class="docutils literal notranslate"><span class="pre">GridSystem</span></code>都有<strong>多种类型</strong>可以选择。</p>
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-tools sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.875 2.292a.114.114 0 0 0-.032.018A7.239 7.239 0 0 0 4.75 8.25a7.248 7.248 0 0 0 3.654 6.297c.57.327.982.955.941 1.682v.002l-.317 6.058a.75.75 0 1 1-1.498-.078l.317-6.062v-.004c.006-.09-.047-.215-.188-.296A8.749 8.749 0 0 1 3.25 8.25a8.738 8.738 0 0 1 3.732-7.169 1.547 1.547 0 0 1 1.709-.064c.484.292.809.835.809 1.46v4.714a.25.25 0 0 0 .119.213l2.25 1.385c.08.05.182.05.262 0l2.25-1.385a.25.25 0 0 0 .119-.213V2.478c0-.626.325-1.169.81-1.461a1.547 1.547 0 0 1 1.708.064 8.741 8.741 0 0 1 3.732 7.17 8.747 8.747 0 0 1-4.41 7.598c-.14.081-.193.206-.188.296v.004l.318 6.062a.75.75 0 1 1-1.498.078l-.317-6.058v-.002c-.041-.727.37-1.355.94-1.682A7.247 7.247 0 0 0 19.25 8.25a7.239 7.239 0 0 0-3.093-5.94.114.114 0 0 0-.032-.018l-.01-.001c-.003 0-.014 0-.031.01-.036.022-.084.079-.084.177V7.19c0 .608-.315 1.172-.833 1.49l-2.25 1.385a1.75 1.75 0 0 1-1.834 0l-2.25-1.384A1.752 1.752 0 0 1 8 7.192V2.477c0-.098-.048-.155-.084-.176a.068.068 0 0 0-.031-.011l-.01.001Z"></path></svg> Easy-to-use tokenizers and grid system</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> provides the efficient <code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code> and the grid system <code class="docutils literal notranslate"><span class="pre">GridSystem</span></code>. The <code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code> quickly completes <strong>vocabulary construction</strong>, <strong>special-token management</strong>, and <strong>fast position mapping</strong>. The <code class="docutils literal notranslate"><span class="pre">GridSystem</span></code> can partition a region into grids and convert latitude/longitude into position IDs. Both the <code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code> and the <code class="docutils literal notranslate"><span class="pre">GridSystem</span></code> come in <strong>multiple types</strong> to choose from.</p>
 </div>
 <div class="sd-card-footer docutils">
 <p class="sd-card-text"><a class="reference internal" href="tools/index.html"><span class="doc std std-doc">Learn more »</span></a></p>
@@ -558,8 +687,8 @@
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-graph sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 2.75a.75.75 0 0 0-1.5 0v18.5c0 .414.336.75.75.75H20a.75.75 0 0 0 0-1.5H2.5V2.75Z"></path><path d="M22.28 7.78a.75.75 0 0 0-1.06-1.06l-5.72 5.72-3.72-3.72a.75.75 0 0 0-1.06 0l-6 6a.75.75 0 1 0 1.06 1.06l5.47-5.47 3.72 3.72a.75.75 0 0 0 1.06 0l6.25-6.25Z"></path></svg> 高效简单的训练验证pipeline</div>
-<p class="sd-card-text">基于<code class="docutils literal notranslate"><span class="pre">Lightning</span></code>构建的<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>可以<strong>快速开展</strong>轨迹序列数据上深度学习的实验，<code class="docutils literal notranslate"><span class="pre">Lightning</span> <span class="pre">Trainer</span></code>，<code class="docutils literal notranslate"><span class="pre">Lightning</span> <span class="pre">Fabric</span></code>两种方式用户可以<strong>自行选择</strong>，通过API控制模型的训练与评估。<code class="docutils literal notranslate"><span class="pre">LightningCLI</span></code>让训练验证通过配置文件快速启动。<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>提供了封装好的<code class="docutils literal notranslate"><span class="pre">DataModule</span></code>和SOTA模型，用户只要<strong>几行代码</strong>就可以快速拉起实验。</p>
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-graph sd-mr-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 2.75a.75.75 0 0 0-1.5 0v18.5c0 .414.336.75.75.75H20a.75.75 0 0 0 0-1.5H2.5V2.75Z"></path><path d="M22.28 7.78a.75.75 0 0 0-1.06-1.06l-5.72 5.72-3.72-3.72a.75.75 0 0 0-1.06 0l-6 6a.75.75 0 1 0 1.06 1.06l5.47-5.47 3.72 3.72a.75.75 0 0 0 1.06 0l6.25-6.25Z"></path></svg> Efficient and simple training/validation pipeline</div>
+<p class="sd-card-text">Built on <code class="docutils literal notranslate"><span class="pre">Lightning</span></code>, <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> lets users <strong>quickly run</strong> deep learning experiments on trajectory sequence data, and users can <strong>choose freely</strong> between <code class="docutils literal notranslate"><span class="pre">Lightning</span> <span class="pre">Trainer</span></code> and <code class="docutils literal notranslate"><span class="pre">Lightning</span> <span class="pre">Fabric</span></code>, controlling model training and evaluation through APIs. <code class="docutils literal notranslate"><span class="pre">LightningCLI</span></code> lets training and validation start straight from a configuration file. With the packaged <code class="docutils literal notranslate"><span class="pre">DataModule</span></code>s and SOTA models provided by <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>, <strong>a few lines of code</strong> are enough to get an experiment running.</p>
 </div>
 <div class="sd-card-footer docutils">
 <p class="sd-card-text"><a class="reference internal" href="training/index.html"><span class="doc std std-doc">Learn more »</span></a></p>

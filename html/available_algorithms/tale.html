@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TALE &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'available_algorithms/tale';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TrajCL" href="trajcl.html" />
+    <link rel="prev" title="HST-LSTM" href="stlstm.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Algorithms</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL/edit/main/docs/available_algorithms/tale.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/available_algorithms/tale.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>TALE</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preliminaries">Preliminaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tale-algorithm">The TALE Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-slicing-and-visit-membership">Time slicing and visit membership</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-huffman-tree-per-time-slice">One Huffman tree per time slice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#context-window-and-training-samples">Context window and training samples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-time-aware-hierarchical-softmax-loss">The time-aware hierarchical-softmax loss</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-training-and-downstream-integration">Pre-training and downstream integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#control-embeddings-authors-code-basis">Control embeddings (authors’ code basis)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-protocol-author-aligned">Training Protocol (Author-Aligned)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">Code Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tale">
+<h1>TALE<a class="headerlink" href="#tale" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://ieeexplore.ieee.org/document/9351627">[TKDE’22] Pre-Training Time-Aware Location Embeddings from Spatial-Temporal Trajectories</a></p>
+<section id="abstract">
+<h2>1.&nbsp;&nbsp;Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>A location embedding maps every place (typically a POI) to a low-dimensional vector reused by downstream tasks such as next-location prediction and trajectory classification. Most prior practice borrows the word2vec training paradigm: treat location-visit sequences as sentence corpora and extract “place function” from co-occurrence contexts. But human mobility is highly time-regular — the same place can play entirely different roles at different times of day — and pure context models are blind to the “visit time”, the core pain point the authors identify. TALE’s (<strong>T</strong>ime-<strong>A</strong>ware <strong>L</strong>ocation <strong>E</strong>mbedding) solution: on top of the word2vec-style context objective, split the day into <strong>time slices</strong> and <strong>build one Huffman tree per time slice from that slice’s POI frequency distribution</strong>, using hierarchical softmax to encode the visit time directly into the output layer (the authors’ repo states: “TALE introduces a temporal tree structure that segments time into intervals and utilizes hierarchical softmax to further incorporate temporal information”). The paper’s contributions:</p>
+<ol class="arabic simple">
+<li><p>Propose TALE: a time-aware hierarchical-softmax location-embedding model — context information is still carried by word2vec-style input embeddings, while temporal information enters per-slice output structures (each visit is expanded into node-wise binary classifications along its time slice’s Huffman path);</p></li>
+<li><p><strong>An influence span</strong> soft-membership mechanism: one visit can be apportioned across adjacent time slices in proportion to time, avoiding the hard switch at slice boundaries; with span 0 it degenerates to single-slice hard membership;</p></li>
+<li><p>Produces a <strong>static</strong> location-embedding lookup table that plugs into downstream models out of the box once training ends; the paper’s experiments cover three downstream families — classification, next-location prediction, and flow prediction (the authors’ code entries <code class="docutils literal notranslate"><span class="pre">downstream/classify.py</span></code> / <code class="docutils literal notranslate"><span class="pre">next_loc.py</span></code> / <code class="docutils literal notranslate"><span class="pre">flow.py</span></code> map to these three).</p></li>
+</ol>
+</section>
+<section id="preliminaries">
+<h2>2.&nbsp;&nbsp;Preliminaries<a class="headerlink" href="#preliminaries" title="Link to this heading">#</a></h2>
+<p><strong>Check-in sequences and visit moments</strong>. TALE’s training corpus is each user’s time-ordered visit sequence (the paper and code treat trajectory data and check-in data alike):</p>
+<div class="math notranslate nohighlight" id="equation-tale-visit-seq">
+<span class="eqno">(1)<a class="headerlink" href="#equation-tale-visit-seq" title="Link to this equation">#</a></span>\[
+S_u = \bigl[\,(l_1, t_1),\ (l_2, t_2),\ \dots,\ (l_{n}, t_{n})\,\bigr], \qquad l_i \in \mathcal{L}
+\]</div>
+<p><span class="math notranslate nohighlight">\(l_i\)</span> is the POI id of the <span class="math notranslate nohighlight">\(i\)</span>-th visit (<span class="math notranslate nohighlight">\(\mathcal{L}\)</span> is the full POI set) and <span class="math notranslate nohighlight">\(t_i\)</span> the visit moment. A day is reduced to minute resolution: the code identifies a visit’s moment of the day with its “minute of day”—</p>
+<div class="math notranslate nohighlight" id="equation-tale-minute-of-day">
+<span class="eqno">(2)<a class="headerlink" href="#equation-tale-minute-of-day" title="Link to this equation">#</a></span>\[
+m(t) \;=\; \Bigl\lfloor \frac{t \bmod (24 \times 60 \times 60)}{60} \Bigr\rfloor \;\in\; [\,0,\,1440\,)
+\]</div>
+<p>Each POI has an embedding of dimension <span class="math notranslate nohighlight">\(d\)</span> (experiments use <span class="math notranslate nohighlight">\(d = 128\)</span>), and what pre-training learns is precisely this embedding table <span class="math notranslate nohighlight">\(U \in \mathbb{R}^{|\mathcal{L}| \times d}\)</span>; the training product is a <strong>static</strong> lookup table (downstream only looks up, never updates — the authors’ protocol has downstream <code class="docutils literal notranslate"><span class="pre">freeze_embedding:</span> <span class="pre">true</span></code>; TrajDL’s default fine-tuning protocol instead permits joint fine-tuning).</p>
+<p><strong>Task formalization</strong>. Two stages. <strong>Pre-training</strong>: self-supervised learning of the location-embedding table <span class="math notranslate nohighlight">\(U\)</span> (the signal is the hierarchical-softmax objective below, no labels). <strong>Downstream next-location prediction</strong>: given the prefix of a user’s visit history, predict the next visited location:</p>
+<div class="math notranslate nohighlight" id="equation-tale-nextloc-task">
+<span class="eqno">(3)<a class="headerlink" href="#equation-tale-nextloc-task" title="Link to this equation">#</a></span>\[
+\hat{l}_{n+1} \;=\; \arg\max_{l \,\in\, \mathcal{L}}\; P\bigl(\,l \;\big|\; (l_1,t_1),\dots,(l_n,t_n)\,\bigr)
+\]</div>
+<p>The primary metric is acc&#64;1. This repo’s benchmark reproduces the next-loc downstream family; the authors’ code has two further downstream entries (classification and flow prediction) not included in the unified matrix.</p>
+</section>
+<section id="the-tale-algorithm">
+<h2>3.&nbsp;&nbsp;The TALE Algorithm<a class="headerlink" href="#the-tale-algorithm" title="Link to this heading">#</a></h2>
+<p>TALE’s mechanism splits into five blocks: time slicing and visit membership → one Huffman tree per time slice → sliding-window context-target sample pairs → the time-aware hierarchical-softmax loss → pre-training and downstream integration. All formulas in this section were checked line by line against the authors’ released code; line numbers refer to the TALE authors’ public repository (Logan-Lin/TALE, see References) and the TrajDL implementation <code class="docutils literal notranslate"><span class="pre">python/trajdl/algorithms/embeddings/tale.py</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At the time of writing, the paper’s official PDF was unavailable (IEEE paywall, see the references at the page end), so the formulas take the authors’ code as the first source of truth; only mechanisms that can be cross-confirmed are stated, and paper formula numbers/symbols are never transcribed from secondary sources.</p>
+</div>
+<section id="time-slicing-and-visit-membership">
+<h3>3.1.&nbsp;&nbsp;Time slicing and visit membership<a class="headerlink" href="#time-slicing-and-visit-membership" title="Link to this heading">#</a></h3>
+<p>The day’s minute axis <span class="math notranslate nohighlight">\(m \in [0, 1440)\)</span> is cut into <span class="math notranslate nohighlight">\(\lceil 1440 / T_s \rceil\)</span> time slices of length <span class="math notranslate nohighlight">\(T_s\)</span> (minutes), and the slice of visit <span class="math notranslate nohighlight">\(m\)</span> is:</p>
+<div class="math notranslate nohighlight" id="equation-tale-slot">
+<span class="eqno">(4)<a class="headerlink" href="#equation-tale-slot" title="Link to this equation">#</a></span>\[
+\mathrm{slot}(m) \;=\; \Bigl\lfloor \frac{m \bmod 1440}{T_s} \Bigr\rfloor
+\]</div>
+<p>The authors’ run configuration uses <span class="math notranslate nohighlight">\(T_s = 240\)</span> (6 slices per day). If the <strong>influence span</strong> <span class="math notranslate nohighlight">\(L &gt; 0\)</span> is set, a visit’s influence interval is <span class="math notranslate nohighlight">\([\,m - L/2,\; m + L/2\,]\)</span> of length <span class="math notranslate nohighlight">\(L\)</span>; intersecting that interval with each time slice it spans, the <span class="math notranslate nohighlight">\(j\)</span>-th intersected slice receives the fraction</p>
+<div class="math notranslate nohighlight" id="equation-tale-influ-span">
+<span class="eqno">(5)<a class="headerlink" href="#equation-tale-influ-span" title="Link to this equation">#</a></span>\[
+\mathrm{prop}_j \;=\; \frac{\bigl|\;[\,m - L/2,\ m + L/2\,] \;\cap\; \mathrm{slot}_j\,\bigr|}{L}, \qquad \sum_j \mathrm{prop}_j = 1
+\]</div>
+<p>The code implementation merges the interval endpoints and the interior slice boundaries into an ascending list of minute breakpoints; the difference between adjacent breakpoints divided by <span class="math notranslate nohighlight">\(L\)</span> gives the fraction; <strong>the authors’ run configuration has <span class="math notranslate nohighlight">\(L = 0\)</span>, i.e. every visit belongs to exactly one slice with weight 1.0</strong> — the soft assignment is an optional mechanism kept in the code (<code class="docutils literal notranslate"><span class="pre">embed/tale.py:13-25</span></code> gen_all_slots, TrajDL’s same logic at <code class="docutils literal notranslate"><span class="pre">embeddings/tale.py:67-91</span></code>).</p>
+</section>
+<section id="one-huffman-tree-per-time-slice">
+<h3>3.2.&nbsp;&nbsp;One Huffman tree per time slice<a class="headerlink" href="#one-huffman-tree-per-time-slice" title="Link to this heading">#</a></h3>
+<p>For each time slice <span class="math notranslate nohighlight">\(s\)</span>, count the frequency of each POI among the visits falling in that slice</p>
+<div class="math notranslate nohighlight" id="equation-tale-freq-stat">
+<span class="eqno">(6)<a class="headerlink" href="#equation-tale-freq-stat" title="Link to this equation">#</a></span>\[
+f_s(l) \;=\; \bigl|\, \{(l_i, t_i) \in \textstyle\bigcup_u S_u \;:\; \mathrm{slot}(t_i) = s\}\,\bigr|
+\]</div>
+<p>and build a Huffman tree from the frequency table <span class="math notranslate nohighlight">\(f_s\)</span>: repeatedly merge the two lowest-frequency nodes, summing their frequencies (<code class="docutils literal notranslate"><span class="pre">embed/w2v.py:161-180</span></code> <code class="docutils literal notranslate"><span class="pre">_build_tree</span></code>) — high-frequency POIs get short paths and low-frequency ones long, so a prediction’s compute concentrates on high-traffic places. The root-to-leaf path encodes branches as 0/1: left as 1, right as 0 (<code class="docutils literal notranslate"><span class="pre">w2v.py:182-199</span></code> <code class="docutils literal notranslate"><span class="pre">_gen_path</span></code>: left <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">+</span> <span class="pre">[1]</span></code>, right <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">+</span> <span class="pre">[0]</span></code>). The inner nodes on POI <span class="math notranslate nohighlight">\(l\)</span>’s path in slice <span class="math notranslate nohighlight">\(s\)</span>’s tree split into two groups by code value:</p>
+<div class="math notranslate nohighlight" id="equation-tale-huffman-split">
+<span class="eqno">(7)<a class="headerlink" href="#equation-tale-huffman-split" title="Link to this equation">#</a></span>\[
+\mathrm{path}_{s}(l) \;=\; \mathrm{pos}_{s}(l) \;\|\; \mathrm{neg}_{s}(l), \qquad \mathrm{pos}_{s}(l) = \{\,n \in \mathrm{path}_{s}(l) : \mathrm{code}(n) = 1\,\}
+\]</div>
+<p>(<span class="math notranslate nohighlight">\(\mathrm{neg}_s(l)\)</span> is the inner-node set with code 0; <code class="docutils literal notranslate"><span class="pre">w2v.py:201-211</span></code> <code class="docutils literal notranslate"><span class="pre">_get_all_pos_neg</span></code> produces <code class="docutils literal notranslate"><span class="pre">id2pos</span> <span class="pre">/</span> <span class="pre">id2neg</span></code>; the authors’ code pushes POIs onto the heap in ascending id order, so with tied frequencies the tree shape is decided by heap-insertion order.) The inner-node ids of all slices are globally offset and concatenated into one “forest”:</p>
+<div class="math notranslate nohighlight" id="equation-tale-forest-offset">
+<span class="eqno">(8)<a class="headerlink" href="#equation-tale-forest-offset" title="Link to this equation">#</a></span>\[
+\mathrm{id}_{\mathrm{global}}(n, s) \;=\; \mathrm{id}_{\mathrm{local}}(n) \;-\; \mathrm{offset}_s^{\mathrm{tree}} \;+\; \mathrm{offset}_s^{\mathrm{global}}, \qquad \mathrm{offset}_s^{\mathrm{global}} = \sum_{s' &lt; s} \mathrm{inner}(s')
+\]</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">embed/tale.py:74-75</span></code> first subtracts each tree’s own leaf-id offset, then accumulates the cross-slice offset <code class="docutils literal notranslate"><span class="pre">_total_offset</span></code>, <code class="docutils literal notranslate"><span class="pre">tale.py:64</span></code>; inner-node global ids start at 1, and <strong>id 0 is reserved as path padding</strong> — the output embedding table sets <code class="docutils literal notranslate"><span class="pre">padding_idx=0</span></code>, keeping it identically zero and out of the gradient — <code class="docutils literal notranslate"><span class="pre">embed/tale.py:93</span></code>.) TrajDL parallelizes forest construction (corpus statistics → per-slice tree building → CSR assembly) into Rust (<code class="docutils literal notranslate"><span class="pre">build_tale_huffman_forest</span></code>, <code class="docutils literal notranslate"><span class="pre">src/binding/algo/tale_forest.rs</span></code>): measured at xian scale 3h20m → 2.04s, bit-for-bit identical with the original Python implementation.</p>
+</section>
+<section id="context-window-and-training-samples">
+<h3>3.3.&nbsp;&nbsp;Context window and training samples<a class="headerlink" href="#context-window-and-training-samples" title="Link to this heading">#</a></h3>
+<p>Per the authors’ <code class="docutils literal notranslate"><span class="pre">run.py</span></code> configuration, each user sequence produces training rows with a <span class="math notranslate nohighlight">\(2w + 1\)</span> sliding window (<span class="math notranslate nohighlight">\(w = 2\)</span>): the center POI is the prediction target, and the <span class="math notranslate nohighlight">\(w\)</span> POIs before and after form the context—</p>
+<div class="math notranslate nohighlight" id="equation-tale-context-window">
+<span class="eqno">(9)<a class="headerlink" href="#equation-tale-context-window" title="Link to this equation">#</a></span>\[
+C_i \;=\; \bigl[\, l_{i-w},\, \dots,\, l_{i-1},\;\; l_{i+1},\, \dots,\, l_{i+w} \,\bigr]
+\]</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">embed/tale.py:66-81</span></code> <code class="docutils literal notranslate"><span class="pre">gen_path_pairs</span></code>: center <code class="docutils literal notranslate"><span class="pre">sentence[i+w]</span></code>, context <code class="docutils literal notranslate"><span class="pre">sentence[i:i+w]</span> <span class="pre">+</span> <span class="pre">sentence[i+w+1:i+2w+1]</span></code>.) Each visit of the center POI looks up its path and weights <span class="math notranslate nohighlight">\((\mathrm{pos}_s, \mathrm{neg}_s, \mathrm{id}_s, \mathrm{prop}_s)\)</span> by its time slice; one (window row × time slice) is one training row — with <span class="math notranslate nohighlight">\(L = 0\)</span> each window row corresponds to exactly one row.</p>
+</section>
+<section id="the-time-aware-hierarchical-softmax-loss">
+<h3>3.4.&nbsp;&nbsp;The time-aware hierarchical-softmax loss<a class="headerlink" href="#the-time-aware-hierarchical-softmax-loss" title="Link to this heading">#</a></h3>
+<p>The model has three embedding tables (<code class="docutils literal notranslate"><span class="pre">embed/tale.py:84-100</span></code>): input embeddings <span class="math notranslate nohighlight">\(u_l\)</span> (the POI table, output as the product after training), inner-node embeddings <span class="math notranslate nohighlight">\(w_n\)</span> (shared across the forest), and time-slice embeddings <span class="math notranslate nohighlight">\(e_s\)</span>; input embeddings initialize uniformly on <span class="math notranslate nohighlight">\([-0.5/d,\ 0.5/d]\)</span> and the other two are zero-initialized. Given a training row <span class="math notranslate nohighlight">\((C, s, \mathrm{prop}, \mathrm{pos}_s, \mathrm{neg}_s)\)</span>, the context embeddings are first summed into the query vector (CBOW style):</p>
+<div class="math notranslate nohighlight" id="equation-tale-cbow-sum">
+<span class="eqno">(10)<a class="headerlink" href="#equation-tale-cbow-sum" title="Link to this equation">#</a></span>\[
+v_C \;=\; \sum_{l \,\in\, C} u_l
+\]</div>
+<p>Each inner node on the target POI’s path in that slice’s tree gets a binary-classification score: for the code-1 node set <span class="math notranslate nohighlight">\(\mathrm{pos}_s\)</span>, node scores <span class="math notranslate nohighlight">\(x_n = v_C \cdot w_n\)</span> take the log sigmoid <span class="math notranslate nohighlight">\(\bigl(\log \sigma(-x_n)\bigr)\)</span>, and for the code-0 set <span class="math notranslate nohighlight">\(\mathrm{neg}_s\)</span>, <span class="math notranslate nohighlight">\(\log \sigma(x_n)\)</span> (the authors’ implementation convention: path nodes of one batch are passed split by code value, two branches <code class="docutils literal notranslate"><span class="pre">F.logsigmoid(-1</span> <span class="pre">\cdot</span> <span class="pre">\mathrm{score})</span></code> and <code class="docutils literal notranslate"><span class="pre">F.logsigmoid(+\mathrm{score})</span></code> — <code class="docutils literal notranslate"><span class="pre">embed/tale.py:114-124</span></code>, translated line by line in TrajDL at <code class="docutils literal notranslate"><span class="pre">embeddings/tale.py:661-671</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-tale-loss-path">
+<span class="eqno">(11)<a class="headerlink" href="#equation-tale-loss-path" title="Link to this equation">#</a></span>\[
+\ell_{\mathrm{path}} \;=\; \sum_{n \,\in\, \mathrm{pos}_{s}} \log \sigma\bigl(-\,v_C \cdot w_{n}\bigr) \;+\; \sum_{n \,\in\, \mathrm{neg}_{s}} \log \sigma\bigl(v_C \cdot w_{n}\bigr)
+\]</div>
+<p>A third term treats <strong>the time slice itself</strong> as a target: the slice embedding <span class="math notranslate nohighlight">\(e_s\)</span> is scored against the query vector the same way:</p>
+<div class="math notranslate nohighlight" id="equation-tale-loss-slot">
+<span class="eqno">(12)<a class="headerlink" href="#equation-tale-loss-slot" title="Link to this equation">#</a></span>\[
+\ell_{\mathrm{slot}} \;=\; \log \sigma\bigl(-\,v_C \cdot e_{s}\bigr)
+\]</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">embed/tale.py:126-128</span></code>.) A training row’s loss is weighted by its slice weight <span class="math notranslate nohighlight">\(\mathrm{prop}\)</span> and <strong>summed</strong> over rows within the batch (not averaged — the learning rate must be tuned on this basis — <code class="docutils literal notranslate"><span class="pre">embed/tale.py:130</span></code>):</p>
+<div class="math notranslate nohighlight" id="equation-tale-loss-total">
+<span class="eqno">(13)<a class="headerlink" href="#equation-tale-loss-total" title="Link to this equation">#</a></span>\[
+\mathcal{L}_{\mathrm{TALE}}(C, s) \;=\; -\,\mathrm{prop} \cdot \bigl(\, \ell_{\mathrm{path}} + \ell_{\mathrm{slot}} \,\bigr)
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The hierarchical-softmax output distribution expands over the tree as <span class="math notranslate nohighlight">\(\prod \sigma(\cdot)^{1-\mathrm{code}} (1-\sigma(\cdot))^{\mathrm{code}}\)</span>, and <span class="math notranslate nohighlight">\(\ell_{\mathrm{path}}\)</span> is its negative log-likelihood decomposed node by node. The authors’ code has no separate random negative-sampling branch — the “negative samples” are the code=0 sibling inner nodes on the target POI’s Huffman path; random negative sampling (<code class="docutils literal notranslate"><span class="pre">ns</span></code>) is merely the control baseline in the same repo (the authors’ public repository).</p>
+</div>
+</section>
+<section id="pre-training-and-downstream-integration">
+<h3>3.5.&nbsp;&nbsp;Pre-training and downstream integration<a class="headerlink" href="#pre-training-and-downstream-integration" title="Link to this heading">#</a></h3>
+<p>The training loop flattens each batch into a (window row × slice) matrix, pads the variable-length paths with 0, and runs forward/backward (<code class="docutils literal notranslate"><span class="pre">embed/tale.py:133-167</span></code> <code class="docutils literal notranslate"><span class="pre">train_tale</span></code>); the authors’ run configuration uses the Adam-family sparse optimizer SparseAdam, lr <span class="math notranslate nohighlight">\(10^{-3}\)</span>, batch 64, 10 epochs (<code class="docutils literal notranslate"><span class="pre">run.py:30-34,</span> <span class="pre">86-97</span></code>). At the end only the input embeddings <span class="math notranslate nohighlight">\(u\)</span> are output as location embeddings (<code class="docutils literal notranslate"><span class="pre">train_tale</span></code> returns <code class="docutils literal notranslate"><span class="pre">u_embeddings.weight</span></code>); the inner-node and slice embeddings are training scaffolding and unused downstream. Downstream attaches the frozen embedding table to a sequence model (the authors’ repo has classification / next-loc / flow task entries; its Foursquare next-loc benchmark uses a single-layer GRU), metric acc&#64;1.</p>
+</section>
+<section id="control-embeddings-authors-code-basis">
+<h3>3.6.&nbsp;&nbsp;Control embeddings (authors’ code basis)<a class="headerlink" href="#control-embeddings-authors-code-basis" title="Link to this heading">#</a></h3>
+<p>The same downstream code switches the <code class="docutils literal notranslate"><span class="pre">--embed</span></code> embedding source (<code class="docutils literal notranslate"><span class="pre">run.py:69</span></code>): besides <code class="docutils literal notranslate"><span class="pre">tale</span></code> there are <code class="docutils literal notranslate"><span class="pre">fc</span></code> (a randomly initialized embedding layer <strong>trained end to end with the downstream task</strong>, <code class="docutils literal notranslate"><span class="pre">run.py:77</span></code>), <code class="docutils literal notranslate"><span class="pre">random</span></code> (a uniform random matrix <strong>frozen</strong>, <code class="docutils literal notranslate"><span class="pre">run.py:78-81</span></code>), <code class="docutils literal notranslate"><span class="pre">ns</span></code> / <code class="docutils literal notranslate"><span class="pre">hs</span></code> (plain word2vec negative-sampling / hierarchical-softmax baselines), and <code class="docutils literal notranslate"><span class="pre">p2v</span></code> / <code class="docutils literal notranslate"><span class="pre">teaser</span></code> (POI2Vec, Geo-Teaser). The TrajDL side provides <code class="docutils literal notranslate"><span class="pre">configs/foursquare_*_random.yaml</span></code> random-control configurations (no pre-trained weights loaded, the downstream protocol matching the main experiment item by item, <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/tale/README.md</span></code> “Random baseline” section; integration acceptance line: TALE acc&#64;1 ≥ random-control acc&#64;1 × 1.20).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ol class="arabic simple">
+<li><p>TALE’s time awareness comes not from concatenating time features but from the <strong>output structure</strong>: one Huffman tree per time slice grown from that slice’s POI frequencies, the prediction target expanded into node-wise binary classifications, so the visit moment directly shapes the loss; 6 slices a day, one tree each, is precisely the minimal “temporal tree structure”.</p></li>
+<li><p>The batch loss is weighted by slice weight prop and then <strong>summed</strong> (not averaged), inner-node id 0 is the padding slot, and with tied frequencies the tree shape depends on heap-insertion order — these three details must be pinned for a bit-for-bit reproduction, and <code class="docutils literal notranslate"><span class="pre">py_tests/algorithms/parity/test_tale_parity.py</span></code> nails each one with golden fixtures.</p></li>
+<li><p>On the reproduction basis, the TrajDL version’s four-city acc&#64;1 all fall within the authors’ 5-seed anchor’s ±1 std neighborhood (0.97×–1.02×, see the TALE section of <code class="docutils literal notranslate"><span class="pre">docs/supplementary/benchmarking.md</span></code>); one <strong>Declared deviation</strong>: the pre-training optimizer — “the authors use SparseAdam lr 1e-3 × 10 epochs / batch 64; TrajDL uses dense Adam lr 1e-3 with a val_loss patience-3 guardrail; measured to have no material impact” (verbatim from the TALE section’s Some tips in <code class="docutils literal notranslate"><span class="pre">docs/supplementary/benchmarking.md</span></code>).</p></li>
+</ol>
+</div>
+</section>
+</section>
+<section id="training-protocol-author-aligned">
+<h2>4.&nbsp;&nbsp;Training Protocol (Author-Aligned)<a class="headerlink" href="#training-protocol-author-aligned" title="Link to this heading">#</a></h2>
+<table border="1" class="docutils">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedding dimension</td>
+<td>embed_size = 128</td>
+</tr>
+<tr>
+<td>Sliding window</td>
+<td>window_size = 2 (context takes 2 points on each side)</td>
+</tr>
+<tr>
+<td>Time slicing</td>
+<td>slice_len = 240 min (6 slices per day), influ_len = 0 (single-slice hard membership)</td>
+</tr>
+<tr>
+<td>Pre-training</td>
+<td>lr 1e-3, batch 64, ≤10 epochs + EarlyStopping(patience=3)</td>
+</tr>
+<tr>
+<td>Pre-training optimizer</td>
+<td>TrajDL dense Adam (the authors' SparseAdam, <strong>Declared deviation</strong>, see tip 3 above)</td>
+</tr>
+<tr>
+<td>Downstream data protocol</td>
+<td>Foursquare split globally 60/20/20 by day; pre-training corpus = one complete sequence per user within the train days; next-loc samples = growing prefixes within 12h sessions, pre_len = 1 (<code>scripts/benchmark/tale/scripts/samples.py</code>)</td>
+</tr>
+<tr>
+<td>Vocabulary</td>
+<td>all POIs (tokenizer <code>min_count=0</code>)</td>
+</tr>
+<tr>
+<td>Downstream protocol</td>
+<td>default ERPP (2-layer LSTM hidden 512 / lr 1e-4 / joint embedding fine-tuning); the authors' protocol <code>foursquare_nyc_finetune_author.yaml</code> (single-layer GRU 256 / lr 1e-3 / val_acc1 early stopping / frozen embeddings)</td>
+</tr>
+<tr>
+<td>Determinism</td>
+<td><code>run.sh --seed_everything &lt;seed&gt;</code> through the whole chain; 5-seed basis [42, 43, 44, 45, 46]</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Every value in the table aligns item by item with the authors’ <code class="docutils literal notranslate"><span class="pre">run.py</span></code> hard-coded configuration and this repo’s README “key hyper-parameters” table; why two downstream protocols coexist and the complete <strong>Declared deviation</strong> list are in the TALE section of <code class="docutils literal notranslate"><span class="pre">docs/supplementary/benchmarking.md</span></code>, not expanded on this page.</p>
+</div>
+</section>
+<section id="code-example">
+<h2>5.&nbsp;&nbsp;Code Example<a class="headerlink" href="#code-example" title="Link to this heading">#</a></h2>
+<p>Reproducing TALE takes four steps: preprocessing (splitting location sequences + tokenizer) → pre-training (offline Huffman-forest construction + embedding training) → downstream fine-tuning → independent evaluation. The one-shot script runs the whole pipeline in order:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>scripts/benchmark/tale/run.sh
+</pre></div>
+</div>
+<p>Data requirements, step-by-step execution, and the author-protocol switch and other basis details are in <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/tale/README.md</span></code>. The intermediate-artifact root defaults to <code class="docutils literal notranslate"><span class="pre">WORK_DIR=/tmp/tale_dl</span></code>; on a development machine override it explicitly with <code class="docutils literal notranslate"><span class="pre">WORK_DIR=&lt;dir&gt;</span> <span class="pre">bash</span> <span class="pre">scripts/benchmark/tale/run.sh</span></code>.</p>
+</section>
+<section id="references">
+<h2>6.&nbsp;&nbsp;References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://ieeexplore.ieee.org/document/9351627">TKDE’22 — Pre-Training Time-Aware Location Embeddings from Spatial-Temporal Trajectories</a> (the official IEEE TKDE 34(11) page, <strong>paywall</strong>). Authors’ bibliographic entry: H. Wan, Y. Lin, S. Guo, Y. Lin, IEEE TKDE, vol. 34, no. 11, pp. 5510-5523 (2021 online). The free mirror <code class="docutils literal notranslate"><span class="pre">openreview.net/pdf?id=38kcZnve95</span></code> was unreachable on the day (HEAD/GET anti-crawl 403; the PDF was not retrieved in three attempts in 2026-10). <strong>All mechanisms and formulas on this page are limited to what is cross-confirmed by the authors’ released source (Logan-Lin/TALE, algorithm files byte-identical to upstream); no formula was transcribed from the paper PDF</strong>.</p></li>
+<li><p>Official implementation: the authors’ public repository <a class="reference external" href="https://github.com/Logan-Lin/TALE">Logan-Lin/TALE</a>.</p></li>
+<li><p>The reproduction verdict and run-batch basis: the TALE section of <code class="docutils literal notranslate"><span class="pre">docs/supplementary/benchmarking.md</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="stlstm.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">HST-LSTM</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="trajcl.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">TrajCL</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preliminaries">Preliminaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tale-algorithm">The TALE Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-slicing-and-visit-membership">Time slicing and visit membership</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-huffman-tree-per-time-slice">One Huffman tree per time slice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#context-window-and-training-samples">Context window and training samples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-time-aware-hierarchical-softmax-loss">The time-aware hierarchical-softmax loss</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-training-and-downstream-integration">Pre-training and downstream integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#control-embeddings-authors-code-basis">Control embeddings (authors’ code basis)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-protocol-author-aligned">Training Protocol (Author-Aligned)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">Code Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

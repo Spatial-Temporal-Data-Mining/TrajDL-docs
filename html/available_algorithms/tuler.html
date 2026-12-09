@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TULER &#8212; TrajDL 0.1.0 documentation</title>
+    <title>TULER &#8212; TrajDL 0.2.0a1 documentation</title>
   
   
   
@@ -30,9 +30,9 @@
   <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -42,15 +42,15 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'available_algorithms/tuler';</script>
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -177,10 +177,12 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/data_manipulation.html">Data Manipulation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tools/grid.html">Grid System</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="../tools/tokenizer.html">Tokenizer</a></li>
 </ul>
 </details></li>
@@ -190,8 +192,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../training/lightning_cli.html">LightningCLI</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../advanced/arrow.html">BaseArrowDataSet</a></li>
+
 </ul>
 </details></li>
 </ul>
@@ -201,53 +212,127 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">TULER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="t2vec.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deepmove.html">DeepMove</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unitraj.html">UniTraj</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Hands-on Example</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../examples/t2vec_example.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/gmvsae_example.html">GMVSAE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/transfertraj_example.html">TransferTraj</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/changelog.html">ChangeLog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supplementary/references.html">Scientific Articles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
@@ -255,37 +340,69 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.locseq.html">trajdl.datasets.base.locseq module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.traj.html">trajdl.datasets.base.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.hier.html">trajdl.datasets.modules.hier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.session.html">trajdl.datasets.sampler.session module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.base.html">trajdl.grid.base module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -294,22 +411,38 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
 </ul>
 </details></li>
 </ul>
@@ -457,7 +590,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -481,7 +614,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -504,16 +637,16 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">摘要</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">问题定义</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">TULER算法介绍</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">轨迹预分割</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">词向量嵌入模块</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">序列表征模块</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">映射分类模块</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-definition">Problem definition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tuler-algorithm">The TULER algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajectory-pre-splitting">Trajectory pre-splitting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#word-embedding-module">Word-embedding module</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-representation-module">Sequence-representation module</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-and-classification-module">Mapping-and-classification module</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">代码示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-examples">Code examples</a></li>
 </ul>
             </nav>
         </div>
@@ -528,71 +661,71 @@
   <section class="tex2jax_ignore mathjax_ignore" id="tuler">
 <h1>TULER<a class="headerlink" href="#tuler" title="Link to this heading">#</a></h1>
 <p><a class="reference external" href="https://www.ijcai.org/proceedings/2017/0234.pdf">[ICJAI2017] Identifying Human Mobility via Trajectory Embeddings</a></p>
-<section id="id1">
-<h2>1.&nbsp;&nbsp;摘要<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>理解人类的轨迹模式在许多<em>基于位置的社交网络</em>（Location-based Social Networks，<strong>LBSNs</strong>）应用中是一项重要任务，比如个性化推荐和基于偏好的路径规划。</p>
+<section id="summary">
+<h2>1.&nbsp;&nbsp;Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>Understanding human trajectory patterns is an important task in many <em>location-based social network</em> (LBSN) applications, such as personalized recommendation and preference-based route planning.</p>
 <figure class="align-center" id="gowalla-trajectories">
-<a class="reference internal image-reference" href="../_images/tuler_gowalla_trajectories.jpg"><img alt="Gowalla数据集中的轨迹序列示例" src="../_images/tuler_gowalla_trajectories.jpg" style="width: 400px;" />
+<a class="reference internal image-reference" href="../_images/tuler_gowalla_trajectories.jpg"><img alt="Example trajectory sequences in the Gowalla dataset" src="../_images/tuler_gowalla_trajectories.jpg" style="width: 400px;" />
 </a>
 <figcaption>
-<p><span class="caption-text">图1. Gowalla数据集中的轨迹序列示例（图源：<a class="reference external" href="https://www.ijcai.org/proceedings/2017/0234.pdf">TULER论文</a>）</span><a class="headerlink" href="#gowalla-trajectories" title="Link to this image">#</a></p>
+<p><span class="caption-text">Figure 1. Example trajectory sequences in the Gowalla dataset (source: <a class="reference external" href="https://www.ijcai.org/proceedings/2017/0234.pdf">the TULER paper</a>)</span><a class="headerlink" href="#gowalla-trajectories" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p><strong>TUL</strong>（轨迹-用户链接，Trajectory-User Linking）是一种轨迹分类任务，旨在将轨迹与生成这些轨迹的用户在基于位置的社交网络（LBSNs）中进行关联。TUL任务面临两个主要挑战：（1）用户的数量（即类别的数量）远超过一般轨迹分类任务中运动模式类别的数量；（2）基于位置的轨迹序列数据通常是稀疏的。</p>
-<p>本文提出了一种名为<strong>TULER</strong>（TUL via Embedding and RNN）的模型，这是一种基于<em>循环神经网络</em>（RNN）的半监督学习深度模型，其利用时空数据蕴含的信息来捕获用户的移动模式潜在语义，实验结果其在TUL任务上表现优越。</p>
+<p><strong>TUL</strong> (Trajectory-User Linking) is a trajectory classification task that links trajectories to the users who generated them in location-based social networks (LBSNs). The TUL task faces two main challenges: (1) the number of users (i.e. classes) far exceeds the number of movement-pattern classes in typical trajectory classification tasks; (2) location-based trajectory sequence data is usually sparse.</p>
+<p>This paper proposes <strong>TULER</strong> (TUL via Embedding and RNN), a semi-supervised deep model built on <em>recurrent neural networks</em> (RNN) that exploits the information inherent in spatio-temporal data to capture the latent semantics of user mobility patterns; experimentally it performs excellently on the TUL task.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>TULER发表于2017年，在2017年使用基于递归神经网络（RNN）的深度学习模型来解决轨迹序列问题的研究相对较少。</p>
+<p>TULER was published in 2017; in 2017, relatively little research used RNN-based deep learning models for trajectory sequence problems.</p>
 </div>
 </section>
-<section id="id2">
-<h2>2.&nbsp;&nbsp;问题定义<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>定义一条由用户<span class="math notranslate nohighlight">\(u_i\)</span>在一段时间间隔内产生的轨迹序列为：</p>
+<section id="problem-definition">
+<h2>2.&nbsp;&nbsp;Problem definition<a class="headerlink" href="#problem-definition" title="Link to this heading">#</a></h2>
+<p>Define a trajectory sequence generated by user <span class="math notranslate nohighlight">\(u_i\)</span> over a time interval as:</p>
 <div class="math notranslate nohighlight" id="equation-traj-def">
 <span class="eqno">(1)<a class="headerlink" href="#equation-traj-def" title="Link to this equation">#</a></span>\[
 T_{u_i}=\{l_{i1},l_{i2},\ldots,l_{in}\}
 \]</div>
-<p>其中<span class="math notranslate nohighlight">\(l_{ij}\)</span>(<span class="math notranslate nohighlight">\(j \in [1,n]\)</span>)为该用户在时刻<span class="math notranslate nohighlight">\(t_j\)</span>采集到的位置点，一般形式为<span class="math notranslate nohighlight">\((x_{l_{ij}},y_{l_{ij}})\)</span>。</p>
-<p>对于一条其所属用户未知的轨迹序列<span class="math notranslate nohighlight">\(T_k=\{l_1,l_2,\ldots,l_m\}\)</span>, 我们称之为“未链接”的序列。假设我们有一定数量的未链接轨迹序列<span class="math notranslate nohighlight">\(\mathcal{T}=\{T_1, \ldots,T_m\}\)</span>，这些序列是由一个集合内的用户<span class="math notranslate nohighlight">\(\mathcal{U}=\{u_1, \dots, u_n\}(m \gg n)\)</span>所产生, TUL任务要做的事情是将<span class="math notranslate nohighlight">\(\mathcal{T}\)</span>中的每一条轨迹序列，链接（分类）到<span class="math notranslate nohighlight">\(\mathcal{U}\)</span>中的用户上，即<span class="math notranslate nohighlight">\(\mathcal{T} \mapsto \mathcal{U}\)</span>。</p>
+<p>where <span class="math notranslate nohighlight">\(l_{ij}\)</span> (<span class="math notranslate nohighlight">\(j \in [1,n]\)</span>) is the location observed for that user at time <span class="math notranslate nohighlight">\(t_j\)</span>, typically of the form <span class="math notranslate nohighlight">\((x_{l_{ij}},y_{l_{ij}})\)</span>.</p>
+<p>A trajectory sequence <span class="math notranslate nohighlight">\(T_k=\{l_1,l_2,\ldots,l_m\}\)</span> whose owner is unknown is called an “unlinked” sequence. Given a set of unlinked trajectory sequences <span class="math notranslate nohighlight">\(\mathcal{T}=\{T_1, \ldots,T_m\}\)</span> generated by users in a set <span class="math notranslate nohighlight">\(\mathcal{U}=\{u_1, \dots, u_n\}\)</span> (<span class="math notranslate nohighlight">\(m \gg n\)</span>), the TUL task links (classifies) each trajectory sequence in <span class="math notranslate nohighlight">\(\mathcal{T}\)</span> to a user in <span class="math notranslate nohighlight">\(\mathcal{U}\)</span>, i.e. <span class="math notranslate nohighlight">\(\mathcal{T} \mapsto \mathcal{U}\)</span>.</p>
 </section>
-<section id="id3">
-<h2>3.&nbsp;&nbsp;TULER算法介绍<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<p>TULER算法主要包含以下模块:</p>
+<section id="the-tuler-algorithm">
+<h2>3.&nbsp;&nbsp;The TULER algorithm<a class="headerlink" href="#the-tuler-algorithm" title="Link to this heading">#</a></h2>
+<p>The TULER algorithm comprises the following modules:</p>
 <ul class="simple">
-<li><p>词向量嵌入模块</p></li>
-<li><p>序列表征模块</p></li>
-<li><p>映射分类模块</p></li>
+<li><p>Word-embedding module</p></li>
+<li><p>Sequence-representation module</p></li>
+<li><p>Mapping-and-classification module</p></li>
 </ul>
-<p>下面，我们用Gowalla数据集作为示例数据来介绍TULER算法的每个模块。</p>
+<p>Below, each module of TULER is introduced using the Gowalla dataset as the running example.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>关于Gowalla数据集的详细介绍和使用方法，见<a class="reference internal" href="../data/open_source_dataset.html"><span class="std std-doc">Open Source Dataset</span></a>。</p>
+<p>For a detailed introduction to the Gowalla dataset and how to use it, see <a class="reference internal" href="../data/open_source_dataset.html"><span class="std std-doc">Open Source Dataset</span></a>.</p>
 </div>
-<section id="id4">
-<h3>3.1.&nbsp;&nbsp;轨迹预分割<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<p>为了降低计算复杂度和捕获更丰富的移动模式特征，这里将原始的轨迹序列<span class="math notranslate nohighlight">\(T_{u_i}\)</span>划分为<span class="math notranslate nohighlight">\(k\)</span>个连续的子序列<span class="math notranslate nohighlight">\(T_{u_i}^1,\ldots,T_{u_i}^k\)</span>。具体的划分方式参考<a class="reference external" href="https://cdn.aaai.org/ojs/9971/9971-13-13499-1-2-20201228.pdf">ST-RNN</a>。</p>
+<section id="trajectory-pre-splitting">
+<h3>3.1.&nbsp;&nbsp;Trajectory pre-splitting<a class="headerlink" href="#trajectory-pre-splitting" title="Link to this heading">#</a></h3>
+<p>To reduce computational complexity and capture richer movement-pattern features, the original trajectory sequence <span class="math notranslate nohighlight">\(T_{u_i}\)</span> is split into <span class="math notranslate nohighlight">\(k\)</span> consecutive subsequences <span class="math notranslate nohighlight">\(T_{u_i}^1,\ldots,T_{u_i}^k\)</span>. The splitting scheme follows <a class="reference external" href="https://cdn.aaai.org/ojs/9971/9971-13-13499-1-2-20201228.pdf">ST-RNN</a>.</p>
 </section>
-<section id="id5">
-<h3>3.2.&nbsp;&nbsp;词向量嵌入模块<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<p>在TULER中，词向量嵌入层使用<a class="reference external" href="https://arxiv.org/pdf/1301.3781">Word2Vec</a>中的<code class="docutils literal notranslate"><span class="pre">skip-gram</span></code>或<code class="docutils literal notranslate"><span class="pre">CBOW</span></code>算法来进行预训练。使用预训练得到的Word2Vec模型，输入轨迹序列，即可得到该序列对应的词嵌入向量表示，可以作为后续序列表征模块的输入。关于Word2Vec的相关算法不在此处作详细介绍。</p>
+<section id="word-embedding-module">
+<h3>3.2.&nbsp;&nbsp;Word-embedding module<a class="headerlink" href="#word-embedding-module" title="Link to this heading">#</a></h3>
+<p>In TULER, the word-embedding layer is pre-trained with the <code class="docutils literal notranslate"><span class="pre">skip-gram</span></code> or <code class="docutils literal notranslate"><span class="pre">CBOW</span></code> algorithm of <a class="reference external" href="https://arxiv.org/pdf/1301.3781">Word2Vec</a>. Feeding a trajectory sequence into the pre-trained Word2Vec model yields its word-embedding vector representation, which serves as the input of the subsequent sequence-representation module. The Word2Vec algorithms themselves are not covered in detail here.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>词向量嵌入模块在如今已经成为深度学习领域序列表征的常用做法。在训练词向量模块之前需要构建tokenizer来将轨迹序列转换为token，详细可见<a class="reference internal" href="../tools/tokenizer.html"><span class="std std-doc">Tokenizer</span></a>。</p>
+<p>Word embedding has by now become the standard practice for sequence representation in deep learning. Before training the word-embedding module, a tokenizer must be built to convert trajectory sequences into tokens; see <a class="reference internal" href="../tools/tokenizer.html"><span class="std std-doc">Tokenizer</span></a> for details.</p>
 </div>
 </section>
-<section id="id6">
-<h3>3.3.&nbsp;&nbsp;序列表征模块<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="sequence-representation-module">
+<h3>3.3.&nbsp;&nbsp;Sequence-representation module<a class="headerlink" href="#sequence-representation-module" title="Link to this heading">#</a></h3>
 <figure class="align-center" id="tuler-arch">
-<a class="reference internal image-reference" href="../_images/tuler_arch.jpg"><img alt="TULER模型架构" src="../_images/tuler_arch.jpg" style="width: 400px;" />
+<a class="reference internal image-reference" href="../_images/tuler_arch.jpg"><img alt="The TULER model architecture" src="../_images/tuler_arch.jpg" style="width: 400px;" />
 </a>
 <figcaption>
-<p><span class="caption-text">图2. TULER模型架构（图源：<a class="reference external" href="https://www.ijcai.org/proceedings/2017/0234.pdf">TULER论文</a>）</span><a class="headerlink" href="#tuler-arch" title="Link to this image">#</a></p>
+<p><span class="caption-text">Figure 2. The TULER model architecture (source: <a class="reference external" href="https://www.ijcai.org/proceedings/2017/0234.pdf">the TULER paper</a>)</span><a class="headerlink" href="#tuler-arch" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>TULER模型结构如<a class="reference internal" href="#tuler-arch">图2</a>。对于序列数据，在TULER中使用RNN系列（LSTM、GRU）的基础组件来构建序列表征层。这里使用公式简单介绍GRU模块和LSTM模块。然后再介绍TULER在此基础上的变体。</p>
+<p>The TULER model structure is shown in <a class="reference internal" href="#tuler-arch">Figure 2</a>. For sequence data, TULER builds its sequence-representation layer from the RNN family’s basic components (LSTM, GRU). The GRU and LSTM modules are first sketched by formula, after which TULER’s variants on top are introduced.</p>
 <ul>
-<li><p><strong>基于LSTM的轨迹序列表征模块</strong></p>
-<p>对于子轨迹序列<span class="math notranslate nohighlight">\(T=\{l_1, l_2, \ldots, l_k\}\)</span>, 应用LSTM模型进行计算：</p>
+<li><p><strong>LSTM-based trajectory sequence representation</strong></p>
+<p>For a sub-trajectory sequence <span class="math notranslate nohighlight">\(T=\{l_1, l_2, \ldots, l_k\}\)</span>, the LSTM model computes:</p>
 <div class="math notranslate nohighlight" id="equation-input-gate">
 <span class="eqno">(2)<a class="headerlink" href="#equation-input-gate" title="Link to this equation">#</a></span>\[
     i_t = \sigma(W_i\mathbf{v}^t(l_i)+U_ih_{t-1}+V_ic_{t-1}+b_i)
@@ -605,18 +738,18 @@ T_{u_i}=\{l_{i1},l_{i2},\ldots,l_{in}\}
 <span class="eqno">(4)<a class="headerlink" href="#equation-output-gate" title="Link to this equation">#</a></span>\[
     o_t = \sigma(W_o\mathbf{v}(l_i)+U_oh_{t-1}+V_oc_t+b_o)
     \]</div>
-<p>其中, <span class="math notranslate nohighlight">\(i_t, f_t, o_t\)</span>分别是输入门、遗忘门和输出门的输出, <span class="math notranslate nohighlight">\(\mathbf{v}^t(l_i)\)</span>是Check-in <span class="math notranslate nohighlight">\(l_i\)</span>的输入。<span class="math notranslate nohighlight">\(c_t\)</span>的更新方式如下：</p>
+<p>where <span class="math notranslate nohighlight">\(i_t, f_t, o_t\)</span> are the outputs of the input gate, forget gate, and output gate, and <span class="math notranslate nohighlight">\(\mathbf{v}^t(l_i)\)</span> is the input of check-in <span class="math notranslate nohighlight">\(l_i\)</span>. <span class="math notranslate nohighlight">\(c_t\)</span> is updated as:</p>
 <div class="math notranslate nohighlight" id="equation-cell-state">
 <span class="eqno">(5)<a class="headerlink" href="#equation-cell-state" title="Link to this equation">#</a></span>\[
     c_t = f_tc_{t-1} + i_t \tanh (W_c\mathbf{v}(l_i) + U_ch_{t-1} + b_c)
     \]</div>
-<p>最终得到该序列<span class="math notranslate nohighlight">\(T\)</span>的表示为<a class="reference internal" href="#equation-cell-state">(5)</a>:</p>
+<p>The representation of the sequence <span class="math notranslate nohighlight">\(T\)</span> is finally given by <a class="reference internal" href="#equation-cell-state">(5)</a>:</p>
 <div class="math notranslate nohighlight" id="equation-final-output">
 <span class="eqno">(6)<a class="headerlink" href="#equation-final-output" title="Link to this equation">#</a></span>\[
     h_t = o_t \odot \tanh(c_t)
     \]</div>
 </li>
-<li><p><strong>基于GRU的轨迹序列表征模块</strong></p>
+<li><p><strong>GRU-based trajectory sequence representation</strong></p>
 <div class="math notranslate nohighlight" id="equation-gru-h-t">
 <span class="eqno">(7)<a class="headerlink" href="#equation-gru-h-t" title="Link to this equation">#</a></span>\[
     h_t = (1-g_t)h_{t-1} + g_t \tilde{h}_t
@@ -636,29 +769,29 @@ T_{u_i}=\{l_{i1},l_{i2},\ldots,l_{in}\}
 </li>
 </ul>
 </section>
-<section id="id7">
-<h3>3.4.&nbsp;&nbsp;映射分类模块<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
-<p>映射分类模块是由一个线性层和<span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span>层组成，如下：</p>
+<section id="mapping-and-classification-module">
+<h3>3.4.&nbsp;&nbsp;Mapping-and-classification module<a class="headerlink" href="#mapping-and-classification-module" title="Link to this heading">#</a></h3>
+<p>The mapping-and-classification module consists of a linear layer and a <span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span> layer:</p>
 <div class="math notranslate nohighlight" id="equation-output-layer">
 <span class="eqno">(11)<a class="headerlink" href="#equation-output-layer" title="Link to this equation">#</a></span>\[
 \tilde{l}_{u_i} = \mathrm{softmax}(W_{u_i}h_{u_i} + b_{u_i}) = \frac{\exp\{\mathbf{l}_i^T\mathcal{K}_i\}}{\sum_{j=1}^{|u|}\exp\{\mathbf{l}_i^T\mathcal{K}_i\}}
 \]</div>
-<p>其中<span class="math notranslate nohighlight">\(W_{u_i} \in \mathbb{R}^{|c| \times H}\)</span>，<span class="math notranslate nohighlight">\(h_{u_i} \in \mathbb{R}^{H \times 1}\)</span>，<span class="math notranslate nohighlight">\(b_{u_i} \in \mathbb{R}^{|c| \times 1}\)</span>，<span class="math notranslate nohighlight">\(|c|\)</span>即为用户集合<span class="math notranslate nohighlight">\(\mathcal{U}\)</span>的用户数量。</p>
-<p>该模块的输出是<span class="math notranslate nohighlight">\(|c|\)</span>个类别的概率，概率最大的类别<span class="math notranslate nohighlight">\(c_{\max}\)</span>即为最终分类的结果。显然，对于该分类问题的优化使用<em>交叉熵</em>（cross entropy）作为损失函数即可。</p>
+<p>where <span class="math notranslate nohighlight">\(W_{u_i} \in \mathbb{R}^{|c| \times H}\)</span>, <span class="math notranslate nohighlight">\(h_{u_i} \in \mathbb{R}^{H \times 1}\)</span>, <span class="math notranslate nohighlight">\(b_{u_i} \in \mathbb{R}^{|c| \times 1}\)</span>, and <span class="math notranslate nohighlight">\(|c|\)</span> is the number of users in the set <span class="math notranslate nohighlight">\(\mathcal{U}\)</span>.</p>
+<p>The module outputs the probabilities of the <span class="math notranslate nohighlight">\(|c|\)</span> classes, and the class <span class="math notranslate nohighlight">\(c_{\max}\)</span> with the largest probability is the final classification result. Naturally, optimizing this classification problem just requires <em>cross entropy</em> as the loss function.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>这里<span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span>由于类别的数量过于庞大导致计算很慢，可以参考<a class="reference external" href="https://www.tensorflow.org/extras/candidate_sampling.pdf">Candidate Sampling算法</a>来解决这个问题。<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>后续会在TULER上支持该算法。</p>
+<p>Here the sheer number of classes makes <span class="math notranslate nohighlight">\(\mathrm{softmax}\)</span> slow to compute; the <a class="reference external" href="https://www.tensorflow.org/extras/candidate_sampling.pdf">Candidate Sampling algorithms</a> address this problem. <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> will support the algorithm in TULER later.</p>
 </div>
 </section>
 </section>
-<section id="id8">
-<h2>4.&nbsp;&nbsp;代码示例<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
-<p>我们以<code class="docutils literal notranslate"><span class="pre">Notebook</span></code>的形式，使用<code class="docutils literal notranslate"><span class="pre">TrajDL</span></code>中的API实现了TULER算法在Gowalla数据集上的训练和推理，参见<a class="reference internal" href="../getting_started/quick_start.html"><span class="std std-doc">Quick Start</span></a>。</p>
+<section id="code-examples">
+<h2>4.&nbsp;&nbsp;Code examples<a class="headerlink" href="#code-examples" title="Link to this heading">#</a></h2>
+<p>In the form of a <code class="docutils literal notranslate"><span class="pre">Notebook</span></code>, the TULER algorithm’s training and inference on the Gowalla dataset are implemented with the <code class="docutils literal notranslate"><span class="pre">TrajDL</span></code> API; see <a class="reference internal" href="../getting_started/quick_start.html"><span class="std std-doc">Quick Start</span></a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <ol class="arabic simple">
-<li><p>本文介绍了轨迹领域的任务TUL。</p></li>
-<li><p>本文介绍了TULER算法，使用基于RNN系列的模型来做轨迹序列的表征来解决该任务。</p></li>
+<li><p>This section covered the TUL task in the trajectory domain.</p></li>
+<li><p>This section covered the TULER algorithm, which uses RNN-family models to represent trajectory sequences for that task.</p></li>
 </ol>
 </div>
 </section>
@@ -704,22 +837,23 @@ T_{u_i}=\{l_{i1},l_{i2},\ldots,l_{in}\}
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">摘要</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">问题定义</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">TULER算法介绍</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">轨迹预分割</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">词向量嵌入模块</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">序列表征模块</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">映射分类模块</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-definition">Problem definition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tuler-algorithm">The TULER algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajectory-pre-splitting">Trajectory pre-splitting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#word-embedding-module">Word-embedding module</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-representation-module">Sequence-representation module</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-and-classification-module">Mapping-and-classification module</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">代码示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-examples">Code examples</a></li>
 </ul>
   </nav></div>
 

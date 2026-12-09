@@ -1,0 +1,989 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>BLUE &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'available_algorithms/blue';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="CTLE" href="ctle.html" />
+    <link rel="prev" title="GM-VSAE" href="gmvsae.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Algorithms</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL/edit/main/docs/available_algorithms/blue.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/available_algorithms/blue.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>BLUE</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preliminaries">Preliminaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-blue-algorithm">The BLUE Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spatio-temporal-embedding">Spatio-temporal embedding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyramid-encoder">Pyramid encoder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyramid-decoder">Pyramid decoder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reconstruction-loss-and-training">Reconstruction loss and training</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#experimental-setup-and-ablations">Experimental setup and ablations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-protocol-author-aligned">Training Protocol (Author-Aligned)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">Code Example</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="blue">
+<h1>BLUE<a class="headerlink" href="#blue" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://arxiv.org/pdf/2511.13741">[KDD’25] Blurred Encoding for Trajectory Representation Learning</a></p>
+<section id="abstract">
+<h2>1.&nbsp;&nbsp;Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>Trajectory representation learning (TRL) maps variable-length trajectories to fixed-length vector embeddings, supporting downstream tasks such as trajectory classification, similar-trajectory retrieval, and travel-time estimation. State-of-the-art TRL methods first convert raw GPS trajectories into grid trajectories or road trajectories to capture higher-level travel semantics such as regions and streets. The paper summarizes the shortcomings of these two representations in three points:</p>
+<ol class="arabic simple">
+<li><p><strong>Limited resolution</strong>: multiple GPS points are merged into the same grid cell or road segment, and the fine-grained per-point spatio-temporal detail is lost along the way — grid cells cannot carry exact timestamps and road segments typically keep only the average time of their points, which directly hurts tasks that depend on fine-grained information such as travel-time estimation;</p></li>
+<li><p><strong>Poor generalization</strong>: grid partitions and road-network structures vary from city to city, so switching cities requires rebuilding grid-ID / road-ID embeddings, and model performance degrades sharply under cross-city transfer;</p></li>
+<li><p><strong>Poor robustness</strong>: grid methods require tuning the grid side length per dataset, and the representation quality of road-network methods is bounded by the map-matching algorithm and the accuracy of the road-network data.</p></li>
+</ol>
+<p>To this end, the authors propose <strong>BLUE</strong>, a <strong>blurred encoding</strong> method: it drops the lowest-order decimal digits of GPS coordinates, merges points sharing the same coordinate prefix into a patch, and forms hierarchical patches ordered from fewest to most dropped digits — low-level patches are small and preserve fine-grained spatio-temporal detail, while high-level patches are large and capture the overall mobility pattern; taking hierarchical patch trajectories as input, the BLUE model is a self-supervised encoder-decoder architecture. The contributions of the paper:</p>
+<ol class="arabic simple">
+<li><p>Identify that the grid/road representations relied on by state-of-the-art TRL methods suffer from three problems: limited resolution, poor generalization, and poor robustness;</p></li>
+<li><p>Propose blurred encoding: generate hierarchical patch trajectories by progressively dropping GPS decimal digits, capturing both low-level detail and high-level semantics without depending on grid sizes or map matching;</p></li>
+<li><p>Design, on top of patch trajectories, the BLUE model with a pyramid structure so that patch trajectories of adjacent levels mutually reinforce each other: the encoder compresses level by level and the decoder restores level by level, pooling is implemented with attention and upsampling with cross-attention, trained end to end with the MSE loss of spatio-temporal reconstruction;</p></li>
+<li><p>Compare against 8 state-of-the-art TRL methods on 3 downstream tasks: on average across two datasets, BLUE achieves relative accuracy improvements of 71.57% on travel-time estimation, 14.48% on most-similar-trajectory retrieval, and 1.82% on trajectory classification (abstract basis: an average 30.90% improvement over the best baseline); cross-city transfer experiments show BLUE’s performance loss is far smaller than that of all baselines.</p></li>
+</ol>
+</section>
+<section id="preliminaries">
+<h2>2.&nbsp;&nbsp;Preliminaries<a class="headerlink" href="#preliminaries" title="Link to this heading">#</a></h2>
+<p><strong>GPS trajectory</strong>. Definition 1 of the paper: a GPS trajectory <span class="math notranslate nohighlight">\(T\)</span> is a time-ordered sequence of points collected by a GPS device at fixed or variable sampling intervals, with the <span class="math notranslate nohighlight">\(i\)</span>-th point</p>
+<div class="math notranslate nohighlight" id="equation-blue-traj-def">
+<span class="eqno">(1)<a class="headerlink" href="#equation-blue-traj-def" title="Link to this equation">#</a></span>\[
+g_i = (\,x_i,\; y_i,\; t_i\,), \qquad g_i \in T
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(x_i, y_i\)</span> are the latitude/longitude coordinates and <span class="math notranslate nohighlight">\(t_i\)</span> is the timestamp.</p>
+<p><strong>Task formalization</strong>. Definition 2 of the paper: given a set of GPS trajectories, TRL learns a <span class="math notranslate nohighlight">\(d\)</span>-dimensional vector representation for each trajectory such that downstream tasks (travel-time estimation, trajectory classification, most-similar-trajectory retrieval, etc.) can directly achieve high accuracy on top of it. BLUE follows the self-supervised route: pre-training uses no task labels, and the signal comes from the proxy task of reconstructing the original trajectory from its coarse-grained representation.</p>
+<p><strong>Hierarchical patches and precision&#64;k</strong>. A discrete cell obtained by rounding GPS coordinates to <span class="math notranslate nohighlight">\(k\)</span> decimal places is called <strong>precision&#64;k</strong>. The paper uses three levels: precision&#64;5 (level-1, 1 m resolution, i.e. the original GPS trajectory), precision&#64;3 (level-2, 100 m resolution), and precision&#64;2 (level-3, 1 km resolution); precision&#64;4 (10 m) shows no significant difference from precision&#64;5 and is skipped. Consecutive GPS points sharing the same precision&#64;k cell are merged into one patch, so a trajectory becomes a patch sequence (patch trajectory) at that level; merging low-level patches again at the next coarser precision (fewer decimals) yields high-level patches, forming the hierarchy. Compared with the fixed-length patches in CV / time-series forecasting, these patches adapt their length to GPS density, and points within the same patch share local semantics.</p>
+<p><strong>Downstream tasks</strong>. Of the paper’s 3 downstream tasks, travel-time estimation and trajectory classification are fine-tuning tasks — a two-layer MLP is attached after the patch encoder to respectively regress travel time and classify the travel modality; most similar trajectory search (MSTS) directly uses the pre-trained embeddings for vector retrieval, without fine-tuning. The retrieval protocol follows TrajCL: randomly take 1,000 trajectories as the query set <span class="math notranslate nohighlight">\(\mathcal{D}_q\)</span> and 100,000 as the database <span class="math notranslate nohighlight">\(\mathcal{D}_d\)</span>; keep each query trajectory’s first and last points (origin and destination), downsample the remaining points at ratio 0.3 to obtain the sub-trajectory set <span class="math notranslate nohighlight">\(\mathcal{D}'_q\)</span>, merge it into the database to get <span class="math notranslate nohighlight">\(\mathcal{D}'_d\)</span>, and report mean rank (MR) and hit ratio HR&#64;k from the sub-trajectories’ ranks in the embedding space.</p>
+</section>
+<section id="the-blue-algorithm">
+<h2>3.&nbsp;&nbsp;The BLUE Algorithm<a class="headerlink" href="#the-blue-algorithm" title="Link to this heading">#</a></h2>
+<p>The overall structure of BLUE is shown in <a class="reference internal" href="#blue-arch">Figure 1</a>: both the encoder and the decoder are pyramids with three model levels each, bottom-up and top-down respectively, in one-to-one correspondence with the three patch-trajectory levels precision&#64;5/3/2. The paper decomposes the model into four modules: 1) the <strong>spatio-temporal embedding</strong> converts GPS points into hidden embeddings; 2) the <strong>patch encoder</strong> compresses the sequence level by level with Transformers and attention pooling, learning the hierarchical patch embeddings; 3) the <strong>patch decoder</strong> restores the high-level representation to the current level with cross-attention; 4) <strong>spatio-temporal reconstruction</strong> trains the coordinate and time prediction heads with the MSE loss.</p>
+<figure class="align-center" id="blue-arch">
+<a class="reference internal image-reference" href="../_images/blue_architecture.jpg"><img alt="BLUE model architecture" src="../_images/blue_architecture.jpg" style="width: 420px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Figure 1. Overview of the BLUE model: hierarchical patch encoder on the left, hierarchical patch decoder on the right (source: <a class="reference external" href="https://arxiv.org/pdf/2511.13741">BLUE paper</a>)</span><a class="headerlink" href="#blue-arch" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="spatio-temporal-embedding">
+<h3>3.1.&nbsp;&nbsp;Spatio-temporal embedding<a class="headerlink" href="#spatio-temporal-embedding" title="Link to this heading">#</a></h3>
+<p><strong>Spatial encoding</strong>. The only spatial information of an individual GPS point is its coordinate, so the paper augments it with per-point relative geometry inside the trajectory: for point <span class="math notranslate nohighlight">\(g_i\)</span> it computes the forward distance and forward azimuth to the next point <span class="math notranslate nohighlight">\(g_{i+1}\)</span> (forward distance / azimuth) and the backward distance and backward azimuth to the previous point <span class="math notranslate nohighlight">\(g_{i-1}\)</span> (backward distance / azimuth); the two backward terms of the first point and the two forward terms of the last point are set to 0. These two boundary conventions are combined with the min-max-normalized latitude and longitude — 6 dimensions in total — into the spatial context vector <span class="math notranslate nohighlight">\(s_i \in \mathbb{R}^6\)</span>, which a linear layer maps into the spatial embedding:</p>
+<div class="math notranslate nohighlight" id="equation-blue-spatial-emb">
+<span class="eqno">(2)<a class="headerlink" href="#equation-blue-spatial-emb" title="Link to this equation">#</a></span>\[
+\mathrm{e}^{s}_{i} = \mathrm{Linear}(s_i) \in \mathbb{R}^{d}
+\]</div>
+<p><strong>Temporal encoding</strong>. The raw timestamp components (year, month, day, hour, minute, second) have wildly different periods; using them directly would make the input scales inconsistent. The paper instead uses the six within-period components day-of-year, day-of-month, day-of-week, hour-of-day, minute-of-hour, second-of-minute, normalizing each component to <span class="math notranslate nohighlight">\([0,1]\)</span> and subtracting 0.5 (landing in <span class="math notranslate nohighlight">\([-0.5, 0.5]\)</span>) to obtain the temporal context vector <span class="math notranslate nohighlight">\(t_i \in \mathbb{R}^6\)</span>, then encodes it as below — the linear and sine terms each take half the dimensions, concatenated into <span class="math notranslate nohighlight">\(d\)</span> dimensions:</p>
+<div class="math notranslate nohighlight" id="equation-blue-temporal-emb">
+<span class="eqno">(3)<a class="headerlink" href="#equation-blue-temporal-emb" title="Link to this equation">#</a></span>\[
+\mathrm{e}^{t}_{i} = W_1 t_i \,\|\, \sin(W_2 t_i), \qquad W_1, W_2 \in \mathbb{R}^{\frac{d}{2} \times 6}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\|\)</span> denotes concatenation and <span class="math notranslate nohighlight">\(\sin(\cdot)\)</span> serves to learn temporal periodicity. The final per-point input embedding is the sum of the two branches:</p>
+<div class="math notranslate nohighlight" id="equation-blue-input-emb">
+<span class="eqno">(4)<a class="headerlink" href="#equation-blue-input-emb" title="Link to this equation">#</a></span>\[
+\mathrm{e}_i = \mathrm{e}^{s}_{i} + \mathrm{e}^{t}_{i}
+\]</div>
+<p>The correspondence between blurred encoding and the three precision levels is shown in <a class="reference internal" href="#blue-encoding">Figure 2</a>: for the same point sequence with 5 decimal places, precision&#64;3 merges <span class="math notranslate nohighlight">\(g_2, g_3, g_4\)</span> into one 100 m-level patch (sequence length 6 → 3), and precision&#64;2 merges further down to 2 remaining 1 km-level patches; the model input always stays at precision&#64;5, and high-level patches only serve as the targets of level-by-level inference.</p>
+<figure class="align-center" id="blue-encoding">
+<a class="reference internal image-reference" href="../_images/blue_blurred_encoding.jpg"><img alt="Blurred encoding generates hierarchical patches by progressively dropping GPS decimal digits" src="../_images/blue_blurred_encoding.jpg" style="width: 560px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Figure 2. Blurred encoding: precision&#64;5 → &#64;3 → &#64;2 rounds and merges into patches level by level, shrinking the sequence length from 6 to 3 to 2 (source: <a class="reference external" href="https://arxiv.org/pdf/2511.13741">BLUE paper</a>)</span><a class="headerlink" href="#blue-encoding" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="pyramid-encoder">
+<h3>3.2.&nbsp;&nbsp;Pyramid encoder<a class="headerlink" href="#pyramid-encoder" title="Link to this heading">#</a></h3>
+<p>The patch encoder alternates between Transformer blocks and blurred encoding: the Transformer captures the global sequence information at the current level, and patching + pooling compresses the sequence into the next level’s patch embeddings. At level-1, positional encoding is first applied to the per-point embeddings (reusing the Transformer’s sinusoidal positional encoding, re-applied before every Transformer entry) and the sequence is modeled globally:</p>
+<div class="math notranslate nohighlight" id="equation-blue-enc-transformer">
+<span class="eqno">(5)<a class="headerlink" href="#equation-blue-enc-transformer" title="Link to this equation">#</a></span>\[
+E = [\,\mathrm{e}_1, \mathrm{e}_2, \dots, \mathrm{e}_{|T|}\,], \qquad
+H = \mathrm{TransformerEncoder}(E)
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(H \in \mathbb{R}^{|T| \times d}\)</span>. The sequence is then split according to the patch lengths given by blurred encoding: write <span class="math notranslate nohighlight">\(H = [h_1, \dots, h_{|T|}]\)</span>; the per-patch lengths computed by blurred encoding at data-loading time form <span class="math notranslate nohighlight">\(L = [l_1, \dots, l_{|T_n|}]\)</span> (<span class="math notranslate nohighlight">\(|T_n|\)</span> is the next level’s patch-sequence length, <span class="math notranslate nohighlight">\(\sum_{i=1}^{|T_n|} l_i = |T|\)</span>); after splitting, zero padding equalizes the lengths, yielding the patch-embedding set <span class="math notranslate nohighlight">\(\mathcal{P}\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-blue-patchify">
+<span class="eqno">(6)<a class="headerlink" href="#equation-blue-patchify" title="Link to this equation">#</a></span>\[
+\mathcal{P} = \mathrm{Padding}\bigl(\mathrm{Patchify}(H,\, L)\bigr) \in \mathbb{R}^{|T_n| \times M \times d}
+\]</div>
+<p><span class="math notranslate nohighlight">\(M\)</span> is the maximum patch length in the batch (computed dynamically). To remove the interference of zero-padded embeddings with pooling, the authors replace simple aggregation with attention pooling: for the <span class="math notranslate nohighlight">\(j\)</span>-th embedding <span class="math notranslate nohighlight">\(\mathrm{p}_{ij}\)</span> inside a patch, an MLP first scores it (<span class="math notranslate nohighlight">\(\alpha_{ij} = \mathrm{MLP}(\mathrm{p}_{ij})\)</span>, the MLP being linear layer, layer norm, ReLU, linear layer in order), zero-padded positions get score <span class="math notranslate nohighlight">\(\mathrm{float}(-\infty)\)</span>, and a softmax normalizes the scores within the patch:</p>
+<div class="math notranslate nohighlight" id="equation-blue-patch-softmax">
+<span class="eqno">(7)<a class="headerlink" href="#equation-blue-patch-softmax" title="Link to this equation">#</a></span>\[
+\alpha'_{ij} = \frac{e^{\alpha_{ij}}}{\sum_{k=1}^{M} e^{\alpha_{ik}}}, \qquad
+\alpha_{ij} = \mathrm{float}(-\infty) \Rightarrow \alpha'_{ij} = 0
+\]</div>
+<p>The weighted sum gives the input embedding sequence of the next level:</p>
+<div class="math notranslate nohighlight" id="equation-blue-pool">
+<span class="eqno">(8)<a class="headerlink" href="#equation-blue-pool" title="Link to this equation">#</a></span>\[
+\mathrm{e}'_i = \sum_{j=1}^{M} \alpha'_{ij} \cdot \mathrm{p}_{ij}, \qquad
+E' = [\,\mathrm{e}'_1, \dots, \mathrm{e}'_{|T_n|}\,], \quad |T_n| &lt; |T|
+\]</div>
+<p>“Transformer → patching → pooling” repeats until level-3 (the encoder keeps the three levels’ <span class="math notranslate nohighlight">\(H\)</span>, <span class="math notranslate nohighlight">\(H'\)</span>, <span class="math notranslate nohighlight">\(H''\)</span> for the decoder to consume), and the [CLS] embedding of <span class="math notranslate nohighlight">\(H''\)</span> is the final trajectory representation used by the downstream tasks; [CLS] does not participate in patching and is re-attached at the front of the sequence after pooling.</p>
+</section>
+<section id="pyramid-decoder">
+<h3>3.3.&nbsp;&nbsp;Pyramid decoder<a class="headerlink" href="#pyramid-decoder" title="Link to this heading">#</a></h3>
+<p>The decoder mirrors the encoder: the final representation <span class="math notranslate nohighlight">\(H''\)</span> first passes through one more Transformer (for depth and symmetry) to give <span class="math notranslate nohighlight">\(\hat{H}''\)</span>, and the model then restores level by level via “upsample + Transformer refine”. Trajectory lengths differ per sample and batches are further padded, so CV’s fixed-size upsampling such as transposed convolution does not apply; the authors implement length-agnostic upsampling with cross-attention (restoring level-3 → level-2):</p>
+<div class="math notranslate nohighlight" id="equation-blue-up-cross">
+<span class="eqno">(9)<a class="headerlink" href="#equation-blue-up-cross" title="Link to this equation">#</a></span>\[
+\hat{E}' = \mathrm{CrossAttn}(\mathrm{query}=H',\; \mathrm{key}=\hat{H}'',\; \mathrm{value}=\hat{H}'')
+\]</div>
+<p>The query side comes from the encoder’s level-2 output <span class="math notranslate nohighlight">\(H'\)</span> — a cross-attention output takes the shape of the query, so <span class="math notranslate nohighlight">\(H'\)</span> provides exactly the target length to restore without injecting content: the restored embeddings are weighted sums over the value side (<span class="math notranslate nohighlight">\(\hat{H}''\)</span>), and <span class="math notranslate nohighlight">\(H'\)</span> only helps position them. The restored sequence is now longer, so a self-attention pass first lets the restored representation capture global information at the new length:</p>
+<div class="math notranslate nohighlight" id="equation-blue-up-self">
+<span class="eqno">(10)<a class="headerlink" href="#equation-blue-up-self" title="Link to this equation">#</a></span>\[
+\bar{E}' = \mathrm{SelfAttn}(\mathrm{query}=\hat{E}',\; \mathrm{key}=\hat{E}',\; \mathrm{value}=\hat{E}')
+\]</div>
+<p>The encoder’s <span class="math notranslate nohighlight">\(H'\)</span> is then added back as a shortcut connection and fed into a Transformer for refinement, giving a more accurate level-2 reconstruction; repeating down to level-1 yields <span class="math notranslate nohighlight">\(\hat{H} \in \mathbb{R}^{|T| \times d}\)</span>. No positional encoding is applied inside the decoder — the encoder’s <span class="math notranslate nohighlight">\(H'\)</span> and <span class="math notranslate nohighlight">\(H\)</span> already carry the positional information:</p>
+<div class="math notranslate nohighlight" id="equation-blue-up-refine">
+<span class="eqno">(11)<a class="headerlink" href="#equation-blue-up-refine" title="Link to this equation">#</a></span>\[
+\hat{H}' = \mathrm{TransformerEncoder}(\,\bar{E}' + H'\,)
+\]</div>
+</section>
+<section id="reconstruction-loss-and-training">
+<h3>3.4.&nbsp;&nbsp;Reconstruction loss and training<a class="headerlink" href="#reconstruction-loss-and-training" title="Link to this heading">#</a></h3>
+<p>For each point embedding <span class="math notranslate nohighlight">\(\hat{h}_i\)</span> of <span class="math notranslate nohighlight">\(\hat{H}\)</span>, two independent MLPs predict the 6-dimensional spatial and temporal context vectors respectively:</p>
+<div class="math notranslate nohighlight" id="equation-blue-predict">
+<span class="eqno">(12)<a class="headerlink" href="#equation-blue-predict" title="Link to this equation">#</a></span>\[
+y^{s}_{i} = \mathrm{MLP}_1(\hat{h}_i) \in \mathbb{R}^{6}, \qquad
+y^{t}_{i} = \mathrm{MLP}_2(\hat{h}_i) \in \mathbb{R}^{6}
+\]</div>
+<p>The spatio-temporal reconstruction loss of trajectory <span class="math notranslate nohighlight">\(T\)</span> is the per-point sum of MSEs:</p>
+<div class="math notranslate nohighlight" id="equation-blue-recon-loss">
+<span class="eqno">(13)<a class="headerlink" href="#equation-blue-recon-loss" title="Link to this equation">#</a></span>\[
+\mathcal{L}_T = \sum_{i=1}^{|T|} \bigl(y^{s}_{i} - s_i\bigr)^{2} + \sum_{i=1}^{|T|} \bigl(y^{t}_{i} - t_i\bigr)^{2}
+\]</div>
+<p>Averaging over the <span class="math notranslate nohighlight">\(N\)</span> trajectories in the batch gives the final loss. Compared with prior work that uses only the spatial loss, the temporal loss explicitly constrains low-level reconstruction accuracy; compared with the MLM cross-entropy losses that grid/road methods use to classify grid or road-segment IDs, MSE avoids a Softmax over tens of thousands of classes, making training more efficient.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Complexity: attention cost grows quadratically with sequence length. With the three levels’ patch-sequence lengths <span class="math notranslate nohighlight">\(n_1 \gg n_2 \gg n_3\)</span> and Transformer depth <span class="math notranslate nohighlight">\(L_1, L_2, L_3\)</span>, the training complexity is the encoder’s <span class="math notranslate nohighlight">\(O(L_1 n_1^2 + L_2 n_2^2 + L_3 n_3^2)\)</span> plus the decoder’s (including the restoration-direction cross-attention terms <span class="math notranslate nohighlight">\(n_1 n_2\)</span>, <span class="math notranslate nohighlight">\(n_2 n_3\)</span> and the self-attention terms), while inference needs only the encoder. The pyramid shrinks the high-level sequences drastically, so the practical overall complexity is approximately <span class="math notranslate nohighlight">\(O(L_1 n_1^2)\)</span>; the paper’s appendix measures the average level-3 patch-sequence length as a single-digit number.</p>
+</div>
+</section>
+<section id="experimental-setup-and-ablations">
+<h3>3.5.&nbsp;&nbsp;Experimental setup and ablations<a class="headerlink" href="#experimental-setup-and-ablations" title="Link to this heading">#</a></h3>
+<p>The paper experiments on Porto (1,133,593 taxi trajectories, average sampling interval about 15 s) and Chengdu (1,114,194 trajectories, non-uniform sampling intervals of 3–60 s), splitting train/validation/test 0.6/0.2/0.2; the backbone uses <span class="math notranslate nohighlight">\(d = 128\)</span>, the encoder and decoder stack 2/4/2 Transformer layers at level-1/2/3 respectively, 4 attention heads, dropout 0.1, the Adam optimizer (learning rate 1e-4), batch size 256, and 30 pre-training epochs. Compared against 8 baselines — Traj2vec, TrajCL, Trembr, PIM, JCLRNT, START, MMTEC, JGRM (with TrajCL the best grid-based, START the best road-network-based, and JGRM the best multi-modal one) — BLUE reaches a single-digit-second MAE on Porto. The ablation study (7 variants) highlights:</p>
+<ul class="simple">
+<li><p>among the three precision levels, <strong>low-level information matters most</strong>: removing the level-1 Transformer (w/o P&#64;5) raises Porto’s retrieval MR from 1.136 to 20.677 (and Chengdu’s from 1.441 to 14.047) — the spatio-temporal associations captured by the low-level Transformer are the model’s foundation, and the high levels contribute relatively little;</p></li>
+<li><p>removing the patching module entirely (w/o Patch) worsens Porto’s retrieval MR to 1578, essentially collapsing retrieval performance, yet affects travel-time estimation only mildly — the GPS sequence itself retains the sampling-rate information;</p></li>
+<li><p>replacing attention pooling with min / max / mean pooling all degrade retrieval: min/max keep only the most salient features, while mean smooths the features away and loses spatio-temporal detail.</p></li>
+</ul>
+</section>
+</section>
+<section id="training-protocol-author-aligned">
+<h2>4.&nbsp;&nbsp;Training Protocol (Author-Aligned)<a class="headerlink" href="#training-protocol-author-aligned" title="Link to this heading">#</a></h2>
+<table border="1" class="docutils">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimizer</td>
+<td>Adam, lr $10^{-4}$; cosine warmup 5 epochs → lr_min $10^{-6}$ (warmup parameters from the authors' code configuration)</td>
+</tr>
+<tr>
+<td>batch size</td>
+<td>256 (paper; the train loader's drop_last from the authors' code configuration)</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>30 (paper Implementation: all methods uniformly pre-trained for 30 epochs, following the START protocol)</td>
+</tr>
+<tr>
+<td>Backbone hyper-parameters</td>
+<td>$d_{model}=128$, encoder/decoder 2/4/2 layers at level-1/2/3, 4 heads, $d_{ff}=512$, dropout 0.1</td>
+</tr>
+<tr>
+<td>Temporal encoding</td>
+<td>6 periodic features normalized to $[-0.5, 0.5]$, linear∥sine each half-dimensional</td>
+</tr>
+<tr>
+<td>Patch levels</td>
+<td>precision@5/3/2 three levels (recorded as s5/s3/s2 in the code), $M$ dynamic within the batch</td>
+</tr>
+<tr>
+<td>Downstream classification</td>
+<td>30 epochs, EarlyStopping(patience=7, monitor val_loss) (early-stopping parameters from the authors' code configuration)</td>
+</tr>
+<tr>
+<td>Sequence cap</td>
+<td>at most 256 points per trajectory (from the authors' code configuration)</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>32-true (FP32)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The TrajDL implementation (<code class="docutils literal notranslate"><span class="pre">python/trajdl/algorithms/blue/</span></code> and the data module <code class="docutils literal notranslate"><span class="pre">python/trajdl/datasets/modules/blue.py</span></code>) mirrors the paper module by module; the per-point features and patch partitioning are pinned bit-for-bit against the BLUE authors’ public reference implementation by parity unit tests. The authors’ released BLUE_porto.zip matches the paper basis (1,133,593 trajectories), but our corpus regenerated from the public Kaggle Porto data along the paper’s processing chain is about 39% larger than the authors’ package — the authors’ sampling snapshot cannot be reverse-engineered, so the reproduction runs as a two-sided author / regen dual-data-axis comparison × 5 seeds; the data-provenance facts and the reproduction verdict are in the BLUE section of <code class="docutils literal notranslate"><span class="pre">docs/supplementary/benchmarking.md</span></code>.</p>
+</div>
+</section>
+<section id="code-example">
+<h2>5.&nbsp;&nbsp;Code Example<a class="headerlink" href="#code-example" title="Link to this heading">#</a></h2>
+<p>Reproducing BLUE takes three steps: feature materialization (per-point geometry + multi-scale patches) → pyramid encoder-decoder pre-training → downstream dual evaluation (travel classification + similarity retrieval). The one-shot script runs the whole pipeline in order; you must supply the authors’ released <code class="docutils literal notranslate"><span class="pre">BLUE_porto.zip</span></code> under <code class="docutils literal notranslate"><span class="pre">DATA_DIR</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DATA_DIR</span><span class="o">=</span>/path/to/your/data<span class="w"> </span>bash<span class="w"> </span>scripts/benchmark/blue/run.sh
+</pre></div>
+</div>
+<p>The author-protocol hyper-parameters are in <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/blue/configs/porto_pretrain.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/blue/configs/porto_classification.yaml</span></code>; the data acquisition channel, the <code class="docutils literal notranslate"><span class="pre">DATA_VARIANT=author|regen</span></code> dual data axes, step-by-step execution, and other basis details are in <code class="docutils literal notranslate"><span class="pre">scripts/benchmark/blue/README.md</span></code>. The intermediate-artifact root defaults to <code class="docutils literal notranslate"><span class="pre">WORK_DIR=/tmp/blue_dl</span></code>; on a development machine override it explicitly with <code class="docutils literal notranslate"><span class="pre">WORK_DIR=&lt;dir&gt;</span> <span class="pre">bash</span> <span class="pre">scripts/benchmark/blue/run.sh</span></code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ol class="arabic simple">
+<li><p>BLUE’s core observation: the per-point fine-grained spatio-temporal information discarded by grid/road representations can be preserved tier by tier at nearly zero cost simply by “keeping GPS decimal digits” — the higher precision&#64;k, the closer to the original trajectory; the lower, the closer to region-level semantics — and hierarchical patch trajectories therefore get the best of both.</p></li>
+<li><p>Training uses only the self-supervised spatio-temporal-reconstruction MSE: with no dependence on grid IDs / road-segment IDs, the parameter count does not grow with city scale, which is also why BLUE’s cross-city transfer loss is far below the grid/road baselines.</p></li>
+<li><p>The encoder-decoder asymmetry determines usage: downstream tasks take only the encoder’s [CLS] embedding (retrieval needs no fine-tuning); the decoder and the reconstruction loss matter only during pre-training.</p></li>
+<li><p><strong>Declared deviation</strong>: the reproduction adopts “the author + regen dual data axes × 5 seeds two-sided comparison” (the authors’ data package’s sampling is not reversible); the authors’ released code contains 5 release bugs unrelated to algorithm semantics (e.g. the classification optimizer omits the MLP-head parameters), and the TrajDL side aligns on the fixed basis — see the BLUE section of <code class="docutils literal notranslate"><span class="pre">docs/supplementary/benchmarking.md</span></code>.</p></li>
+</ol>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="gmvsae.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">GM-VSAE</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ctle.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">CTLE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preliminaries">Preliminaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-blue-algorithm">The BLUE Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spatio-temporal-embedding">Spatio-temporal embedding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyramid-encoder">Pyramid encoder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyramid-decoder">Pyramid decoder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reconstruction-loss-and-training">Reconstruction loss and training</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#experimental-setup-and-ablations">Experimental setup and ablations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-protocol-author-aligned">Training Protocol (Author-Aligned)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">Code Example</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

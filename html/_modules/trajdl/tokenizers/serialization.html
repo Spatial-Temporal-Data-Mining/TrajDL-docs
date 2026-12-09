@@ -1,0 +1,1478 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>trajdl.tokenizers.serialization &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/trajdl/tokenizers/serialization';</script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../../../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../available_algorithms/index.html">Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for trajdl.tokenizers.serialization</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright 2026 All authors of TrajDL</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#    http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="sd">&quot;&quot;&quot;Open-format persistence for the tokenizers package (JSON, not pickle).</span>
+
+<span class="sd">Pickle loading executes arbitrary code from the file it reads and pins the</span>
+<span class="sd">pickled class paths across library versions, so tokenizer files shipped with</span>
+<span class="sd">open-source models must not be pickles.  This module defines the replacement:</span>
+<span class="sd">a plain JSON document</span>
+
+<span class="sd">.. code-block:: json</span>
+
+<span class="sd">    {</span>
+<span class="sd">      &quot;format&quot;: &quot;trajdl_tokenizer&quot;,</span>
+<span class="sd">      &quot;schema_version&quot;: 1,</span>
+<span class="sd">      &quot;module&quot;: &quot;trajdl.tokenizers.t2vec&quot;,</span>
+<span class="sd">      &quot;class&quot;: &quot;T2VECTokenizer&quot;,</span>
+<span class="sd">      &quot;payload&quot;: { ... per-class persisted state ... }</span>
+<span class="sd">    }</span>
+
+<span class="sd">Persisted-state contract</span>
+<span class="sd">------------------------</span>
+<span class="sd">Each persisted class declares an explicit **contract** (see ``CODECS`` below)</span>
+<span class="sd">listing the attribute names the codec reads (``persisted``), the caches that</span>
+<span class="sd">are deliberately *not* written and rebuilt empty on load (``transient``), and</span>
+<span class="sd">the attributes recomputed by the constructor from the persisted state</span>
+<span class="sd">(``derived``).  ``dumps_tokenizer`` refuses (``ValueError``) to serialize an</span>
+<span class="sd">instance whose ``__dict__`` deviates from its contract, so a future attribute</span>
+<span class="sd">can never be silently dropped from or smuggled into the file -- adding state</span>
+<span class="sd">means registering it in the contract first.  Persisted fields are also</span>
+<span class="sd">validated on the decode side (finite floats, integral ids, self-consistent</span>
+<span class="sd">combinations such as ``hot_coordinates`` only alongside ``with_kd_tree``), so</span>
+<span class="sd">a hand-edited document cannot smuggle broken state into a live object.</span>
+
+<span class="sd">Derived state is never serialized; it is rebuilt on load.  Concretely:</span>
+
+<span class="sd">* ``id2token`` and the special-token ids are rebuilt by</span>
+<span class="sd">  ``AbstractTokenizer.__init__`` from ``vocab``;</span>
+<span class="sd">* the T2Vec KD-Tree is rebuilt from the persisted hot-location coordinate</span>
+<span class="sd">  arrays (``sklearn`` is re-imported lazily, only for this class); the</span>
+<span class="sd">  ``nearest_hot_map`` cache starts empty;</span>
+<span class="sd">* the ``Bucketizer`` bucket size is recomputed by its constructor;</span>
+<span class="sd">* the TrajCL one-shot OOV warning latch starts unset.</span>
+
+<span class="sd">Module relocations</span>
+<span class="sd">------------------</span>
+<span class="sd">The document pins the class&#39;s module path verbatim (the ``module`` key), so a</span>
+<span class="sd">module move would otherwise orphan every artifact saved before it.  Loads</span>
+<span class="sd">remap old module paths through ``RELOCATED_MODULES`` below before resolving</span>
+<span class="sd">the class, so documents written against a pre-relocation layout keep loading</span>
+<span class="sd">with no file migration.</span>
+
+<span class="sd">Encoding rules for non-JSON-native values (no silent lossy conversion):</span>
+
+<span class="sd">* vocabularies are stored as **lists of ``[token, id]`` pairs**, not JSON</span>
+<span class="sd">  objects: ``LocSeqTokenizer._build_vocab`` may carry a ``None`` token, and</span>
+<span class="sd">  JSON object keys would coerce ``None`` to the string ``&quot;null&quot;`` and lose</span>
+<span class="sd">  that distinction.  Keys must be ``str`` or ``None``; anything else raises.</span>
+<span class="sd">* ``numpy.integer`` / ``numpy.floating`` scalars are converted with an</span>
+<span class="sd">  explicit ``int()`` / ``float()`` rule (recognized through the stdlib</span>
+<span class="sd">  ``numbers`` ABCs, so this module never imports numpy itself); ``bool`` is</span>
+<span class="sd">  rejected where an int is expected and non-``bool`` values are rejected</span>
+<span class="sd">  where a flag is expected.</span>
+<span class="sd">  Plain integers and floats keep their JSON integer/float type on the</span>
+<span class="sd">  roundtrip (the ``Bucketizer`` bounds rely on this: their reprs appear</span>
+<span class="sd">  verbatim in its out-of-bounds warning message).</span>
+<span class="sd">* Non-finite floats are rejected (``json.dumps`` runs with</span>
+<span class="sd">  ``allow_nan=False``; boundary checks reject NaN explicitly).</span>
+<span class="sd">* ``RectangleBoundary`` carries a coordinate system that ``to_list()`` drops,</span>
+<span class="sd">  and ``RectangleBoundary.from_list`` silently reinterprets values as WGS84,</span>
+<span class="sd">  so the boundary is stored as ``{&quot;cs&quot;: &quot;wgs84&quot; | &quot;web_mercator&quot;, &quot;values&quot;:</span>
+<span class="sd">  [min_x, min_y, max_x, max_y]}``.  The coordinate system is identified by</span>
+<span class="sd">  the exact identity of the projections (``to_web_mercator`` / ``to_wgs84``</span>
+<span class="sd">  return the value unchanged when already in that system, so the conversion</span>
+<span class="sd">  is a no-op exactly for the matching system).</span>
+<span class="sd">* The KD-Tree hot coordinates are stored as JSON lists of ``[x, y]`` pairs</span>
+<span class="sd">  rather than a sibling ``.npy`` sidecar: the tree data is vocabulary-sized</span>
+<span class="sd">  (one point per hot location, not per trajectory point), and a single</span>
+<span class="sd">  self-contained file keeps ``save_pretrained(path)`` path semantics</span>
+<span class="sd">  unchanged (one file in, one file out).</span>
+<span class="sd">* ``numpy.floating`` bounds widen through ``float()``: an ``np.float32``</span>
+<span class="sd">  bound is stored as the exact float64 representation of that float32 value</span>
+<span class="sd">  (so the float32 digit noise, e.g. ``0.1`` -&gt; ``0.10000000149011612``) and</span>
+<span class="sd">  the derived ``bucket_size`` is recomputed at float64 precision on load.</span>
+
+<span class="sd">Legacy pickle loading (explicit opt-in)</span>
+<span class="sd">---------------------------------------</span>
+<span class="sd">Any file whose first non-space byte is not ``{`` is a legacy pickle and is</span>
+<span class="sd">**refused by default**: unpickling executes arbitrary code embedded in the</span>
+<span class="sd">file, and the AbstractTokenizer / Bucketizer type gate can only run *after*</span>
+<span class="sd">that code has already executed, so the gate never protects a refused load.</span>
+<span class="sd">A file is only unpickled after an explicit opt-in -- the</span>
+<span class="sd">``allow_legacy_pickle=True`` kwarg on the public loaders, or the environment</span>
+<span class="sd">variable ``TRAJDL_ALLOW_LEGACY_TOKENIZER_PICKLE=1`` (exact value ``&quot;1&quot;``) at</span>
+<span class="sd">the config boundary.  On the granted path a :class:`DeprecationWarning` is</span>
+<span class="sd">emitted *before* :func:`pickle.loads` runs (the payload executes only after</span>
+<span class="sd">the caller has been warned) and the loaded object still has to pass the type</span>
+<span class="sd">gate; support for the pickle face will be removed in a future version.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numbers</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+
+<span class="c1">#: Key of the format marker inside the JSON document.</span>
+<span class="n">FORMAT_KEY</span> <span class="o">=</span> <span class="s2">&quot;format&quot;</span>
+<span class="c1">#: Value of the format marker identifying a TrajDL tokenizers document.</span>
+<span class="n">FORMAT_NAME</span> <span class="o">=</span> <span class="s2">&quot;trajdl_tokenizer&quot;</span>
+<span class="c1">#: Current document schema version (``schema_version`` key).</span>
+<span class="n">SCHEMA_VERSION</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="c1">#: Environment variable accepted at the config boundary as the package-wide</span>
+<span class="c1">#: opt-in for legacy-pickle tokenizer loads (the kwarg form is</span>
+<span class="c1">#: ``allow_legacy_pickle=True`` on the public loaders); only the exact value</span>
+<span class="c1">#: ``&quot;1&quot;`` grants it.</span>
+<span class="n">LEGACY_PICKLE_ENV_VAR</span> <span class="o">=</span> <span class="s2">&quot;TRAJDL_ALLOW_LEGACY_TOKENIZER_PICKLE&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_legacy_pickle_granted</span><span class="p">(</span><span class="n">allow_legacy_pickle</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether the caller opted in to legacy-pickle loads (kwarg or env var).&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">allow_legacy_pickle</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">LEGACY_PICKLE_ENV_VAR</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_int</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return ``value`` as a plain ``int`` or raise a descriptive error.</span>
+
+<span class="sd">    Explicit rule: integers and integer scalars (``numbers.Integral`` —</span>
+<span class="sd">    Python ``int`` and ``numpy.integer`` both register there) are converted</span>
+<span class="sd">    with ``int()``; booleans and all other types raise, so a lossy coercion</span>
+<span class="sd">    can never happen silently.  The format machinery deliberately checks</span>
+<span class="sd">    scalar types through the stdlib ``numbers`` ABCs instead of importing</span>
+<span class="sd">    numpy, keeping this module&#39;s import surface stdlib-only.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Integral</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be an integer (numpy integer scalars are &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;converted), got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_float</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return finite ``value`` as a plain ``float`` or raise descriptively.</span>
+
+<span class="sd">    Explicit rule: real numbers (``numbers.Real`` — covers Python int/float</span>
+<span class="sd">    and numpy integer/floating scalars) are converted with ``float()``;</span>
+<span class="sd">    booleans, non-finite values, and other types raise.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Real</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be a real number (numpy floating-point scalars &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;are converted), got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">result</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be finite, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_number</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return finite ``value`` preserving its integer/float JSON type.</span>
+
+<span class="sd">    Like :func:`_as_float` but type-faithful: a Python/numpy ``int`` stays a</span>
+<span class="sd">    JSON integer and decodes back to ``int``, a float round-trips as</span>
+<span class="sd">    ``float``.  The ``Bucketizer`` bounds use this so user-visible</span>
+<span class="sd">    reprs built from them (e.g. the out-of-bounds warning message) survive</span>
+<span class="sd">    the roundtrip unchanged.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be a number, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> of type bool&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Integral</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Real</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">result</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be finite, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be a real number (numpy scalar types are converted), &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_bool</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return ``value`` as a ``bool`` or raise a descriptive error.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be a bool, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Codec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Persisted-state contract and payload codecs for one class.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    persisted : Tuple[str, ...]</span>
+<span class="sd">        Attribute names read by ``encode`` and written into the payload.</span>
+<span class="sd">    transient : Tuple[str, ...]</span>
+<span class="sd">        Instance attributes that exist at runtime but are deliberately not</span>
+<span class="sd">        persisted and rebuilt (typically empty) by ``decode``.</span>
+<span class="sd">    derived : Tuple[str, ...]</span>
+<span class="sd">        Attributes recomputed by the constructor from the persisted state.</span>
+<span class="sd">    encode : Callable[[object], dict]</span>
+<span class="sd">        Builds the JSON-ready payload from a live instance.</span>
+<span class="sd">    decode : Callable[[dict, type], object]</span>
+<span class="sd">        Rebuilds the instance from the validated payload and class.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">persisted</span><span class="p">,</span> <span class="n">transient</span><span class="p">,</span> <span class="n">derived</span><span class="p">,</span> <span class="n">encode</span><span class="p">,</span> <span class="n">decode</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">persisted</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">persisted</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">transient</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">transient</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">derived</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">derived</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">encode</span> <span class="o">=</span> <span class="n">encode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">decode</span> <span class="o">=</span> <span class="n">decode</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Assert ``vars(obj)`` matches the contract exactly (raise otherwise).&quot;&quot;&quot;</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">vars</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+        <span class="n">allowed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">persisted</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">transient</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">derived</span><span class="p">)</span>
+        <span class="n">undeclared</span> <span class="o">=</span> <span class="n">state</span> <span class="o">-</span> <span class="n">allowed</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">persisted</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">derived</span><span class="p">))</span> <span class="o">-</span> <span class="n">state</span>
+        <span class="k">if</span> <span class="n">undeclared</span> <span class="ow">or</span> <span class="n">missing</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> state does not match its persisted-state &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;contract: undeclared attributes </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">undeclared</span><span class="p">)</span><span class="si">}</span><span class="s2">, missing &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">. Register the new state in &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;trajdl.tokenizers.serialization.CODECS instead of serializing &quot;</span>
+                <span class="s2">&quot;it implicitly.&quot;</span>
+            <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_vocab</span><span class="p">(</span><span class="n">vocab</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">list</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encode a vocabulary as a list of ``[token, id]`` pairs (see module docstring).&quot;&quot;&quot;</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">token</span><span class="p">,</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">vocab</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;vocab token </span><span class="si">{</span><span class="n">token</span><span class="si">!r}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">token</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is not &quot;</span>
+                <span class="s2">&quot;JSON-representable (expected str or None); refusing to coerce &quot;</span>
+                <span class="s2">&quot;it to a JSON object key&quot;</span>
+            <span class="p">)</span>
+        <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">token</span><span class="p">,</span> <span class="n">_as_int</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;vocab id of </span><span class="si">{</span><span class="n">token</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">pairs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_vocab</span><span class="p">(</span><span class="n">pairs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Inverse of :func:`_encode_vocab`.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;vocab payload must be a list of [token, id] pairs, got </span><span class="si">{</span><span class="n">pairs</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="n">vocab</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;vocab entry must be a [token, id] pair, got </span><span class="si">{</span><span class="n">pair</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">token</span><span class="p">,</span> <span class="n">idx</span> <span class="o">=</span> <span class="n">pair</span>
+        <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;vocab token must be str or null, got </span><span class="si">{</span><span class="n">token</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">vocab</span><span class="p">[</span><span class="n">token</span><span class="p">]</span> <span class="o">=</span> <span class="n">_as_int</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;vocab id of </span><span class="si">{</span><span class="n">token</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">vocab</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_boundary</span><span class="p">(</span><span class="n">boundary</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encode a ``RectangleBoundary`` with its coordinate system (see module docstring).&quot;&quot;&quot;</span>
+    <span class="n">to_web</span> <span class="o">=</span> <span class="n">boundary</span><span class="o">.</span><span class="n">to_web_mercator</span><span class="p">()</span>
+    <span class="n">to_wgs</span> <span class="o">=</span> <span class="n">boundary</span><span class="o">.</span><span class="n">to_wgs84</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">boundary</span> <span class="o">==</span> <span class="n">to_web</span> <span class="ow">and</span> <span class="n">boundary</span> <span class="o">!=</span> <span class="n">to_wgs</span><span class="p">:</span>
+        <span class="n">cs</span> <span class="o">=</span> <span class="s2">&quot;web_mercator&quot;</span>
+    <span class="k">elif</span> <span class="n">boundary</span> <span class="o">==</span> <span class="n">to_wgs</span> <span class="ow">and</span> <span class="n">boundary</span> <span class="o">!=</span> <span class="n">to_web</span><span class="p">:</span>
+        <span class="n">cs</span> <span class="o">=</span> <span class="s2">&quot;wgs84&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;cannot identify the coordinate system of boundary </span><span class="si">{</span><span class="n">boundary</span><span class="si">!r}</span><span class="s2">: &quot;</span>
+            <span class="s2">&quot;both projections are identities (only possible for a degenerate &quot;</span>
+            <span class="s2">&quot;all-zero boundary) or neither is&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;cs&quot;</span><span class="p">:</span> <span class="n">cs</span><span class="p">,</span>
+        <span class="s2">&quot;values&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">_as_float</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">&quot;boundary value&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">boundary</span><span class="o">.</span><span class="n">to_list</span><span class="p">()],</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_boundary</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Inverse of :func:`_encode_boundary`.&quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">Coordinate</span><span class="p">,</span> <span class="n">RectangleBoundary</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">&quot;cs&quot;</span><span class="p">,</span> <span class="s2">&quot;values&quot;</span><span class="p">}:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;boundary payload must have exactly the keys &#39;cs&#39; and &#39;values&#39;, got </span><span class="si">{</span><span class="n">data</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="n">cs</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;cs&quot;</span><span class="p">]</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;values&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">cs</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;wgs84&quot;</span><span class="p">,</span> <span class="s2">&quot;web_mercator&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;boundary cs must be &#39;wgs84&#39; or &#39;web_mercator&#39;, got </span><span class="si">{</span><span class="n">cs</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;boundary values must be a list [min_x, min_y, max_x, max_y], got </span><span class="si">{</span><span class="n">values</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="n">min_x</span><span class="p">,</span> <span class="n">min_y</span><span class="p">,</span> <span class="n">max_x</span><span class="p">,</span> <span class="n">max_y</span> <span class="o">=</span> <span class="p">(</span><span class="n">_as_float</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">&quot;boundary value&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cs</span> <span class="o">==</span> <span class="s2">&quot;wgs84&quot;</span><span class="p">:</span>
+        <span class="n">min_point</span> <span class="o">=</span> <span class="n">Coordinate</span><span class="o">.</span><span class="n">from_wgs84</span><span class="p">(</span><span class="n">min_x</span><span class="p">,</span> <span class="n">min_y</span><span class="p">)</span>
+        <span class="n">max_point</span> <span class="o">=</span> <span class="n">Coordinate</span><span class="o">.</span><span class="n">from_wgs84</span><span class="p">(</span><span class="n">max_x</span><span class="p">,</span> <span class="n">max_y</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">min_point</span> <span class="o">=</span> <span class="n">Coordinate</span><span class="o">.</span><span class="n">from_web_mercator</span><span class="p">(</span><span class="n">min_x</span><span class="p">,</span> <span class="n">min_y</span><span class="p">)</span>
+        <span class="n">max_point</span> <span class="o">=</span> <span class="n">Coordinate</span><span class="o">.</span><span class="n">from_web_mercator</span><span class="p">(</span><span class="n">max_x</span><span class="p">,</span> <span class="n">max_y</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">RectangleBoundary</span><span class="p">(</span><span class="n">min_point</span><span class="o">=</span><span class="n">min_point</span><span class="p">,</span> <span class="n">max_point</span><span class="o">=</span><span class="n">max_point</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_grid</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encode a ``SimpleGridSystem`` (fully rebuildable from its constructor inputs).&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;boundary&quot;</span><span class="p">:</span> <span class="n">_encode_boundary</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">boundary</span><span class="p">),</span>
+        <span class="s2">&quot;step_x&quot;</span><span class="p">:</span> <span class="n">_as_float</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">step_x</span><span class="p">,</span> <span class="s2">&quot;grid step_x&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;step_y&quot;</span><span class="p">:</span> <span class="n">_as_float</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">step_y</span><span class="p">,</span> <span class="s2">&quot;grid step_y&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;column_major&quot;</span><span class="p">:</span> <span class="n">_as_bool</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">column_major</span><span class="p">,</span> <span class="s2">&quot;grid column_major&quot;</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_grid</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Inverse of :func:`_encode_grid`.&quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleGridSystem</span>
+
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;boundary&quot;</span><span class="p">,</span> <span class="s2">&quot;step_x&quot;</span><span class="p">,</span> <span class="s2">&quot;step_y&quot;</span><span class="p">,</span> <span class="s2">&quot;column_major&quot;</span><span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;grid payload must have exactly the keys </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">data</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">SimpleGridSystem</span><span class="p">(</span>
+        <span class="n">boundary</span><span class="o">=</span><span class="n">_decode_boundary</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;boundary&quot;</span><span class="p">]),</span>
+        <span class="n">step_x</span><span class="o">=</span><span class="n">_as_float</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;step_x&quot;</span><span class="p">],</span> <span class="s2">&quot;grid step_x&quot;</span><span class="p">),</span>
+        <span class="n">step_y</span><span class="o">=</span><span class="n">_as_float</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;step_y&quot;</span><span class="p">],</span> <span class="s2">&quot;grid step_y&quot;</span><span class="p">),</span>
+        <span class="n">column_major</span><span class="o">=</span><span class="n">_as_bool</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;column_major&quot;</span><span class="p">],</span> <span class="s2">&quot;grid column_major&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_vocab_only</span><span class="p">(</span><span class="n">tokenizer</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;vocab&quot;</span><span class="p">:</span> <span class="n">_encode_vocab</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">vocab</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_vocab_only</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="n">_check_payload_keys</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;vocab&quot;</span><span class="p">})</span>
+    <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">vocab</span><span class="o">=</span><span class="n">_decode_vocab</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;vocab&quot;</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_t2vec</span><span class="p">(</span><span class="n">tokenizer</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">with_kd_tree</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">kdtree</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">hot_locations</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;T2VECTokenizer.with_kd_tree is True but the tokenizer carries &quot;</span>
+                <span class="s2">&quot;no KD-Tree / hot locations to persist&quot;</span>
+            <span class="p">)</span>
+        <span class="c1"># ``get_arrays()[0]`` is the (n_points, 2) data array the tree was</span>
+        <span class="c1"># built from (positional in the builder&#39;s input order); the tuple has</span>
+        <span class="c1"># 2 entries on older sklearn and 4 on newer, so index instead of</span>
+        <span class="c1"># unpacking.</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">kdtree</span><span class="o">.</span><span class="n">get_arrays</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;KD-Tree data must be a (n_points, 2) array, got shape </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">hot_locations</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;KD-Tree holds </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> points but hot_locations has &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">hot_locations</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries; the tree must index &quot;</span>
+                <span class="s2">&quot;hot_locations positionally&quot;</span>
+            <span class="p">)</span>
+        <span class="c1"># Row-wise float() conversion instead of a whole-array .tolist()</span>
+        <span class="c1"># materialization (C12 discipline; save-time, vocabulary-sized).</span>
+        <span class="n">hot_coordinates</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">[</span><span class="n">_as_float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;hot coordinate&quot;</span><span class="p">),</span> <span class="n">_as_float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;hot coordinate&quot;</span><span class="p">)]</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">data</span>
+        <span class="p">]</span>
+        <span class="n">hot_locations</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">_require_str</span><span class="p">(</span><span class="n">loc</span><span class="p">,</span> <span class="s2">&quot;hot location&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">hot_locations</span>
+        <span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">kdtree</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;T2VECTokenizer carries a KD-Tree while with_kd_tree is False; &quot;</span>
+                <span class="s2">&quot;refusing to drop it silently (the JSON format only persists &quot;</span>
+                <span class="s2">&quot;the tree when it is actually used)&quot;</span>
+            <span class="p">)</span>
+        <span class="c1"># hot_locations is independent persisted contract state, not</span>
+        <span class="c1"># tree-internal state: a hand-built tokenizer may legitimately hold</span>
+        <span class="c1"># it while with_kd_tree is False (nothing at encode time consumes it</span>
+        <span class="c1"># without the tree).  It is fully restorable without coordinates, so</span>
+        <span class="c1"># persist it faithfully instead of dropping it silently; the decode</span>
+        <span class="c1"># side refuses the mirror-image inconsistency (coordinates without a</span>
+        <span class="c1"># tree), which no encoder here can produce.</span>
+        <span class="n">hot_coordinates</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">hot_locations</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">hot_locations</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="p">[</span><span class="n">_require_str</span><span class="p">(</span><span class="n">loc</span><span class="p">,</span> <span class="s2">&quot;hot location&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">hot_locations</span><span class="p">]</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;vocab&quot;</span><span class="p">:</span> <span class="n">_encode_vocab</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">vocab</span><span class="p">),</span>
+        <span class="s2">&quot;web_grid&quot;</span><span class="p">:</span> <span class="n">_encode_grid</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">web_grid</span><span class="p">),</span>
+        <span class="s2">&quot;gps_boundary&quot;</span><span class="p">:</span> <span class="n">_encode_boundary</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">boundary</span><span class="p">),</span>
+        <span class="s2">&quot;with_kd_tree&quot;</span><span class="p">:</span> <span class="n">_as_bool</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">with_kd_tree</span><span class="p">,</span> <span class="s2">&quot;with_kd_tree&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;hot_locations&quot;</span><span class="p">:</span> <span class="n">hot_locations</span><span class="p">,</span>
+        <span class="s2">&quot;hot_coordinates&quot;</span><span class="p">:</span> <span class="n">hot_coordinates</span><span class="p">,</span>
+        <span class="s2">&quot;unknown_loc_tag&quot;</span><span class="p">:</span> <span class="n">_require_str</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">unknown_loc_tag</span><span class="p">,</span> <span class="s2">&quot;unknown_loc_tag&quot;</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_str</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return ``value`` when it is a ``str``, raise a descriptive error otherwise.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be a str, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_t2vec</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;vocab&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;web_grid&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;gps_boundary&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;with_kd_tree&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;hot_locations&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;hot_coordinates&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;unknown_loc_tag&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">_check_payload_keys</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+    <span class="n">with_kd_tree</span> <span class="o">=</span> <span class="n">_as_bool</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;with_kd_tree&quot;</span><span class="p">],</span> <span class="s2">&quot;with_kd_tree&quot;</span><span class="p">)</span>
+    <span class="n">hot_locations</span> <span class="o">=</span> <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;hot_locations&quot;</span><span class="p">]</span>
+    <span class="n">hot_coordinates</span> <span class="o">=</span> <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;hot_coordinates&quot;</span><span class="p">]</span>
+    <span class="n">unknown_loc_tag</span> <span class="o">=</span> <span class="n">_require_str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;unknown_loc_tag&quot;</span><span class="p">],</span> <span class="s2">&quot;unknown_loc_tag&quot;</span><span class="p">)</span>
+    <span class="n">kdtree</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">with_kd_tree</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hot_locations</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hot_coordinates</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;with_kd_tree is True but hot_locations / hot_coordinates are &quot;</span>
+                <span class="s2">&quot;missing from the payload&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">hot_locations</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">hot_coordinates</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;hot_locations has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hot_locations</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries but &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;hot_coordinates has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hot_coordinates</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="n">hot_locations</span> <span class="o">=</span> <span class="p">[</span><span class="n">_require_str</span><span class="p">(</span><span class="n">loc</span><span class="p">,</span> <span class="s2">&quot;hot location&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">hot_locations</span><span class="p">]</span>
+        <span class="c1"># Rebuilt, never serialized: sklearn is imported lazily so plain</span>
+        <span class="c1"># vocab-only loads never pay for it.</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KDTree</span>
+
+        <span class="n">coords</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">hot_coordinates</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">point</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;hot coordinate must be an [x, y] pair, got </span><span class="si">{</span><span class="n">point</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="n">coords</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">[</span>
+                    <span class="n">_as_float</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;hot coordinate&quot;</span><span class="p">),</span>
+                    <span class="n">_as_float</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;hot coordinate&quot;</span><span class="p">),</span>
+                <span class="p">]</span>
+            <span class="p">)</span>
+        <span class="n">kdtree</span> <span class="o">=</span> <span class="n">KDTree</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">leaf_size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># A hand-written document cannot pair coordinates with a tree-less</span>
+        <span class="c1"># tokenizer: hot_coordinates exist only to rebuild the tree, so this</span>
+        <span class="c1"># combination is inconsistent state (no encoder writes it).  Without</span>
+        <span class="c1"># a tree, hot_locations may still be carried (faithful roundtrip of a</span>
+        <span class="c1"># hand-built tokenizer) but must be a list of strings.</span>
+        <span class="k">if</span> <span class="n">hot_coordinates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;hot_coordinates are present while with_kd_tree is False; the &quot;</span>
+                <span class="s2">&quot;JSON format writes coordinates only to rebuild the KD-Tree&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">hot_locations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hot_locations</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;hot_locations must be null or a list of strings, got </span><span class="si">{</span><span class="n">hot_locations</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="n">hot_locations</span> <span class="o">=</span> <span class="p">[</span><span class="n">_require_str</span><span class="p">(</span><span class="n">loc</span><span class="p">,</span> <span class="s2">&quot;hot location&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">hot_locations</span><span class="p">]</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span>
+        <span class="n">web_grid</span><span class="o">=</span><span class="n">_decode_grid</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;web_grid&quot;</span><span class="p">]),</span>
+        <span class="n">gps_boundary</span><span class="o">=</span><span class="n">_decode_boundary</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;gps_boundary&quot;</span><span class="p">]),</span>
+        <span class="n">vocab</span><span class="o">=</span><span class="n">_decode_vocab</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;vocab&quot;</span><span class="p">]),</span>
+        <span class="n">with_kd_tree</span><span class="o">=</span><span class="n">with_kd_tree</span><span class="p">,</span>
+        <span class="n">hot_locations</span><span class="o">=</span><span class="n">hot_locations</span><span class="p">,</span>
+        <span class="n">kdtree</span><span class="o">=</span><span class="n">kdtree</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="c1"># Preserved verbatim (the legacy pickle did): the tag is constructor-fixed</span>
+    <span class="c1"># in ``__init__``, so a customized out-of-boundary tag is restored here.</span>
+    <span class="n">tokenizer</span><span class="o">.</span><span class="n">unknown_loc_tag</span> <span class="o">=</span> <span class="n">unknown_loc_tag</span>
+    <span class="k">return</span> <span class="n">tokenizer</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_trajcl</span><span class="p">(</span><span class="n">tokenizer</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;vocab&quot;</span><span class="p">:</span> <span class="n">_encode_vocab</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">vocab</span><span class="p">),</span>
+        <span class="s2">&quot;web_grid&quot;</span><span class="p">:</span> <span class="n">_encode_grid</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">web_grid</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_trajcl</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="n">_check_payload_keys</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;vocab&quot;</span><span class="p">,</span> <span class="s2">&quot;web_grid&quot;</span><span class="p">})</span>
+    <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+        <span class="n">web_grid</span><span class="o">=</span><span class="n">_decode_grid</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;web_grid&quot;</span><span class="p">]),</span>
+        <span class="n">vocab</span><span class="o">=</span><span class="n">_decode_vocab</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;vocab&quot;</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_bucketizer</span><span class="p">(</span><span class="n">bucketizer</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;lower_bound&quot;</span><span class="p">:</span> <span class="n">_as_number</span><span class="p">(</span><span class="n">bucketizer</span><span class="o">.</span><span class="n">lower_bound</span><span class="p">,</span> <span class="s2">&quot;bucketizer lower_bound&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;upper_bound&quot;</span><span class="p">:</span> <span class="n">_as_number</span><span class="p">(</span><span class="n">bucketizer</span><span class="o">.</span><span class="n">upper_bound</span><span class="p">,</span> <span class="s2">&quot;bucketizer upper_bound&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;num_buckets&quot;</span><span class="p">:</span> <span class="n">_as_int</span><span class="p">(</span><span class="n">bucketizer</span><span class="o">.</span><span class="n">num_buckets</span><span class="p">,</span> <span class="s2">&quot;bucketizer num_buckets&quot;</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_bucketizer</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="n">_check_payload_keys</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;lower_bound&quot;</span><span class="p">,</span> <span class="s2">&quot;upper_bound&quot;</span><span class="p">,</span> <span class="s2">&quot;num_buckets&quot;</span><span class="p">})</span>
+    <span class="n">lower_bound</span> <span class="o">=</span> <span class="n">_as_number</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;lower_bound&quot;</span><span class="p">],</span> <span class="s2">&quot;bucketizer lower_bound&quot;</span><span class="p">)</span>
+    <span class="n">upper_bound</span> <span class="o">=</span> <span class="n">_as_number</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;upper_bound&quot;</span><span class="p">],</span> <span class="s2">&quot;bucketizer upper_bound&quot;</span><span class="p">)</span>
+    <span class="n">num_buckets</span> <span class="o">=</span> <span class="n">_as_int</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;num_buckets&quot;</span><span class="p">],</span> <span class="s2">&quot;bucketizer num_buckets&quot;</span><span class="p">)</span>
+    <span class="c1"># Decode-side validation of the constructor inputs: a hand-written</span>
+    <span class="c1"># document with num_buckets &lt;= 0 would raise ZeroDivisionError inside the</span>
+    <span class="c1"># constructor, and inverted/degenerate bounds would build a silently</span>
+    <span class="c1"># broken bucketizer (negative or zero bucket_size).</span>
+    <span class="k">if</span> <span class="n">num_buckets</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;bucketizer num_buckets must be an integer &gt;= 1, got </span><span class="si">{</span><span class="n">num_buckets</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">lower_bound</span> <span class="o">&lt;</span> <span class="n">upper_bound</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;bucketizer bounds must satisfy lower_bound &lt; upper_bound, got &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;lower_bound=</span><span class="si">{</span><span class="n">lower_bound</span><span class="si">!r}</span><span class="s2">, upper_bound=</span><span class="si">{</span><span class="n">upper_bound</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+        <span class="n">lower_bound</span><span class="o">=</span><span class="n">lower_bound</span><span class="p">,</span>
+        <span class="n">upper_bound</span><span class="o">=</span><span class="n">upper_bound</span><span class="p">,</span>
+        <span class="n">num_buckets</span><span class="o">=</span><span class="n">num_buckets</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_payload_keys</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">set</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate that ``payload`` is a dict holding exactly ``expected`` keys.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;payload must be a JSON object, got </span><span class="si">{</span><span class="n">payload</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">extra</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span> <span class="o">-</span> <span class="n">expected</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="n">expected</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">extra</span> <span class="ow">or</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;payload keys do not match the schema: extra </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">extra</span><span class="p">)</span><span class="si">}</span><span class="s2">, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;missing </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+
+<span class="c1">#: Special-token ids and ``id2token`` are rebuilt by ``AbstractTokenizer.__init__``.</span>
+<span class="n">_VOCAB_DERIVED_STATE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;id2token&quot;</span><span class="p">,</span> <span class="s2">&quot;_bos&quot;</span><span class="p">,</span> <span class="s2">&quot;_eos&quot;</span><span class="p">,</span> <span class="s2">&quot;_unk&quot;</span><span class="p">,</span> <span class="s2">&quot;_pad&quot;</span><span class="p">,</span> <span class="s2">&quot;_mask&quot;</span><span class="p">)</span>
+
+<span class="c1">#: Per-class persisted-state contracts, keyed by ``&quot;&lt;module&gt;.&lt;class&gt;&quot;``.</span>
+<span class="c1">#: New tokenizer attributes must be added here (and encoded/decoded) before</span>
+<span class="c1">#: they can be persisted; :meth:`_Codec.check` rejects any deviation.</span>
+<span class="n">CODECS</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">_Codec</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;trajdl.tokenizers.simple.SimpleTokenizer&quot;</span><span class="p">:</span> <span class="n">_Codec</span><span class="p">(</span>
+        <span class="n">persisted</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;vocab&quot;</span><span class="p">,),</span>
+        <span class="n">transient</span><span class="o">=</span><span class="p">(),</span>
+        <span class="n">derived</span><span class="o">=</span><span class="n">_VOCAB_DERIVED_STATE</span><span class="p">,</span>
+        <span class="n">encode</span><span class="o">=</span><span class="n">_encode_vocab_only</span><span class="p">,</span>
+        <span class="n">decode</span><span class="o">=</span><span class="n">_decode_vocab_only</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;trajdl.tokenizers.locseq.LocSeqTokenizer&quot;</span><span class="p">:</span> <span class="n">_Codec</span><span class="p">(</span>
+        <span class="n">persisted</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;vocab&quot;</span><span class="p">,),</span>
+        <span class="n">transient</span><span class="o">=</span><span class="p">(),</span>
+        <span class="n">derived</span><span class="o">=</span><span class="n">_VOCAB_DERIVED_STATE</span><span class="p">,</span>
+        <span class="n">encode</span><span class="o">=</span><span class="n">_encode_vocab_only</span><span class="p">,</span>
+        <span class="n">decode</span><span class="o">=</span><span class="n">_decode_vocab_only</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;trajdl.tokenizers.t2vec.T2VECTokenizer&quot;</span><span class="p">:</span> <span class="n">_Codec</span><span class="p">(</span>
+        <span class="n">persisted</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;vocab&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;web_grid&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;boundary&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;with_kd_tree&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;hot_locations&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;kdtree&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;unknown_loc_tag&quot;</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">transient</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;nearest_hot_map&quot;</span><span class="p">,),</span>
+        <span class="n">derived</span><span class="o">=</span><span class="n">_VOCAB_DERIVED_STATE</span><span class="p">,</span>
+        <span class="n">encode</span><span class="o">=</span><span class="n">_encode_t2vec</span><span class="p">,</span>
+        <span class="n">decode</span><span class="o">=</span><span class="n">_decode_t2vec</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;trajdl.tokenizers.trajcl.TrajCLTokenizer&quot;</span><span class="p">:</span> <span class="n">_Codec</span><span class="p">(</span>
+        <span class="n">persisted</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;vocab&quot;</span><span class="p">,</span> <span class="s2">&quot;web_grid&quot;</span><span class="p">),</span>
+        <span class="n">transient</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;_oov_warned&quot;</span><span class="p">,),</span>
+        <span class="n">derived</span><span class="o">=</span><span class="n">_VOCAB_DERIVED_STATE</span><span class="p">,</span>
+        <span class="n">encode</span><span class="o">=</span><span class="n">_encode_trajcl</span><span class="p">,</span>
+        <span class="n">decode</span><span class="o">=</span><span class="n">_decode_trajcl</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;trajdl.tokenizers.bucketizers.Bucketizer&quot;</span><span class="p">:</span> <span class="n">_Codec</span><span class="p">(</span>
+        <span class="n">persisted</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;_lower_bound&quot;</span><span class="p">,</span> <span class="s2">&quot;_upper_bound&quot;</span><span class="p">,</span> <span class="s2">&quot;_num_buckets&quot;</span><span class="p">),</span>
+        <span class="n">transient</span><span class="o">=</span><span class="p">(),</span>
+        <span class="n">derived</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;bucket_size&quot;</span><span class="p">,),</span>
+        <span class="n">encode</span><span class="o">=</span><span class="n">_encode_bucketizer</span><span class="p">,</span>
+        <span class="n">decode</span><span class="o">=</span><span class="n">_decode_bucketizer</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+<span class="c1">#: Old module paths that persisted documents may still carry, mapped onto the</span>
+<span class="c1">#: module that now defines the class.  Documents written before a module move</span>
+<span class="c1">#: pin the old path in their ``module`` key (see the &quot;Module relocations&quot;</span>
+<span class="c1">#: section of the module docstring); :func:`_resolve_class` remaps through this</span>
+<span class="c1">#: table instead of refusing the file.  ``Bucketizer`` moved out of the</span>
+<span class="c1">#: ambiguous ``tokenizers.slot`` package to ``tokenizers.bucketizers``</span>
+<span class="c1">#: on 2026-12-04.</span>
+<span class="n">RELOCATED_MODULES</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;trajdl.tokenizers.slot&quot;</span><span class="p">:</span> <span class="s2">&quot;trajdl.tokenizers.bucketizers&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_class_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}</span><span class="s2">&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_class</span><span class="p">(</span><span class="n">module_name</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">class_name</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">origin</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve and authorize the class named by a document (never trust the file).&quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.abstract</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractTokenizer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.bucketizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bucketizer</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">module_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">module_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;trajdl.&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: &#39;module&#39; must be a module inside the trajdl package, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">module_name</span><span class="si">!r}</span><span class="s2">; refusing to import arbitrary classes from a &quot;</span>
+            <span class="s2">&quot;tokenizer file&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">class_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">class_name</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: &#39;class&#39; must be a plain identifier, got </span><span class="si">{</span><span class="n">class_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="c1"># Documents pin the module path they were written against; remap modules</span>
+    <span class="c1"># that have since moved (RELOCATED_MODULES) before importing.</span>
+    <span class="n">module_name</span> <span class="o">=</span> <span class="n">RELOCATED_MODULES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">module_name</span><span class="p">,</span> <span class="n">module_name</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: cannot import module </span><span class="si">{</span><span class="n">module_name</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">class_name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">issubclass</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span> <span class="p">(</span><span class="n">AbstractTokenizer</span><span class="p">,</span> <span class="n">Bucketizer</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s2"> is not an AbstractTokenizer &quot;</span>
+            <span class="s2">&quot;or Bucketizer subclass; refusing to construct it&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="bp">cls</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_document</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">_class_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+    <span class="n">codec</span> <span class="o">=</span> <span class="n">CODECS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">codec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> has no JSON codec in &quot;</span>
+            <span class="s2">&quot;trajdl.tokenizers.serialization.CODECS; register its &quot;</span>
+            <span class="s2">&quot;persisted-state contract before saving&quot;</span>
+        <span class="p">)</span>
+    <span class="n">codec</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">FORMAT_KEY</span><span class="p">:</span> <span class="n">FORMAT_NAME</span><span class="p">,</span>
+        <span class="s2">&quot;schema_version&quot;</span><span class="p">:</span> <span class="n">SCHEMA_VERSION</span><span class="p">,</span>
+        <span class="s2">&quot;module&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="p">,</span>
+        <span class="s2">&quot;class&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__qualname__</span><span class="p">,</span>
+        <span class="s2">&quot;payload&quot;</span><span class="p">:</span> <span class="n">codec</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">obj</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_document</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">origin</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: tokenizer document must be a JSON object, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FORMAT_KEY</span><span class="p">)</span> <span class="o">!=</span> <span class="n">FORMAT_NAME</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: not a TrajDL tokenizer file (format marker is &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">FORMAT_KEY</span><span class="p">)</span><span class="si">!r}</span><span class="s2">, expected </span><span class="si">{</span><span class="n">FORMAT_NAME</span><span class="si">!r}</span><span class="s2">)&quot;</span>
+        <span class="p">)</span>
+    <span class="n">version</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;schema_version&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: &#39;schema_version&#39; must be an integer, got </span><span class="si">{</span><span class="n">version</span><span class="si">!r}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">version</span> <span class="o">&gt;</span> <span class="n">SCHEMA_VERSION</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: schema_version </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2"> is newer than this TrajDL &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;version supports (</span><span class="si">{</span><span class="n">SCHEMA_VERSION</span><span class="si">}</span><span class="s2">); upgrade TrajDL&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">version</span> <span class="o">&lt;</span> <span class="n">SCHEMA_VERSION</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: schema_version </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2"> is no longer supported &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;(this build writes </span><span class="si">{</span><span class="n">SCHEMA_VERSION</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="p">)</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">_resolve_class</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;module&quot;</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;class&quot;</span><span class="p">),</span> <span class="n">origin</span><span class="p">)</span>
+    <span class="n">codec</span> <span class="o">=</span> <span class="n">CODECS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_class_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">codec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">doc</span><span class="p">[</span><span class="s1">&#39;module&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">doc</span><span class="p">[</span><span class="s1">&#39;class&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> has no JSON codec in &quot;</span>
+            <span class="s2">&quot;trajdl.tokenizers.serialization.CODECS and cannot be loaded&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">codec</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;payload&quot;</span><span class="p">),</span> <span class="bp">cls</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="dumps_tokenizer">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.dumps_tokenizer">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dumps_tokenizer</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Serialize a tokenizer / bucketizer to the TrajDL tokenizers JSON document.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    obj : Any</span>
+<span class="sd">        An :class:`~trajdl.tokenizers.abstract.AbstractTokenizer` subclass</span>
+<span class="sd">        instance or a :class:`~trajdl.tokenizers.bucketizers.Bucketizer`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The JSON document text (open, human-inspectable; no pickle).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the object&#39;s class has no registered codec, its state deviates from</span>
+<span class="sd">        its persisted-state contract, or any value is not JSON-representable</span>
+<span class="sd">        under the documented encoding rules.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">_encode_document</span><span class="p">(</span><span class="n">obj</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="loads_tokenizer">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.loads_tokenizer">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">loads_tokenizer</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">origin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">allow_legacy_pickle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Deserialize tokenizers-package bytes written by :func:`dumps_tokenizer`.</span>
+
+<span class="sd">    Content sniffing routes by the leading byte: ``{`` is parsed as the JSON</span>
+<span class="sd">    document; anything else is treated as a **legacy pickle** and refused by</span>
+<span class="sd">    default, because unpickling executes arbitrary code embedded in the file</span>
+<span class="sd">    and the type gate below can only run after that code has executed.  The</span>
+<span class="sd">    payload is only handed to :func:`pickle.loads` after an explicit opt-in:</span>
+<span class="sd">    ``allow_legacy_pickle=True`` or the environment variable</span>
+<span class="sd">    ``TRAJDL_ALLOW_LEGACY_TOKENIZER_PICKLE=1``.  On the granted path a</span>
+<span class="sd">    :class:`DeprecationWarning` is emitted *before* the payload executes and</span>
+<span class="sd">    the loaded object must still pass the type gate; this face is scheduled</span>
+<span class="sd">    for removal.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data : bytes</span>
+<span class="sd">        Raw file content.</span>
+<span class="sd">    origin : str, optional</span>
+<span class="sd">        File path used in error and warning messages, by default &quot;&quot;.</span>
+<span class="sd">    allow_legacy_pickle : bool, optional</span>
+<span class="sd">        Opt in to unpickling a non-JSON file despite code execution risk,</span>
+<span class="sd">        by default False (refuse).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Any</span>
+<span class="sd">        The reconstructed tokenizer or bucketizer instance.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the content is not valid JSON in the TrajDL tokenizer schema and</span>
+<span class="sd">        the legacy pickle path is refused or unreadable, or the document</span>
+<span class="sd">        names a class outside the authorized tokenizers classes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tokenizer data must be bytes, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="n">origin</span> <span class="ow">or</span> <span class="s2">&quot;tokenizer file&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: empty tokenizer file&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;{&quot;</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">doc</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">UnicodeDecodeError</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: looks like a TrajDL tokenizer JSON file but is not &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;valid JSON: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">return</span> <span class="n">_decode_document</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">origin</span><span class="p">)</span>
+
+    <span class="c1"># Non-JSON container: decision first, execution never without it.</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_legacy_pickle_granted</span><span class="p">(</span><span class="n">allow_legacy_pickle</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: legacy pickle tokenizer files are refused by default; &quot;</span>
+            <span class="s2">&quot;unpickling executes arbitrary code embedded in the file (the &quot;</span>
+            <span class="s2">&quot;type gate below can only run after that code has already &quot;</span>
+            <span class="s2">&quot;executed). Re-save the tokenizer with save_pretrained()/save() &quot;</span>
+            <span class="s2">&quot;to produce the JSON format, or load this file despite the risk &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;by passing allow_legacy_pickle=True or setting the environment &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;variable </span><span class="si">{</span><span class="n">LEGACY_PICKLE_ENV_VAR</span><span class="si">}</span><span class="s2">=1&quot;</span>
+        <span class="p">)</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;loading </span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2"> via the legacy pickle format executes arbitrary &quot;</span>
+        <span class="s2">&quot;code from the file and is deprecated; re-save the tokenizer with &quot;</span>
+        <span class="s2">&quot;save_pretrained()/save() to produce the JSON format&quot;</span><span class="p">,</span>
+        <span class="ne">DeprecationWarning</span><span class="p">,</span>
+        <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">obj</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 - re-raised as a clear ValueError</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: neither a TrajDL tokenizer JSON file nor a readable &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;legacy pickle file: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">_authorized_classes</span><span class="p">()):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">origin</span><span class="si">}</span><span class="s2">: legacy pickle does not hold an AbstractTokenizer or &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;Bucketizer instance (got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">obj</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_authorized_classes</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.abstract</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractTokenizer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.bucketizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bucketizer</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">AbstractTokenizer</span><span class="p">,</span> <span class="n">Bucketizer</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

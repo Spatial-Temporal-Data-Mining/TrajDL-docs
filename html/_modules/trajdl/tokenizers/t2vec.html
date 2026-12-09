@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>trajdl.tokenizers.t2vec &#8212; TrajDL 0.1.0 documentation</title>
+    <title>trajdl.tokenizers.t2vec &#8212; TrajDL 0.2.0a1 documentation</title>
   
   
   
@@ -29,9 +29,9 @@
   <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -41,12 +41,12 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../../_static/documentation_options.js?v=a1637f0b"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/trajdl/tokenizers/t2vec';</script>
     <link rel="icon" href="../../../_static/favicon.ico"/>
@@ -174,10 +174,12 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data/data_manipulation.html">Data Manipulation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../tools/grid.html">Grid System</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="../../../tools/tokenizer.html">Tokenizer</a></li>
 </ul>
 </details></li>
@@ -187,8 +189,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../training/lightning_cli.html">LightningCLI</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
 </ul>
 </details></li>
 </ul>
@@ -198,53 +209,127 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tuler.html">TULER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/t2vec.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/deepmove.html">DeepMove</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../available_algorithms/unitraj.html">UniTraj</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Hands-on Example</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/t2vec_example.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/gmvsae_example.html">GMVSAE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../examples/transfertraj_example.html">TransferTraj</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supplementary/changelog.html">ChangeLog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supplementary/references.html">Scientific Articles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
@@ -252,37 +337,69 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.locseq.html">trajdl.datasets.base.locseq module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.base.traj.html">trajdl.datasets.base.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.hier.html">trajdl.datasets.modules.hier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.session.html">trajdl.datasets.sampler.session module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.base.html">trajdl.grid.base module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -291,22 +408,38 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
 </ul>
 </details></li>
 </ul>
@@ -374,7 +507,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -438,60 +571,69 @@
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
 
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">torch</span>
-<span class="kn">from</span> <span class="nn">sklearn.neighbors</span> <span class="kn">import</span> <span class="n">KDTree</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KDTree</span>
 
-<span class="kn">from</span> <span class="nn">..</span> <span class="kn">import</span> <span class="n">trajdl_cpp</span>
-<span class="kn">from</span> <span class="nn">..common.enum</span> <span class="kn">import</span> <span class="n">TokenEnum</span>
-<span class="kn">from</span> <span class="nn">..datasets.base</span> <span class="kn">import</span> <span class="n">Trajectory</span>
-<span class="kn">from</span> <span class="nn">..grid.base</span> <span class="kn">import</span> <span class="n">SimpleGridSystem</span>
-<span class="kn">from</span> <span class="nn">.abstract</span> <span class="kn">import</span> <span class="n">AbstractTrajTokenizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">RectangleBoundary</span><span class="p">,</span>
+    <span class="n">SimpleGridSystem</span><span class="p">,</span>
+    <span class="n">Trajectory</span><span class="p">,</span>
+    <span class="n">TrajectoryView</span><span class="p">,</span>
+    <span class="n">convert_coords_to_locseq</span><span class="p">,</span>
+    <span class="n">count_locations_for_t2vec</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..common.enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenEnum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.abstract</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractTrajTokenizer</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="T2VECTokenizer">
 <a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer">[docs]</a>
-<span class="k">class</span> <span class="nc">T2VECTokenizer</span><span class="p">(</span><span class="n">AbstractTrajTokenizer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    t2vec的tokenizer，专门处理轨迹序列</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">T2VECTokenizer</span><span class="p">(</span><span class="n">AbstractTrajTokenizer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A tokenizer that implements the T2Vec methodology.</span>
+
+<span class="sd">    This tokenizer discretizes continuous GPS trajectories into grid cells,</span>
+<span class="sd">    builds a vocabulary from the most frequent (&quot;hot&quot;) cells, and tokenizes</span>
+<span class="sd">    trajectories accordingly. It can optionally use a KD-Tree to map</span>
+<span class="sd">    infrequent (non-hot) cells to their nearest hot-cell neighbor.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">grid</span><span class="p">:</span> <span class="n">SimpleGridSystem</span><span class="p">,</span>
-        <span class="n">gps_boundary</span><span class="p">:</span> <span class="n">trajdl_cpp</span><span class="o">.</span><span class="n">RectangleBoundary</span><span class="p">,</span>
+        <span class="n">web_grid</span><span class="p">:</span> <span class="n">SimpleGridSystem</span><span class="p">,</span>
+        <span class="n">gps_boundary</span><span class="p">:</span> <span class="n">RectangleBoundary</span><span class="p">,</span>
         <span class="n">vocab</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
         <span class="n">with_kd_tree</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="n">hot_locations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">kdtree</span><span class="p">:</span> <span class="n">KDTree</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">hot_locations</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">kdtree</span><span class="p">:</span> <span class="n">KDTree</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes the T2VECTokenizer.</span>
+
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        grid: SimpleGridSystem</span>
-<span class="sd">            网格系统</span>
-
-<span class="sd">        gps_boundary: trajdl_cpp.RectangleBoundary</span>
-<span class="sd">            GPS边界</span>
-
-<span class="sd">        vocab: Dict[str, int]</span>
-<span class="sd">            key是location，value是location idx</span>
-
-<span class="sd">        with_kd_tree: bool, optional</span>
-<span class="sd">            是否要使用KD树，当tokenization得到的location不在hot cells里面的时候，可以通过KD树寻找距离最近的hot cell近似</span>
-<span class="sd">            如果不使用KD树，会用UNK代替。默认值是False，不使用KD树。</span>
-
-<span class="sd">        hot_locations: List[str], optional</span>
-<span class="sd">            热点location的list，里面每一项都是一个location</span>
-
-<span class="sd">        kdtree: KDTree</span>
-<span class="sd">            如果使用KD树，这个是KD树的实例</span>
-
+<span class="sd">        web_grid : SimpleGridSystem</span>
+<span class="sd">            The grid system used for discretizing coordinates.</span>
+<span class="sd">        gps_boundary : RectangleBoundary</span>
+<span class="sd">            The geographical boundary for valid GPS points.</span>
+<span class="sd">        vocab : Dict[str, int]</span>
+<span class="sd">            The vocabulary mapping hot location strings to IDs.</span>
+<span class="sd">        with_kd_tree : bool, optional</span>
+<span class="sd">            If True, use a KD-Tree to find the nearest hot cell for out-of-vocabulary</span>
+<span class="sd">            cells. Otherwise, they are mapped to the UNK token. Defaults to False.</span>
+<span class="sd">        hot_locations : List[str], optional</span>
+<span class="sd">            A list of hot location strings, required if `with_kd_tree` is True.</span>
+<span class="sd">        kdtree : KDTree, optional</span>
+<span class="sd">            A pre-built KD-Tree of hot location coordinates, required if</span>
+<span class="sd">            `with_kd_tree` is True.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">T2VECTokenizer</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">grid</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">vocab</span><span class="o">=</span><span class="n">vocab</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">web_grid</span> <span class="o">=</span> <span class="n">web_grid</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">boundary</span> <span class="o">=</span> <span class="n">gps_boundary</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">with_kd_tree</span> <span class="o">=</span> <span class="n">with_kd_tree</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">hot_locations</span> <span class="o">=</span> <span class="n">hot_locations</span>
@@ -502,43 +644,62 @@
 <div class="viewcode-block" id="T2VECTokenizer.construct_vocab">
 <a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.construct_vocab">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">construct_vocab</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">construct_vocab</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span>
-        <span class="n">grid</span><span class="p">:</span> <span class="n">SimpleGridSystem</span><span class="p">,</span>
-        <span class="n">gps_boundary</span><span class="p">:</span> <span class="n">trajdl_cpp</span><span class="o">.</span><span class="n">RectangleBoundary</span><span class="p">,</span>
+        <span class="n">web_grid</span><span class="p">:</span> <span class="n">SimpleGridSystem</span><span class="p">,</span>
+        <span class="n">gps_boundary</span><span class="p">:</span> <span class="n">RectangleBoundary</span><span class="p">,</span>
         <span class="n">trajectories</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Trajectory</span><span class="p">],</span>
         <span class="n">max_vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">min_freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructs the T2Vec vocabulary from raw trajectories.</span>
+
+<span class="sd">        This method performs the following steps:</span>
+<span class="sd">        1. Discretizes all points from the input trajectories into grid cells</span>
+<span class="sd">           using the provided grid system and boundary.</span>
+<span class="sd">        2. Counts the frequency of each unique grid cell.</span>
+<span class="sd">        3. Filters out cells with a frequency below `min_freq`.</span>
+<span class="sd">        4. Selects the top `max_vocab_size` most frequent cells (the &quot;hot&quot; cells).</span>
+<span class="sd">           Ties in frequency are broken by sorting cell identifiers alphabetically.</span>
+<span class="sd">        5. Assigns a unique integer ID to each hot cell, starting from 0.</span>
+<span class="sd">        6. Appends the standard special tokens (BOS, EOS, UNK, etc.) to the</span>
+<span class="sd">           vocabulary with subsequent IDs.</span>
+
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        grid: SimpleGridSystem</span>
-<span class="sd">            这个是基于web mercator坐标系的网格系统</span>
+<span class="sd">        web_grid : SimpleGridSystem</span>
+<span class="sd">            The grid system used to convert GPS coordinates to cell identifiers.</span>
+<span class="sd">        gps_boundary : RectangleBoundary</span>
+<span class="sd">            The geographical boundary to filter out-of-area points.</span>
+<span class="sd">        trajectories : Iterable[Trajectory]</span>
+<span class="sd">            An iterable of raw trajectory data.</span>
+<span class="sd">        max_vocab_size : int</span>
+<span class="sd">            The maximum number of &quot;hot&quot; (i.e., non-special) locations to</span>
+<span class="sd">            include in the vocabulary.</span>
+<span class="sd">        min_freq : int</span>
+<span class="sd">            The minimum number of times a cell must appear in the data to be</span>
+<span class="sd">            considered for the vocabulary.</span>
 
-<span class="sd">        gps_boundary: trajdl_cpp.RectangleBoundary</span>
-<span class="sd">            这个是基于WGS84坐标系的boundary</span>
-
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Dict[str, int]</span>
+<span class="sd">            A dictionary mapping hot location strings and special tokens to their</span>
+<span class="sd">            unique integer IDs.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">web_mercator_boundary</span> <span class="o">=</span> <span class="n">gps_boundary</span><span class="o">.</span><span class="n">to_web_mercator</span><span class="p">()</span>
-
-        <span class="n">all_cell_counter</span> <span class="o">=</span> <span class="n">trajdl_cpp</span><span class="o">.</span><span class="n">count_locations</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">traj</span><span class="o">.</span><span class="n">seq</span> <span class="k">for</span> <span class="n">traj</span> <span class="ow">in</span> <span class="n">trajectories</span><span class="p">],</span>
+        <span class="n">all_cell_counter</span> <span class="o">=</span> <span class="n">count_locations_for_t2vec</span><span class="p">(</span>
+            <span class="n">trajectories</span><span class="p">,</span>
+            <span class="n">web_grid</span><span class="p">,</span>
             <span class="n">gps_boundary</span><span class="p">,</span>
-            <span class="n">web_mercator_boundary</span><span class="p">,</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">step_x</span><span class="p">,</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">step_y</span><span class="p">,</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">num_x_grids</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="c1"># filter out all hot locations</span>
         <span class="n">max_num_hotlocs</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">max_vocab_size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_cell_counter</span><span class="p">))</span>
 
-        <span class="c1"># 取出前max_num_hotlocs个热点token</span>
+        <span class="c1"># 取出前max_num_hotlocs个热点token，这里要增加在频数相同时loc的排序，保证结果可复现</span>
         <span class="n">top_loc_count</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
             <span class="p">((</span><span class="n">loc</span><span class="p">,</span> <span class="n">cnt</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span><span class="p">,</span> <span class="n">cnt</span> <span class="ow">in</span> <span class="n">all_cell_counter</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">cnt</span> <span class="o">&gt;=</span> <span class="n">min_freq</span><span class="p">),</span>
-            <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-            <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+            <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)[:</span><span class="n">max_num_hotlocs</span><span class="p">]</span>
 
         <span class="n">locations</span> <span class="o">=</span> <span class="p">(</span><span class="n">loc</span> <span class="k">for</span> <span class="n">loc</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">top_loc_count</span><span class="p">)</span>
@@ -556,23 +717,56 @@
         <span class="k">return</span> <span class="n">vocab</span></div>
 
 
-<div class="viewcode-block" id="T2VECTokenizer.build">
-<a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.build">[docs]</a>
+<div class="viewcode-block" id="T2VECTokenizer.fit">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.fit">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">build</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span>
-        <span class="n">grid</span><span class="p">:</span> <span class="n">SimpleGridSystem</span><span class="p">,</span>
-        <span class="n">boundary</span><span class="p">:</span> <span class="n">trajdl_cpp</span><span class="o">.</span><span class="n">RectangleBoundary</span><span class="p">,</span>
-        <span class="n">trajectories</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Trajectory</span><span class="p">],</span>
+        <span class="n">web_grid</span><span class="p">:</span> <span class="n">SimpleGridSystem</span><span class="p">,</span>
+        <span class="n">gps_boundary</span><span class="p">:</span> <span class="n">RectangleBoundary</span><span class="p">,</span>
+        <span class="n">splits</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="n">Trajectory</span><span class="p">]],</span>
         <span class="n">max_vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">min_freq</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">with_kd_tree</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;T2VECTokenizer&quot;</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fits a T2VECTokenizer instance from multiple splits of raw trajectory data.</span>
 
+<span class="sd">        This factory method orchestrates the entire setup process. It first</span>
+<span class="sd">        merges all splits into a single trajectory stream, then constructs the</span>
+<span class="sd">        vocabulary of hot locations by calling `construct_vocab`. If</span>
+<span class="sd">        `with_kd_tree` is True, it builds a KD-Tree on the coordinates of</span>
+<span class="sd">        these hot locations for efficient nearest-neighbor search.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        web_grid : SimpleGridSystem</span>
+<span class="sd">            See `construct_vocab` for details.</span>
+<span class="sd">        gps_boundary : RectangleBoundary</span>
+<span class="sd">            See `construct_vocab` for details.</span>
+<span class="sd">        splits : Iterable[Iterable[Trajectory]]</span>
+<span class="sd">            An iterable of splits, where each split is an iterable of raw</span>
+<span class="sd">            trajectories. For example, pass ``[train_trajs]`` for a single</span>
+<span class="sd">            split or ``[train_trajs, val_trajs, test_trajs]`` to build the</span>
+<span class="sd">            vocabulary from multiple splits.</span>
+<span class="sd">        max_vocab_size : int</span>
+<span class="sd">            See `construct_vocab` for details.</span>
+<span class="sd">        min_freq : int</span>
+<span class="sd">            See `construct_vocab` for details.</span>
+<span class="sd">        with_kd_tree : bool, optional</span>
+<span class="sd">            If True, a KD-Tree is built over the hot locations. This allows the</span>
+<span class="sd">            tokenizer to map any out-of-vocabulary cell to its nearest hot</span>
+<span class="sd">            neighbor. If False, out-of-vocabulary cells are mapped to the UNK</span>
+<span class="sd">            token. Defaults to False.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        T2VECTokenizer</span>
+<span class="sd">            A new, fully configured instance of the T2VECTokenizer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">vocab</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">construct_vocab</span><span class="p">(</span>
-            <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
-            <span class="n">gps_boundary</span><span class="o">=</span><span class="n">boundary</span><span class="p">,</span>
-            <span class="n">trajectories</span><span class="o">=</span><span class="n">trajectories</span><span class="p">,</span>
+            <span class="n">web_grid</span><span class="o">=</span><span class="n">web_grid</span><span class="p">,</span>
+            <span class="n">gps_boundary</span><span class="o">=</span><span class="n">gps_boundary</span><span class="p">,</span>
+            <span class="n">trajectories</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">from_iterable</span><span class="p">(</span><span class="n">splits</span><span class="p">)),</span>
             <span class="n">max_vocab_size</span><span class="o">=</span><span class="n">max_vocab_size</span><span class="p">,</span>
             <span class="n">min_freq</span><span class="o">=</span><span class="n">min_freq</span><span class="p">,</span>
         <span class="p">)</span>
@@ -580,17 +774,17 @@
         <span class="n">hot_locs</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">hotcell_kdtree</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">with_kd_tree</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;constructing KDTree.&quot;</span><span class="p">)</span>
             <span class="n">SPECIAL_TOKENS</span> <span class="o">=</span> <span class="n">TokenEnum</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
             <span class="n">hot_locs</span> <span class="o">=</span> <span class="p">[</span><span class="n">loc</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">vocab</span> <span class="k">if</span> <span class="n">loc</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SPECIAL_TOKENS</span><span class="p">]</span>
             <span class="n">web_mercator_coords</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">grid</span><span class="o">.</span><span class="n">get_centroid_of_grid</span><span class="p">(</span><span class="o">*</span><span class="n">grid</span><span class="o">.</span><span class="n">to_grid_coordinate</span><span class="p">(</span><span class="n">loc</span><span class="p">))</span>
-                <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">hot_locs</span>
+                <span class="p">[</span><span class="n">coord</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">coord</span><span class="o">.</span><span class="n">y</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">coord</span> <span class="ow">in</span> <span class="n">web_grid</span><span class="o">.</span><span class="n">grid_symbols_to_centroid_coords</span><span class="p">(</span><span class="n">hot_locs</span><span class="p">)</span>
             <span class="p">]</span>
-
             <span class="n">hotcell_kdtree</span> <span class="o">=</span> <span class="n">KDTree</span><span class="p">(</span><span class="n">web_mercator_coords</span><span class="p">,</span> <span class="n">leaf_size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">T2VECTokenizer</span><span class="p">(</span>
-            <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
-            <span class="n">gps_boundary</span><span class="o">=</span><span class="n">boundary</span><span class="p">,</span>
+            <span class="n">web_grid</span><span class="o">=</span><span class="n">web_grid</span><span class="p">,</span>
+            <span class="n">gps_boundary</span><span class="o">=</span><span class="n">gps_boundary</span><span class="p">,</span>
             <span class="n">vocab</span><span class="o">=</span><span class="n">vocab</span><span class="p">,</span>
             <span class="n">with_kd_tree</span><span class="o">=</span><span class="n">with_kd_tree</span><span class="p">,</span>
             <span class="n">hot_locations</span><span class="o">=</span><span class="n">hot_locs</span><span class="p">,</span>
@@ -598,24 +792,36 @@
         <span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Prepares the tokenizer&#39;s state for pickling.</span>
+
+<span class="sd">        Excludes the `nearest_hot_map` cache, as it is a transient state</span>
+<span class="sd">        that can be rebuilt at runtime.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="k">if</span> <span class="s2">&quot;nearest_hot_map&quot;</span> <span class="ow">in</span> <span class="n">state</span><span class="p">:</span>
             <span class="k">del</span> <span class="n">state</span><span class="p">[</span><span class="s2">&quot;nearest_hot_map&quot;</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">state</span>
 
-    <span class="k">def</span> <span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restores the tokenizer&#39;s state from a pickled state.</span>
+
+<span class="sd">        Re-initializes the transient `nearest_hot_map` cache as an empty dict.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nearest_hot_map</span> <span class="o">=</span> <span class="p">{}</span>
 
-    <span class="k">def</span> <span class="nf">_nearest_hot_loc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        find nearest hot location</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_nearest_hot_loc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Finds the nearest hot location for a given location string.</span>
+
+<span class="sd">        Uses the pre-built KD-Tree for an efficient nearest neighbor search.</span>
+<span class="sd">        Results are cached to speed up subsequent lookups for the same location.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">loc</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nearest_hot_map</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nearest_hot_map</span><span class="p">[</span><span class="n">loc</span><span class="p">]</span>
 
-        <span class="n">web_point</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">get_centroid_of_grid</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">to_grid_coordinate</span><span class="p">(</span><span class="n">loc</span><span class="p">))</span>
+        <span class="n">centroid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">web_grid</span><span class="o">.</span><span class="n">grid_symbol_to_centroid_coord</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span>
+        <span class="n">web_point</span> <span class="o">=</span> <span class="p">[</span><span class="n">centroid</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">centroid</span><span class="o">.</span><span class="n">y</span><span class="p">]</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">idxs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kdtree</span><span class="o">.</span><span class="n">query</span><span class="p">([</span><span class="n">web_point</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">nearest_hot_loc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hot_locations</span><span class="p">[</span><span class="n">idxs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nearest_hot_map</span><span class="p">[</span><span class="n">loc</span><span class="p">]</span> <span class="o">=</span> <span class="n">nearest_hot_loc</span>
@@ -623,15 +829,31 @@
 
 <div class="viewcode-block" id="T2VECTokenizer.k_nearest_hot_loc">
 <a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.k_nearest_hot_loc">[docs]</a>
-    <span class="k">def</span> <span class="nf">k_nearest_hot_loc</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">k_nearest_hot_loc</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">loc_list</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        search k-nearest neighbors for given loc_list</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Finds the k-nearest hot locations for a list of given locations.</span>
+
+<span class="sd">        This is a utility method for nearest neighbor queries.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        loc_list : List[str]</span>
+<span class="sd">            A list of location strings to query.</span>
+<span class="sd">        k : int</span>
+<span class="sd">            The number of nearest neighbors to find.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tuple[np.ndarray, List[List[str]]]</span>
+<span class="sd">            A tuple containing:</span>
+<span class="sd">            - An array of distances to the k-nearest neighbors.</span>
+<span class="sd">            - A list of lists, where each inner list contains the k-nearest hot</span>
+<span class="sd">              location strings.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">points</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">get_centroid_of_grid</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">to_grid_coordinate</span><span class="p">(</span><span class="n">loc</span><span class="p">))</span>
-            <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">loc_list</span>
+            <span class="p">[</span><span class="n">coord</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">coord</span><span class="o">.</span><span class="n">y</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">coord</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">web_grid</span><span class="o">.</span><span class="n">grid_symbols_to_centroid_coords</span><span class="p">(</span><span class="n">loc_list</span><span class="p">)</span>
         <span class="p">]</span>
         <span class="c1"># dists, idxs shape: (len(loc_list), k)</span>
         <span class="n">dists</span><span class="p">,</span> <span class="n">idxs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kdtree</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
@@ -642,32 +864,52 @@
 
 <div class="viewcode-block" id="T2VECTokenizer.traj_to_loc_seq">
 <a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.traj_to_loc_seq">[docs]</a>
-    <span class="k">def</span> <span class="nf">traj_to_loc_seq</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">traj</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Trajectory</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">add_start_end_token</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">traj_to_loc_seq</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">traj</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Trajectory</span><span class="p">,</span> <span class="n">TrajectoryView</span><span class="p">],</span>
+        <span class="n">add_bos</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">add_eos</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Transform a trajectory into a location sequence</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">traj_np</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="n">Trajectory</span><span class="p">):</span>
-            <span class="n">traj_np</span> <span class="o">=</span> <span class="n">traj</span><span class="o">.</span><span class="n">seq</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-            <span class="n">traj_np</span> <span class="o">=</span> <span class="n">traj</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`traj` should be a Trajectory or a numpy.ndarray.&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Transforms a raw trajectory into a sequence of location strings.</span>
 
-        <span class="n">loc_seq</span> <span class="o">=</span> <span class="n">trajdl_cpp</span><span class="o">.</span><span class="n">convert_points_to_seq</span><span class="p">(</span>
-            <span class="n">traj_np</span><span class="p">,</span>
+<span class="sd">        This method performs the core discretization logic:</span>
+<span class="sd">        1. Converts GPS points to grid cell token symbols (e.g., &quot;G_{x}_{y}&quot;).</span>
+<span class="sd">        2. Handles points outside the defined boundary.</span>
+<span class="sd">        3. Maps each cell to either a hot location, its nearest neighbor (if</span>
+<span class="sd">           using KD-Tree), or an unknown tag.</span>
+<span class="sd">        4. Optionally prepends/appends BOS/EOS tokens.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        traj : Union[Trajectory, TrajectoryView]</span>
+<span class="sd">            The input trajectory.</span>
+<span class="sd">        add_bos : bool</span>
+<span class="sd">            Whether to prepend the BOS token string.</span>
+<span class="sd">        add_eos : bool</span>
+<span class="sd">            Whether to append the EOS token string.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        List[str]</span>
+<span class="sd">            The resulting sequence of location strings.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="p">(</span><span class="n">Trajectory</span><span class="p">,</span> <span class="n">TrajectoryView</span><span class="p">)):</span>
+            <span class="n">seq</span> <span class="o">=</span> <span class="n">traj</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`traj` must be a Trajectory or TrajectoryView, not </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">traj</span><span class="p">)</span><span class="si">}</span><span class="s2">. &quot;</span>
+                <span class="s2">&quot;Use Trajectory.from_numpy(arr, coord_system) to create one.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="n">loc_seq</span> <span class="o">=</span> <span class="n">convert_coords_to_locseq</span><span class="p">(</span>
+            <span class="n">seq</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">web_grid</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">boundary</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">boundary</span><span class="o">.</span><span class="n">to_web_mercator</span><span class="p">(),</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">step_x</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">step_y</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">num_x_grids</span><span class="p">,</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">unknown_loc_tag</span><span class="p">,</span>
-            <span class="n">add_start_end_token</span><span class="p">,</span>
-            <span class="n">TokenEnum</span><span class="o">.</span><span class="n">BOS_TOKEN</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
-            <span class="n">TokenEnum</span><span class="o">.</span><span class="n">EOS_TOKEN</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+            <span class="n">TokenEnum</span><span class="o">.</span><span class="n">BOS_TOKEN</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">add_bos</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">TokenEnum</span><span class="o">.</span><span class="n">EOS_TOKEN</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">add_eos</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
         <span class="p">)</span>
+
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_kd_tree</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[</span>
                 <span class="n">loc</span> <span class="k">if</span> <span class="n">loc</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nearest_hot_loc</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span>
@@ -680,50 +922,51 @@
             <span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="T2VECTokenizer.loc2idx">
-<a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.loc2idx">[docs]</a>
-    <span class="k">def</span> <span class="nf">loc2idx</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">loc</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="T2VECTokenizer.tokenize_traj">
-<a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.tokenize_traj">[docs]</a>
-    <span class="k">def</span> <span class="nf">tokenize_traj</span><span class="p">(</span>
+<div class="viewcode-block" id="T2VECTokenizer.encode_traj">
+<a class="viewcode-back" href="../../../api/trajdl/trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer.encode_traj">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">encode_traj</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">traj</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Trajectory</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
-        <span class="n">add_start_end_token</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">traj</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Trajectory</span><span class="p">,</span> <span class="n">TrajectoryView</span><span class="p">],</span>
+        <span class="n">add_bos</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">add_eos</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">return_as</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;py&quot;</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        transform trajectory into location sequence</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">LongTensor</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Tokenizes a raw trajectory into a sequence of numerical IDs.</span>
+
+<span class="sd">        This method orchestrates the full tokenization pipeline by first</span>
+<span class="sd">        converting the trajectory to a location sequence via `traj_to_loc_seq`,</span>
+<span class="sd">        and then using the base class&#39;s `encode_locseq` to convert the</span>
+<span class="sd">        string sequence to integer IDs.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        traj : Union[Trajectory, TrajectoryView]</span>
+<span class="sd">            The trajectory to tokenize.</span>
+<span class="sd">        add_bos : bool, optional</span>
+<span class="sd">            Whether to add the BOS token, by default False.</span>
+<span class="sd">        add_eos : bool, optional</span>
+<span class="sd">            Whether to add the EOS token, by default False.</span>
+<span class="sd">        return_as : str, optional</span>
+<span class="sd">            The desired output format (&#39;py&#39;, &#39;np&#39;, &#39;pt&#39;), by default &#39;py&#39;.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Union[List[int], np.ndarray, torch.LongTensor]</span>
+<span class="sd">            The final sequence of token IDs.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-
-        <span class="n">inputs</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="n">Trajectory</span><span class="p">):</span>
-            <span class="n">inputs</span> <span class="o">=</span> <span class="n">traj</span><span class="o">.</span><span class="n">seq</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-            <span class="n">inputs</span> <span class="o">=</span> <span class="n">Trajectory</span><span class="o">.</span><span class="n">check_seq</span><span class="p">(</span><span class="n">traj</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="p">(</span><span class="n">Trajectory</span><span class="p">,</span> <span class="n">TrajectoryView</span><span class="p">)):</span>
+            <span class="n">inputs</span> <span class="o">=</span> <span class="n">traj</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`traj` should be a Trajectory or a numpy.ndarray.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;`traj` must be a Trajectory or TrajectoryView, not </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">traj</span><span class="p">)</span><span class="si">}</span><span class="s2">. &quot;</span>
+                <span class="s2">&quot;Use Trajectory.from_numpy(arr, coord_system) to create one.&quot;</span>
+            <span class="p">)</span>
 
-        <span class="n">loc_seq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">traj_to_loc_seq</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">add_start_end_token</span><span class="o">=</span><span class="n">add_start_end_token</span><span class="p">)</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tokenize_loc_seq_impl</span><span class="p">(</span><span class="n">loc_seq</span><span class="o">=</span><span class="n">loc_seq</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">return_as</span> <span class="o">==</span> <span class="s2">&quot;py&quot;</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">r</span>
-        <span class="k">elif</span> <span class="n">return_as</span> <span class="o">==</span> <span class="s2">&quot;np&quot;</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">return_as</span> <span class="o">==</span> <span class="s2">&quot;pt&quot;</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">LongTensor</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`return_as` could only be {&#39;py&#39;, &#39;np&#39;, &#39;pt&#39;}&quot;</span><span class="p">)</span></div>
-
-
-    <span class="k">def</span> <span class="nf">_tokenize_loc_seq_impl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc_seq</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_kd_tree</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">loc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">unk</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">loc_seq</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">loc2idx</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span> <span class="k">for</span> <span class="n">loc</span> <span class="ow">in</span> <span class="n">loc_seq</span><span class="p">]</span></div>
+        <span class="n">loc_seq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">traj_to_loc_seq</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">add_bos</span><span class="o">=</span><span class="n">add_bos</span><span class="p">,</span> <span class="n">add_eos</span><span class="o">=</span><span class="n">add_eos</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">encode_locseq</span><span class="p">(</span>
+            <span class="n">loc_seq</span><span class="o">=</span><span class="n">loc_seq</span><span class="p">,</span> <span class="n">add_bos</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_eos</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">return_as</span><span class="o">=</span><span class="n">return_as</span>
+        <span class="p">)</span></div>
+</div>
 
 </pre></div>
 

@@ -1,0 +1,1363 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>trajdl.algorithms.trajmamba.mamba_block &#8212; TrajDL 0.2.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/trajdl/algorithms/trajmamba/mamba_block';</script>
+    <link rel="icon" href="../../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/wide-logo.svg" class="logo__image only-light" alt="TrajDL documentation - Home"/>
+    <img src="../../../../_static/wide-logo.svg" class="logo__image only-dark pst-js-only" alt="TrajDL documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">🚀 Quick Start</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/quick_start.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📚 Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../data/data_manipulation.html">Data Manipulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tools/grid.html">Grid System</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../../tools/tokenizer.html">Tokenizer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../training/index.html">Training</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../training/collate_function.html">Collate Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../training/lightning_data_module.html">Lightning DataModule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../training/lightning_cli.html">LightningCLI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📜 Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../available_algorithms/index.html">Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/tuler.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/t2vec.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/deepmove.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../available_algorithms/unitraj.html">UniTraj</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/t2vec_example.html">T2VEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/gmvsae_example.html">GMVSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../examples/transfertraj_example.html">TransferTraj</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../supplementary/changelog.html">ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../supplementary/references.html">Scientific Articles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.html">TrajDL</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.enum.html">trajdl.common.enum module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.common.stats.html">trajdl.common.stats module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.loss.sampled_softmax.html">trajdl.loss.sampled_softmax module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../api/trajdl/trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../api/trajdl/trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Spatial-Temporal-Data-Mining/TrajDL" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for trajdl.algorithms.trajmamba.mamba_block</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright 2026 All authors of TrajDL</span>
+<span class="c1">#</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># you may not use this file except in compliance with the License.</span>
+<span class="c1"># You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#    http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1"># See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+
+<span class="c1"># TrajDL rebuild of the two trajectory SSM blocks from the TrajMamba authors&#39;</span>
+<span class="c1"># public reference implementation (``TrajMamba/models/mamba2/traj_mambaBlock2.py``).</span>
+<span class="c1"># ``TrajMamba2`` and ``Mamba2_fix`` are the reference author&#39;s own designs</span>
+<span class="c1"># (not derived from state-spaces/mamba), so this module is a full TrajDL-style</span>
+<span class="c1"># rewording: naming, comments and statement layout are ours. The tensor</span>
+<span class="c1"># operation sequence and the RNG draw order are kept bit-for-bit identical to</span>
+<span class="c1"># the reference -- the ``vendor_layers`` parity gate in the contributor test</span>
+<span class="c1"># suite verifies this with torch.equal.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">einops</span><span class="w"> </span><span class="kn">import</span> <span class="n">rearrange</span><span class="p">,</span> <span class="n">repeat</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mamba_ssm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mamba2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mamba_ssm.distributed.distributed_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_reduce</span><span class="p">,</span> <span class="n">reduce_scatter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mamba_ssm.distributed.tensor_parallel</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ColumnParallelLinear</span><span class="p">,</span>
+    <span class="n">RowParallelLinear</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mamba_ssm.ops.triton.layernorm_gated</span><span class="w"> </span><span class="kn">import</span> <span class="n">RMSNorm</span> <span class="k">as</span> <span class="n">RMSNormGated</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mamba_ssm.ops.triton.ssd_combined</span><span class="w"> </span><span class="kn">import</span> <span class="n">mamba_chunk_scan_combined</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">causal_conv1d</span><span class="w"> </span><span class="kn">import</span> <span class="n">causal_conv1d_fn</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>  <span class="c1"># pragma: no cover - causal-conv1d is optional at import time</span>
+    <span class="n">causal_conv1d_fn</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._vendor.ssd_combined</span><span class="w"> </span><span class="kn">import</span> <span class="n">mamba_split_conv1d_scan_combined</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_a_init_range</span><span class="p">(</span><span class="n">A_init_range</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reject an ``A_init_range`` that cannot seed a positive log-space A.&quot;&quot;&quot;</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">A_init_range</span>
+    <span class="k">if</span> <span class="n">low</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">high</span> <span class="o">&lt;</span> <span class="n">low</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;A_init_range must satisfy A_init_range[0] &gt; 0 and &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;A_init_range[1] &gt;= A_init_range[0], got </span><span class="si">{</span><span class="n">A_init_range</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+
+<div class="viewcode-block" id="TrajMamba2">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html#trajdl.algorithms.trajmamba.mamba_block.TrajMamba2">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TrajMamba2</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Dual-branch (GPS + Route) Mamba-2 mixer for trajectory tokens.</span>
+
+<span class="sd">    One ``in_proj`` emits the gate/value pair for both branches and, when the</span>
+<span class="sd">    block derives its SSM parameters from the input (``no_gen_bcdt``), the</span>
+<span class="sd">    per-step B/C/dt streams as well. A GPS selective scan runs on the</span>
+<span class="sd">    projected state and a Route scan runs on a SiLU-gated copy of the GPS</span>
+<span class="sd">    output; the two results are gated, optionally merged with the MLP part,</span>
+<span class="sd">    projected back to the model width and concatenated.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">d_model</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">d_state</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+        <span class="n">d_conv</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+        <span class="n">d_inner</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">conv_init</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">d_ssm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># SSM width; the rest of the width falls to the gated MLP</span>
+        <span class="n">headdim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+        <span class="n">expand</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">ngroups</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">rmsnorm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">D_has_hdim</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">A_init_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+        <span class="n">norm_before_gate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">dt_min</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span>
+        <span class="n">dt_max</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+        <span class="n">dt_init_floor</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span>
+        <span class="n">dt_limit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">)),</span>
+        <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">conv_bias</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="c1"># Fused-kernel and sharding options</span>
+        <span class="n">chunk_size</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+        <span class="n">use_mem_eff_path</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">layer_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># absorbed for module-uniform call sites</span>
+        <span class="n">process_group</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sequence_parallel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">aux_feature_size</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">use_S4_bcdt</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># build B/C/dt in S4 form instead of from the input</span>
+        <span class="n">add_bcdt_item</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">place</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;device&quot;</span><span class="p">:</span> <span class="n">device</span><span class="p">,</span> <span class="s2">&quot;dtype&quot;</span><span class="p">:</span> <span class="n">dtype</span><span class="p">}</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+        <span class="c1"># Sharding context; world_size/local_rank fall back to 1/0 without a</span>
+        <span class="c1"># process group. The SSM width is split across ranks too.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">process_group</span> <span class="o">=</span> <span class="n">process_group</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sequence_parallel</span> <span class="o">=</span> <span class="n">sequence_parallel</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">process_group</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">process_group</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">local_rank</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">process_group</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">process_group</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span>
+        <span class="c1"># With an explicit d_inner it is split across ranks; otherwise the</span>
+        <span class="c1"># SSM width is the expanded model width divided by the world size.</span>
+        <span class="k">if</span> <span class="n">d_inner</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">d_inner</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;d_inner must be divisible by world_size, got &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;d_inner=</span><span class="si">{</span><span class="n">d_inner</span><span class="si">}</span><span class="s2">, world_size=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span> <span class="o">=</span> <span class="n">d_inner</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span> <span class="o">=</span> <span class="p">(</span><span class="n">expand</span> <span class="o">*</span> <span class="n">d_model</span><span class="p">)</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span> <span class="k">if</span> <span class="n">d_ssm</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">d_ssm</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span> <span class="o">=</span> <span class="n">d_model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span> <span class="o">=</span> <span class="n">d_state</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_conv</span> <span class="o">=</span> <span class="n">d_conv</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv_init</span> <span class="o">=</span> <span class="n">conv_init</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expand</span> <span class="o">=</span> <span class="n">expand</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">headdim</span> <span class="o">=</span> <span class="n">headdim</span>
+        <span class="k">if</span> <span class="n">ngroups</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;ngroups must be divisible by world_size, got &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;ngroups=</span><span class="si">{</span><span class="n">ngroups</span><span class="si">}</span><span class="s2">, world_size=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">=</span> <span class="n">ngroups</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">=</span> <span class="s2">&quot;silu&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">headdim</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;d_ssm must be divisible by headdim, got &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;d_ssm=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="si">}</span><span class="s2">, headdim=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">headdim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_mem_eff_path</span> <span class="o">=</span> <span class="n">use_mem_eff_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer_idx</span> <span class="o">=</span> <span class="n">layer_idx</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">chunk_size</span> <span class="o">=</span> <span class="n">chunk_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span> <span class="o">=</span> <span class="n">D_has_hdim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rmsnorm</span> <span class="o">=</span> <span class="n">rmsnorm</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">norm_before_gate</span> <span class="o">=</span> <span class="n">norm_before_gate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt_limit</span> <span class="o">=</span> <span class="n">dt_limit</span>
+
+        <span class="c1"># no_gen_bcdt: B/C/dt come from outside (or S4 form) instead of being</span>
+        <span class="c1"># built from the input inside the block.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_S4_bcdt</span> <span class="o">=</span> <span class="n">use_S4_bcdt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span> <span class="o">=</span> <span class="ow">not</span> <span class="p">(</span><span class="n">aux_feature_size</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_S4_bcdt</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_bcdt_item</span> <span class="o">=</span> <span class="n">add_bcdt_item</span>
+
+        <span class="c1"># Shared B/C/dt leaves; only materialised when a shared item or S4 form</span>
+        <span class="c1"># is in play. One (4, ngroups*d_state) draw seeds both branches&#39; B/C</span>
+        <span class="c1"># streams; a separate (2, nheads) draw seeds their dt scalars. The</span>
+        <span class="c1"># R_* mirrors serve the no-shared-item variant.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">B</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_B</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_C</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_dt</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">use_S4_bcdt</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_bcdt_item</span><span class="p">):</span>
+            <span class="n">bc_seed</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span>
+                <span class="mi">4</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span>
+            <span class="p">)</span>
+            <span class="n">dt_seed</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">B</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">bc_seed</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">bc_seed</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">dt_seed</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">R_B</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">bc_seed</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">R_C</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">bc_seed</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">R_dt</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">dt_seed</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">leaf</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">B</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_B</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_C</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_dt</span><span class="p">):</span>
+                <span class="n">leaf</span><span class="o">.</span><span class="n">_no_weight_decay</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># in_proj layout: [z, x, (B, C, dt)] where z/x span d_inner each and</span>
+        <span class="c1"># B/C span ngroups*d_state and dt spans nheads.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span><span class="p">:</span>
+            <span class="n">proj_out</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">proj_out</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">process_group</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">in_proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_model</span><span class="p">,</span> <span class="n">proj_out</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">,</span> <span class="o">**</span><span class="n">place</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">in_proj</span> <span class="o">=</span> <span class="n">ColumnParallelLinear</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span><span class="p">,</span>
+                <span class="n">proj_out</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="p">,</span>
+                <span class="n">process_group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">process_group</span><span class="p">,</span>
+                <span class="n">sequence_parallel</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sequence_parallel</span><span class="p">,</span>
+                <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">place</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Convolution width follows the SSM width plus (when present) the B/C</span>
+        <span class="c1"># streams that travel through the same 1-D causal conv.</span>
+        <span class="n">conv_ch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span> <span class="o">+</span> <span class="p">(</span>
+            <span class="mi">0</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span> <span class="k">else</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv1d</span><span class="p">(</span>
+            <span class="n">conv_ch</span><span class="p">,</span>
+            <span class="n">conv_ch</span><span class="p">,</span>
+            <span class="n">bias</span><span class="o">=</span><span class="n">conv_bias</span><span class="p">,</span>
+            <span class="n">kernel_size</span><span class="o">=</span><span class="n">d_conv</span><span class="p">,</span>
+            <span class="n">groups</span><span class="o">=</span><span class="n">conv_ch</span><span class="p">,</span>
+            <span class="n">padding</span><span class="o">=</span><span class="n">d_conv</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">place</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">conv_init</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">uniform_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">conv_init</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">conv_init</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">act</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">SiLU</span><span class="p">()</span>
+
+        <span class="c1"># --- GPS branch SSM parameters ---</span>
+        <span class="c1"># Log-space dt bias chosen so F.softplus(dt_bias) lands in [dt_min, dt_max].</span>
+        <span class="n">gps_dt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span> <span class="o">**</span><span class="n">place</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dt_max</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dt_min</span><span class="p">))</span>
+            <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dt_min</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">gps_dt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">clamp</span><span class="p">(</span><span class="n">gps_dt</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="n">dt_init_floor</span><span class="p">)</span>
+        <span class="c1"># Inverse of softplus: https://github.com/pytorch/pytorch/issues/72759</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt_bias</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">gps_dt</span> <span class="o">+</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="n">gps_dt</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt_bias</span><span class="o">.</span><span class="n">_no_weight_decay</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="n">_validate_a_init_range</span><span class="p">(</span><span class="n">A_init_range</span><span class="p">)</span>
+        <span class="n">gps_A</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">gps_A</span><span class="o">.</span><span class="n">uniform_</span><span class="p">(</span><span class="o">*</span><span class="n">A_init_range</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">A_log</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">gps_A</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">A_log</span><span class="o">.</span><span class="n">_no_weight_decay</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># &quot;skip&quot; parameter for the GPS branch.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">D</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">D</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">D</span><span class="o">.</span><span class="n">_no_weight_decay</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># --- Route branch SSM parameters ---</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_bcdt_proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span>
+            <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span>
+            <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">place</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">route_dt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span> <span class="o">**</span><span class="n">place</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dt_max</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dt_min</span><span class="p">))</span>
+            <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">dt_min</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">route_dt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">clamp</span><span class="p">(</span><span class="n">route_dt</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="n">dt_init_floor</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_dt_bias</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">route_dt</span> <span class="o">+</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="n">route_dt</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_dt_bias</span><span class="o">.</span><span class="n">_no_weight_decay</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="n">_validate_a_init_range</span><span class="p">(</span><span class="n">A_init_range</span><span class="p">)</span>
+        <span class="n">route_A</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">route_A</span><span class="o">.</span><span class="n">uniform_</span><span class="p">(</span><span class="o">*</span><span class="n">A_init_range</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_A_log</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">route_A</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_A_log</span><span class="o">.</span><span class="n">_no_weight_decay</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># &quot;skip&quot; parameter for the Route branch.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">R_D</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">R_D</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R_D</span><span class="o">.</span><span class="n">_no_weight_decay</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmsnorm</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">RMSNormGated</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;RMSNormGated requires mamba-ssm with triton &quot;</span>
+                    <span class="s2">&quot;layernorm_gated; pip install mamba-ssm&quot;</span>
+                <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">=</span> <span class="n">RMSNormGated</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span>
+                <span class="n">eps</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span>
+                <span class="n">norm_before_gate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">norm_before_gate</span><span class="p">,</span>
+                <span class="n">group_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span> <span class="o">//</span> <span class="n">ngroups</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">place</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">process_group</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">,</span> <span class="o">**</span><span class="n">place</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">R_out_proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">,</span> <span class="o">**</span><span class="n">place</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span> <span class="o">=</span> <span class="n">RowParallelLinear</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span>
+                <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">,</span>
+                <span class="n">process_group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">process_group</span><span class="p">,</span>
+                <span class="n">sequence_parallel</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sequence_parallel</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">place</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">R_out_proj</span> <span class="o">=</span> <span class="n">RowParallelLinear</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_inner</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_size</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span>
+                <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">,</span>
+                <span class="n">process_group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">process_group</span><span class="p">,</span>
+                <span class="n">sequence_parallel</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sequence_parallel</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">place</span><span class="p">,</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="TrajMamba2.forward">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html#trajdl.algorithms.trajmamba.mamba_block.TrajMamba2.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">u</span><span class="p">,</span>
+        <span class="n">seqlen</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">seq_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">cu_seqlens</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">inference_params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">B</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">C</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">dt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run the dual-branch scan.</span>
+
+<span class="sd">        ``u`` is ``(batch, seqlen, hidden)`` when ``seqlen`` is None, or</span>
+<span class="sd">        ``(batch * seqlen, hidden)`` for the packed variable-length layout.</span>
+<span class="sd">        Returns a tensor of the same shape as ``u``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># A standalone block (no external B/C/dt) cannot run without S4 form.</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="p">(</span><span class="n">B</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_S4_bcdt</span><span class="p">),</span> <span class="p">(</span>
+            <span class="s2">&quot;block builds B/C/dt from input (no_gen_bcdt) without S4 form, so &quot;</span>
+            <span class="s2">&quot;B/C/dt must be passed in; got B=None&quot;</span>
+        <span class="p">)</span>
+        <span class="c1"># The input-derived mode never consumes externally supplied B/C/dt.</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="p">(</span><span class="n">B</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span><span class="p">),</span> <span class="p">(</span>
+            <span class="s2">&quot;block derives B/C/dt from the input, so external B/C/dt must be &quot;</span>
+            <span class="s2">&quot;None; got B not None&quot;</span>
+        <span class="p">)</span>
+
+        <span class="n">proj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_proj</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+        <span class="n">in_seqlen</span> <span class="o">=</span> <span class="n">seqlen</span>
+        <span class="k">if</span> <span class="n">seqlen</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">shape</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">batch_seqlen</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">shape</span>
+            <span class="n">batch</span> <span class="o">=</span> <span class="n">batch_seqlen</span> <span class="o">//</span> <span class="n">seqlen</span>
+            <span class="n">proj</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span> <span class="s2">&quot;(b l) d -&gt; b l d&quot;</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">seqlen</span><span class="p">)</span>
+
+        <span class="c1"># Cast to float32 first so a fp16 checkpoint cannot yield A = -inf.</span>
+        <span class="n">A_gps</span> <span class="o">=</span> <span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A_log</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt_limit</span> <span class="o">==</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">)):</span>
+            <span class="n">dt_limit_kw</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">dt_limit_kw</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">dt_limit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dt_limit</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">B</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_bcdt_item</span><span class="p">:</span>
+            <span class="n">B</span> <span class="o">=</span> <span class="n">B</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">C</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+            <span class="n">dt</span> <span class="o">=</span> <span class="n">dt</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span>
+        <span class="k">elif</span> <span class="n">B</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span><span class="p">:</span>
+            <span class="n">B</span> <span class="o">=</span> <span class="n">repeat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">B</span><span class="p">,</span> <span class="s2">&quot;N -&gt; b l N&quot;</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">seqlen</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">repeat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="s2">&quot;N -&gt; b l N&quot;</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">seqlen</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+            <span class="n">dt</span> <span class="o">=</span> <span class="n">repeat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">,</span> <span class="s2">&quot;h -&gt; b l h&quot;</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">seqlen</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span><span class="p">:</span>
+            <span class="n">mlp_w</span> <span class="o">=</span> <span class="p">(</span><span class="n">proj</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">gate0</span><span class="p">,</span> <span class="n">val0</span><span class="p">,</span> <span class="n">gate</span><span class="p">,</span> <span class="n">xc</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
+                <span class="n">proj</span><span class="p">,</span> <span class="p">[</span><span class="n">mlp_w</span><span class="p">,</span> <span class="n">mlp_w</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">mlp_w</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">proj</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span>
+                <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span>
+                <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span>
+            <span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">gate0</span><span class="p">,</span> <span class="n">val0</span><span class="p">,</span> <span class="n">gate</span><span class="p">,</span> <span class="n">xc</span><span class="p">,</span> <span class="n">dt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
+                <span class="n">proj</span><span class="p">,</span>
+                <span class="p">[</span>
+                    <span class="n">mlp_w</span><span class="p">,</span>
+                    <span class="n">mlp_w</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span>
+                <span class="p">],</span>
+                <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="ow">in</span> <span class="p">[</span>
+            <span class="s2">&quot;silu&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;swish&quot;</span><span class="p">,</span>
+        <span class="p">],</span> <span class="s2">&quot;activation must be &#39;silu&#39; or &#39;swish&#39;&quot;</span>
+        <span class="k">if</span> <span class="n">causal_conv1d_fn</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;silu&quot;</span><span class="p">,</span> <span class="s2">&quot;swish&quot;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">seq_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;varlen conv1d requires the causal-conv1d package; &quot;</span>
+                    <span class="s2">&quot;pip install causal-conv1d&quot;</span>
+                <span class="p">)</span>
+            <span class="n">xc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">act</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="p">(</span><span class="n">xc</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[:,</span> <span class="p">:</span> <span class="o">-</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_conv</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">xc</span> <span class="o">=</span> <span class="n">causal_conv1d_fn</span><span class="p">(</span>
+                <span class="n">xc</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+                <span class="n">rearrange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="s2">&quot;d 1 w -&gt; d w&quot;</span><span class="p">),</span>
+                <span class="n">bias</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="o">.</span><span class="n">bias</span><span class="p">,</span>
+                <span class="n">activation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">,</span>
+                <span class="n">seq_idx</span><span class="o">=</span><span class="n">seq_idx</span><span class="p">,</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_gen_bcdt</span><span class="p">:</span>
+            <span class="n">xs</span> <span class="o">=</span> <span class="n">xc</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">xs</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
+                <span class="n">xc</span><span class="p">,</span>
+                <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">],</span>
+                <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">gps_y</span> <span class="o">=</span> <span class="n">mamba_chunk_scan_combined</span><span class="p">(</span>
+            <span class="n">rearrange</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="s2">&quot;b l (h p) -&gt; b l h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">),</span>
+            <span class="n">dt</span><span class="p">,</span>
+            <span class="n">A_gps</span><span class="p">,</span>
+            <span class="n">rearrange</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="s2">&quot;b l (g n) -&gt; b l g n&quot;</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">),</span>
+            <span class="n">rearrange</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="s2">&quot;b l (g n) -&gt; b l g n&quot;</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">),</span>
+            <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunk_size</span><span class="p">,</span>
+            <span class="n">D</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">rearrange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">D</span><span class="p">,</span> <span class="s2">&quot;(h p) -&gt; h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span>
+                <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">D</span>
+            <span class="p">),</span>
+            <span class="n">z</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">dt_bias</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dt_bias</span><span class="p">,</span>
+            <span class="n">dt_softplus</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">seq_idx</span><span class="o">=</span><span class="n">seq_idx</span><span class="p">,</span>
+            <span class="n">cu_seqlens</span><span class="o">=</span><span class="n">cu_seqlens</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">dt_limit_kw</span><span class="p">,</span>
+            <span class="n">return_final_states</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">return_varlen_states</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">gps_y</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">gps_y</span><span class="p">,</span> <span class="s2">&quot;b l h p -&gt; b l (h p)&quot;</span><span class="p">)</span>
+
+        <span class="c1"># --- Route branch: SiLU-gate the GPS output and scan again ---</span>
+        <span class="n">route_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
+        <span class="n">A_route</span> <span class="o">=</span> <span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">R_A_log</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+
+        <span class="n">route_bc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_bcdt_proj</span><span class="p">(</span><span class="n">gps_y</span><span class="p">)</span>
+        <span class="n">rb</span><span class="p">,</span> <span class="n">rc</span><span class="p">,</span> <span class="n">rdt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
+            <span class="n">route_bc</span><span class="p">,</span>
+            <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">],</span>
+            <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_bcdt_item</span><span class="p">:</span>
+            <span class="n">rb</span> <span class="o">=</span> <span class="n">rb</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span>
+            <span class="n">rc</span> <span class="o">=</span> <span class="n">rc</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
+            <span class="n">rdt</span> <span class="o">=</span> <span class="n">rdt</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span>
+
+        <span class="n">route_y</span> <span class="o">=</span> <span class="n">mamba_chunk_scan_combined</span><span class="p">(</span>
+            <span class="n">rearrange</span><span class="p">(</span><span class="n">route_in</span><span class="p">,</span> <span class="s2">&quot;b l (h p) -&gt; b l h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">),</span>
+            <span class="n">rdt</span><span class="p">,</span>
+            <span class="n">A_route</span><span class="p">,</span>
+            <span class="n">rearrange</span><span class="p">(</span><span class="n">rb</span><span class="p">,</span> <span class="s2">&quot;b l (g n) -&gt; b l g n&quot;</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">),</span>
+            <span class="n">rearrange</span><span class="p">(</span><span class="n">rc</span><span class="p">,</span> <span class="s2">&quot;b l (g n) -&gt; b l g n&quot;</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">),</span>
+            <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunk_size</span><span class="p">,</span>
+            <span class="n">D</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">rearrange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">R_D</span><span class="p">,</span> <span class="s2">&quot;(h p) -&gt; h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span>
+                <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_D</span>
+            <span class="p">),</span>
+            <span class="n">z</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">dt_bias</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">R_dt_bias</span><span class="p">,</span>
+            <span class="n">dt_softplus</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">seq_idx</span><span class="o">=</span><span class="n">seq_idx</span><span class="p">,</span>
+            <span class="n">cu_seqlens</span><span class="o">=</span><span class="n">cu_seqlens</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">dt_limit_kw</span><span class="p">,</span>
+            <span class="n">return_final_states</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">return_varlen_states</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">route_y</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">route_y</span><span class="p">,</span> <span class="s2">&quot;b l h p -&gt; b l (h p)&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmsnorm</span><span class="p">:</span>
+            <span class="n">gps_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">gps_y</span><span class="p">,</span> <span class="n">gate</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">gps_y</span> <span class="o">=</span> <span class="n">gps_y</span> <span class="o">*</span> <span class="n">F</span><span class="o">.</span><span class="n">silu</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">mlp_w</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">gps_y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">F</span><span class="o">.</span><span class="n">silu</span><span class="p">(</span><span class="n">gate0</span><span class="p">)</span> <span class="o">*</span> <span class="n">val0</span><span class="p">,</span> <span class="n">gps_y</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">route_y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">F</span><span class="o">.</span><span class="n">silu</span><span class="p">(</span><span class="n">gate0</span><span class="p">)</span> <span class="o">*</span> <span class="n">val0</span><span class="p">,</span> <span class="n">route_y</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">in_seqlen</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">gps_y</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">gps_y</span><span class="p">,</span> <span class="s2">&quot;b l d -&gt; (b l) d&quot;</span><span class="p">)</span>
+            <span class="n">route_y</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">route_y</span><span class="p">,</span> <span class="s2">&quot;b l d -&gt; (b l) d&quot;</span><span class="p">)</span>
+
+        <span class="n">gps_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span><span class="p">(</span><span class="n">gps_y</span><span class="p">)</span>
+        <span class="n">route_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_out_proj</span><span class="p">(</span><span class="n">route_y</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">route_out</span><span class="p">,</span> <span class="n">gps_out</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="c1"># ===== mamba-lineage BEGIN</span>
+<span class="c1"># Derived from state-spaces/mamba (Apache-2.0), Copyright (c) 2024 Albert Gu,</span>
+<span class="c1"># Tri Dao; source: mamba_ssm/modules/mamba2.py, class ``Mamba2`` (init</span>
+<span class="c1"># signature pass-through and the ``Mamba2.forward`` structure).</span>
+<span class="c1"># Apache-2.0 s4(b) changes: class renamed ``Mamba2_fix``; the</span>
+<span class="c1"># memory-efficient path routes to the vendored, corrected</span>
+<span class="c1"># ``mamba_split_conv1d_scan_combined`` in ``_vendor/ssd_combined.py`` (two</span>
+<span class="c1"># ``.contiguous()`` inserts that keep the fused kernel from a misaligned</span>
+<span class="c1"># address) instead of the buggy upstream one; local variables renamed, the</span>
+<span class="c1"># unused batch-size derivation dropped, and the super().__init__ pass-through</span>
+<span class="c1"># rebuilt as an explicit kwargs dict (identical bindings). The two guards in</span>
+<span class="c1"># ``forward`` are also restated without changing their semantics: the</span>
+<span class="c1"># activation-value ``assert`` carries a message and the missing</span>
+<span class="c1"># ``causal_conv1d`` dependency raises ``RuntimeError`` with install guidance</span>
+<span class="c1"># instead of an ``assert`` (the repo&#39;s message-carrying-validation and</span>
+<span class="c1"># missing-dependency rules). The reference author&#39;s file transcribed this same</span>
+<span class="c1"># mamba-official class; nothing here reproduces author-original logic.</span>
+<div class="viewcode-block" id="Mamba2_fix">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html#trajdl.algorithms.trajmamba.mamba_block.Mamba2_fix">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Mamba2_fix</span><span class="p">(</span><span class="n">Mamba2</span><span class="p">):</span>
+    <span class="c1"># mamba_ssm包中，ssd_combined.py文件中的函数mamba_split_conv1d_scan_combined存在Bug，修正</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mamba2 whose memory-efficient forward uses the vendored, corrected</span>
+<span class="sd">    ``mamba_split_conv1d_scan_combined`` (the two ``.contiguous()`` fixes that</span>
+<span class="sd">    keep the fused kernel from hitting a misaligned address).</span>
+
+<span class="sd">    The parameter set mirrors the upstream ``mamba_ssm`` Mamba2 block so that</span>
+<span class="sd">    checkpoints interchange; only the fused-forward routing changes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">d_model</span><span class="p">,</span>
+        <span class="n">d_state</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+        <span class="n">d_conv</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+        <span class="n">conv_init</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">expand</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">headdim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+        <span class="n">d_ssm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">ngroups</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">A_init_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+        <span class="n">D_has_hdim</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">rmsnorm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">norm_before_gate</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">dt_min</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span>
+        <span class="n">dt_max</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+        <span class="n">dt_init_floor</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span>
+        <span class="n">dt_limit</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">)),</span>
+        <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">conv_bias</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">chunk_size</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+        <span class="n">use_mem_eff_path</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">layer_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">process_group</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sequence_parallel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="c1"># The upstream signature and defaults are mirrored exactly, so the</span>
+        <span class="c1"># pass-through below forwards every value unchanged (bit-identical</span>
+        <span class="c1"># parameter construction to a direct Mamba2 call).</span>
+        <span class="n">base_kwargs</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;d_state&quot;</span><span class="p">:</span> <span class="n">d_state</span><span class="p">,</span>
+            <span class="s2">&quot;d_conv&quot;</span><span class="p">:</span> <span class="n">d_conv</span><span class="p">,</span>
+            <span class="s2">&quot;conv_init&quot;</span><span class="p">:</span> <span class="n">conv_init</span><span class="p">,</span>
+            <span class="s2">&quot;expand&quot;</span><span class="p">:</span> <span class="n">expand</span><span class="p">,</span>
+            <span class="s2">&quot;headdim&quot;</span><span class="p">:</span> <span class="n">headdim</span><span class="p">,</span>
+            <span class="s2">&quot;d_ssm&quot;</span><span class="p">:</span> <span class="n">d_ssm</span><span class="p">,</span>
+            <span class="s2">&quot;ngroups&quot;</span><span class="p">:</span> <span class="n">ngroups</span><span class="p">,</span>
+            <span class="s2">&quot;A_init_range&quot;</span><span class="p">:</span> <span class="n">A_init_range</span><span class="p">,</span>
+            <span class="s2">&quot;D_has_hdim&quot;</span><span class="p">:</span> <span class="n">D_has_hdim</span><span class="p">,</span>
+            <span class="s2">&quot;rmsnorm&quot;</span><span class="p">:</span> <span class="n">rmsnorm</span><span class="p">,</span>
+            <span class="s2">&quot;norm_before_gate&quot;</span><span class="p">:</span> <span class="n">norm_before_gate</span><span class="p">,</span>
+            <span class="s2">&quot;dt_min&quot;</span><span class="p">:</span> <span class="n">dt_min</span><span class="p">,</span>
+            <span class="s2">&quot;dt_max&quot;</span><span class="p">:</span> <span class="n">dt_max</span><span class="p">,</span>
+            <span class="s2">&quot;dt_init_floor&quot;</span><span class="p">:</span> <span class="n">dt_init_floor</span><span class="p">,</span>
+            <span class="s2">&quot;dt_limit&quot;</span><span class="p">:</span> <span class="n">dt_limit</span><span class="p">,</span>
+            <span class="s2">&quot;bias&quot;</span><span class="p">:</span> <span class="n">bias</span><span class="p">,</span>
+            <span class="s2">&quot;conv_bias&quot;</span><span class="p">:</span> <span class="n">conv_bias</span><span class="p">,</span>
+            <span class="s2">&quot;chunk_size&quot;</span><span class="p">:</span> <span class="n">chunk_size</span><span class="p">,</span>
+            <span class="s2">&quot;use_mem_eff_path&quot;</span><span class="p">:</span> <span class="n">use_mem_eff_path</span><span class="p">,</span>
+            <span class="s2">&quot;layer_idx&quot;</span><span class="p">:</span> <span class="n">layer_idx</span><span class="p">,</span>
+            <span class="s2">&quot;process_group&quot;</span><span class="p">:</span> <span class="n">process_group</span><span class="p">,</span>
+            <span class="s2">&quot;sequence_parallel&quot;</span><span class="p">:</span> <span class="n">sequence_parallel</span><span class="p">,</span>
+            <span class="s2">&quot;device&quot;</span><span class="p">:</span> <span class="n">device</span><span class="p">,</span>
+            <span class="s2">&quot;dtype&quot;</span><span class="p">:</span> <span class="n">dtype</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="o">**</span><span class="n">base_kwargs</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Mamba2_fix.forward">
+<a class="viewcode-back" href="../../../../api/trajdl/trajdl.algorithms.trajmamba.mamba_block.html#trajdl.algorithms.trajmamba.mamba_block.Mamba2_fix.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">seqlen</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">seq_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cu_seqlens</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">inference_params</span><span class="o">=</span><span class="kc">None</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Forward for the corrected Mamba2 block.</span>
+
+<span class="sd">        ``u`` is ``(batch, seqlen, hidden)`` when ``seqlen`` is None, or</span>
+<span class="sd">        ``(batch * seqlen, hidden)`` for the packed variable-length layout.</span>
+<span class="sd">        Returns a tensor of the same shape as ``u``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">in_seqlen</span> <span class="o">=</span> <span class="n">seqlen</span>
+        <span class="k">if</span> <span class="n">seqlen</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Packed layout only needs the sequence length for the reshape;</span>
+            <span class="c1"># this block never uses the batch size downstream.</span>
+            <span class="n">seqlen</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+        <span class="n">proj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">in_proj</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">in_seqlen</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">proj</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">proj</span><span class="p">,</span> <span class="s2">&quot;(b l) d -&gt; b l d&quot;</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">seqlen</span><span class="p">)</span>
+
+        <span class="c1"># Cast to float32 first so a fp16 checkpoint cannot yield A = -inf.</span>
+        <span class="n">A_mat</span> <span class="o">=</span> <span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A_log</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt_limit</span> <span class="o">==</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">)):</span>
+            <span class="n">dt_limit_kw</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">dt_limit_kw</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">dt_limit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dt_limit</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_mem_eff_path</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">mamba_split_conv1d_scan_combined</span><span class="p">(</span>
+                <span class="n">proj</span><span class="p">,</span>
+                <span class="n">rearrange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="s2">&quot;d 1 w -&gt; d w&quot;</span><span class="p">),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="o">.</span><span class="n">bias</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dt_bias</span><span class="p">,</span>
+                <span class="n">A_mat</span><span class="p">,</span>
+                <span class="n">D</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">rearrange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">D</span><span class="p">,</span> <span class="s2">&quot;(h p) -&gt; h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span>
+                    <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">D</span>
+                <span class="p">),</span>
+                <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunk_size</span><span class="p">,</span>
+                <span class="n">seq_idx</span><span class="o">=</span><span class="n">seq_idx</span><span class="p">,</span>
+                <span class="n">activation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">,</span>
+                <span class="n">rmsnorm_weight</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">weight</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmsnorm</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">rmsnorm_eps</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">eps</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmsnorm</span> <span class="k">else</span> <span class="mf">1e-6</span><span class="p">,</span>
+                <span class="n">outproj_weight</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span>
+                <span class="n">outproj_bias</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span><span class="o">.</span><span class="n">bias</span><span class="p">,</span>
+                <span class="n">headdim</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">,</span>
+                <span class="n">ngroups</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">,</span>
+                <span class="n">norm_before_gate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">norm_before_gate</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">dt_limit_kw</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">in_seqlen</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s2">&quot;b l d -&gt; (b l) d&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">process_group</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">reduce_fn</span> <span class="o">=</span> <span class="n">reduce_scatter</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sequence_parallel</span> <span class="k">else</span> <span class="n">all_reduce</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="n">reduce_fn</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">process_group</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">mlp_w</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">proj</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span>
+                <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span>
+                <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span>
+            <span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">gate0</span><span class="p">,</span> <span class="n">val0</span><span class="p">,</span> <span class="n">gate</span><span class="p">,</span> <span class="n">xc</span><span class="p">,</span> <span class="n">dt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
+                <span class="n">proj</span><span class="p">,</span>
+                <span class="p">[</span>
+                    <span class="n">mlp_w</span><span class="p">,</span>
+                    <span class="n">mlp_w</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">nheads</span><span class="p">,</span>
+                <span class="p">],</span>
+                <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="ow">in</span> <span class="p">[</span>
+                <span class="s2">&quot;silu&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;swish&quot;</span><span class="p">,</span>
+            <span class="p">],</span> <span class="s2">&quot;activation must be &#39;silu&#39; or &#39;swish&#39;&quot;</span>
+            <span class="k">if</span> <span class="n">causal_conv1d_fn</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;silu&quot;</span><span class="p">,</span> <span class="s2">&quot;swish&quot;</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">seq_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                        <span class="s2">&quot;varlen conv1d requires the causal-conv1d package; &quot;</span>
+                        <span class="s2">&quot;pip install causal-conv1d&quot;</span>
+                    <span class="p">)</span>
+                <span class="n">xc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">act</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="p">(</span><span class="n">xc</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span>
+                        <span class="p">:,</span> <span class="p">:</span> <span class="o">-</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_conv</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="p">]</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">xc</span> <span class="o">=</span> <span class="n">causal_conv1d_fn</span><span class="p">(</span>
+                    <span class="n">xc</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+                    <span class="n">rearrange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="s2">&quot;d 1 w -&gt; d w&quot;</span><span class="p">),</span>
+                    <span class="n">bias</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1d</span><span class="o">.</span><span class="n">bias</span><span class="p">,</span>
+                    <span class="n">activation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">,</span>
+                    <span class="n">seq_idx</span><span class="o">=</span><span class="n">seq_idx</span><span class="p">,</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+            <span class="n">xs</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
+                <span class="n">xc</span><span class="p">,</span>
+                <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">d_ssm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_state</span><span class="p">],</span>
+                <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">yy</span> <span class="o">=</span> <span class="n">mamba_chunk_scan_combined</span><span class="p">(</span>
+                <span class="n">rearrange</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="s2">&quot;b l (h p) -&gt; b l h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">),</span>
+                <span class="n">dt</span><span class="p">,</span>
+                <span class="n">A_mat</span><span class="p">,</span>
+                <span class="n">rearrange</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="s2">&quot;b l (g n) -&gt; b l g n&quot;</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">),</span>
+                <span class="n">rearrange</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="s2">&quot;b l (g n) -&gt; b l g n&quot;</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ngroups</span><span class="p">),</span>
+                <span class="n">chunk_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">chunk_size</span><span class="p">,</span>
+                <span class="n">D</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">rearrange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">D</span><span class="p">,</span> <span class="s2">&quot;(h p) -&gt; h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_has_hdim</span>
+                    <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">D</span>
+                <span class="p">),</span>
+                <span class="n">z</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">rearrange</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="s2">&quot;b l (h p) -&gt; b l h p&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">headdim</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmsnorm</span>
+                    <span class="k">else</span> <span class="kc">None</span>
+                <span class="p">),</span>
+                <span class="n">dt_bias</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dt_bias</span><span class="p">,</span>
+                <span class="n">dt_softplus</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">seq_idx</span><span class="o">=</span><span class="n">seq_idx</span><span class="p">,</span>
+                <span class="n">cu_seqlens</span><span class="o">=</span><span class="n">cu_seqlens</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">dt_limit_kw</span><span class="p">,</span>
+                <span class="n">return_final_states</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">return_varlen_states</span><span class="o">=</span><span class="n">cu_seqlens</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">yy</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">yy</span><span class="p">,</span> <span class="s2">&quot;b l h p -&gt; b l (h p)&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmsnorm</span><span class="p">:</span>
+                <span class="n">yy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">yy</span><span class="p">,</span> <span class="n">gate</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mlp_w</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">yy</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">F</span><span class="o">.</span><span class="n">silu</span><span class="p">(</span><span class="n">gate0</span><span class="p">)</span> <span class="o">*</span> <span class="n">val0</span><span class="p">,</span> <span class="n">yy</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">in_seqlen</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">yy</span> <span class="o">=</span> <span class="n">rearrange</span><span class="p">(</span><span class="n">yy</span><span class="p">,</span> <span class="s2">&quot;b l d -&gt; (b l) d&quot;</span><span class="p">)</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span><span class="p">(</span><span class="n">yy</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">res</span></div>
+</div>
+
+
+
+<span class="c1"># ===== mamba-lineage END</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Chao Song, Chaoqun Feng
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024, All authors of TrajDL.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

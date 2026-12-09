@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TrajDL &#8212; TrajDL 0.1.0 documentation</title>
+    <title>TrajDL &#8212; TrajDL 0.2.0a1 documentation</title>
   
   
   
@@ -30,9 +30,9 @@
   <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -42,12 +42,12 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=a1637f0b"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/documentation_options.js?v=7906e006"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/trajdl/trajdl';</script>
     <link rel="icon" href="../../_static/favicon.ico"/>
@@ -175,10 +175,12 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../data/index.html">Data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../data/sequence_and_dataset.html">Sequence and Dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../data/open_source_dataset.html">Open Source Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data/data_manipulation.html">Data Manipulation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../tools/index.html">Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../tools/grid.html">Grid System</a></li>
+
 <li class="toctree-l2"><a class="reference internal" href="../../tools/tokenizer.html">Tokenizer</a></li>
 </ul>
 </details></li>
@@ -188,8 +190,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../training/lightning_cli.html">LightningCLI</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/index.html">Evaluation</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/rank_metrics.html">Rank and Hit Ratio Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/classification_metrics.html">Classification Metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../evaluation/metric_semantic_algebra.html">Metric Semantic Algebra (the Four-Semantics Table)</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../advanced/index.html">Advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../advanced/arrow.html">BaseArrowDataSet</a></li>
+
 </ul>
 </details></li>
 </ul>
@@ -199,53 +210,127 @@
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tuler.html">TULER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/t2vec.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/gmvsae.html">GM-VSAE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/blue.html">BLUE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/ctle.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/deepmove.html">DeepMove</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/stlstm.html">HST-LSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/tale.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajcl.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trajmamba.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/transfertraj.html">TransferTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/trjsr.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../available_algorithms/unitraj.html">UniTraj</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Hands-on Example</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Hands-On Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/t2vec_example.html">T2VEC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/gmvsae_example.html">GMVSAE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/stlstm_example.html">STLSTM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/ctle_example.html">CTLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tuler_example.html">TULER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/deepmove_example.html">DeepMove</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/tale_example.html">TALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajcl_example.html">TrajCL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trjsr_example.html">TrjSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/unitraj_example.html">UniTraj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/trajmamba_example.html">TrajMamba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/transfertraj_example.html">TransferTraj</a></li>
 </ul>
 </details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📔 Supplementary</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../supplementary/benchmarking.html">Benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supplementary/changelog.html">ChangeLog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supplementary/references.html">Scientific Articles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">📏 API Docs</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">TrajDL</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.algorithms.html">trajdl.algorithms package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.embedding.html">trajdl.algorithms.blue.embedding module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.lightning.html">trajdl.algorithms.blue.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.model.html">trajdl.algorithms.blue.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.base.html">trajdl.algorithms.embeddings.base module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.ctle.html">trajdl.algorithms.embeddings.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.position.html">trajdl.algorithms.embeddings.position module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.tale.html">trajdl.algorithms.embeddings.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.w2v.html">trajdl.algorithms.embeddings.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.framework.html">trajdl.algorithms.framework package</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.erpp.html">trajdl.algorithms.loc_pred.erpp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.gru.html">trajdl.algorithms.loc_pred.gru module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.rnn.html">trajdl.algorithms.loc_pred.rnn module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.stlstm.html">trajdl.algorithms.loc_pred.stlstm module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.encoder.html">trajdl.algorithms.trajcl.encoder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.moco.html">trajdl.algorithms.trajcl.moco module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.model.html">trajdl.algorithms.trajcl.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.trajsimi.html">trajdl.algorithms.trajcl.trajsimi module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.embed.html">trajdl.algorithms.trajmamba.embed module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.encode.html">trajdl.algorithms.trajmamba.encode module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.feature_layout.html">trajdl.algorithms.trajmamba.feature_layout module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.framework.html">trajdl.algorithms.trajmamba.framework module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.helpers.html">trajdl.algorithms.trajmamba.helpers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba2_core.html">trajdl.algorithms.trajmamba.mamba2_core module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.mamba_block.html">trajdl.algorithms.trajmamba.mamba_block module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.predictor.html">trajdl.algorithms.trajmamba.predictor module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.search.html">trajdl.algorithms.trajmamba.search module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajclip.html">trajdl.algorithms.trajmamba.trajclip module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.trajectory_mamba.html">trajdl.algorithms.trajmamba.trajectory_mamba module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.layers.html">trajdl.algorithms.transfertraj.layers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.lightning.html">trajdl.algorithms.transfertraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.model.html">trajdl.algorithms.transfertraj.model module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.point_state.html">trajdl.algorithms.transfertraj.point_state module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trjsr.model.html">trajdl.algorithms.trjsr.model module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.lightning.html">trajdl.algorithms.unitraj.lightning module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.model.html">trajdl.algorithms.unitraj.model module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.abstract.html">trajdl.algorithms.abstract module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.ctle.html">trajdl.algorithms.ctle module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.common.html">trajdl.common package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.common.enum.html">trajdl.common.enum module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.common.samples.html">trajdl.common.samples module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.stats.html">trajdl.common.stats module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.datasets.html">trajdl.datasets package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.arrow.html">trajdl.datasets.arrow package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.ext.html">trajdl.datasets.arrow.ext package</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.abstract.html">trajdl.datasets.arrow.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.builder.html">trajdl.datasets.arrow.builder module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.convert.html">trajdl.datasets.arrow.convert module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.locseq.html">trajdl.datasets.arrow.locseq module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.schema.html">trajdl.datasets.arrow.schema module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.arrow.traj.html">trajdl.datasets.arrow.traj module</a></li>
@@ -253,37 +338,69 @@
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.base.html">trajdl.datasets.base package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.abstract.html">trajdl.datasets.base.abstract module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.locseq.html">trajdl.datasets.base.locseq module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.base.traj.html">trajdl.datasets.base.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.modules.html">trajdl.datasets.modules package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.abstract.html">trajdl.datasets.modules.abstract module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.blue.html">trajdl.datasets.modules.blue module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.ctle.html">trajdl.datasets.modules.ctle module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.deepmove.html">trajdl.datasets.modules.deepmove module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.gmvsae.html">trajdl.datasets.modules.gmvsae module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.hier.html">trajdl.datasets.modules.hier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.loc_pred.html">trajdl.datasets.modules.loc_pred module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.stlstm.html">trajdl.datasets.modules.stlstm module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.t2vec.html">trajdl.datasets.modules.t2vec module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tale.html">trajdl.datasets.modules.tale module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajcl.html">trajdl.datasets.modules.trajcl module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajmamba.html">trajdl.datasets.modules.trajmamba module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trajsimi.html">trajdl.datasets.modules.trajsimi module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.transfertraj.html">trajdl.datasets.modules.transfertraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.trjsr.html">trajdl.datasets.modules.trjsr module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.tuler.html">trajdl.datasets.modules.tuler module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj.html">trajdl.datasets.modules.unitraj module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_convert.html">trajdl.datasets.modules.unitraj_convert module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.unitraj_legacy.html">trajdl.datasets.modules.unitraj_legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.modules.w2v.html">trajdl.datasets.modules.w2v module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.open_source.html">trajdl.datasets.open_source package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf.html">trajdl.datasets.open_source.conf module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_base.html">trajdl.datasets.open_source.conf_base module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_foursquare.html">trajdl.datasets.open_source.conf_foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_gowalla.html">trajdl.datasets.open_source.conf_gowalla module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_porto.html">trajdl.datasets.open_source.conf_porto module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_unite.html">trajdl.datasets.open_source.conf_unite module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.conf_worldtrace.html">trajdl.datasets.open_source.conf_worldtrace module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.foursquare.html">trajdl.datasets.open_source.foursquare module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.h5_frame.html">trajdl.datasets.open_source.h5_frame module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hasher.html">trajdl.datasets.open_source.hasher module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.hub.html">trajdl.datasets.open_source.hub module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.names.html">trajdl.datasets.open_source.names module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.pek.html">trajdl.datasets.open_source.pek module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.tale_reproduction.html">trajdl.datasets.open_source.tale_reproduction module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.transfertraj_assets.html">trajdl.datasets.open_source.transfertraj_assets module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.utils.html">trajdl.datasets.open_source.utils module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.open_source.worldtrace.html">trajdl.datasets.open_source.worldtrace module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="trajdl.datasets.sampler.html">trajdl.datasets.sampler package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.bucket.html">trajdl.datasets.sampler.bucket module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.session.html">trajdl.datasets.sampler.session module</a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.sampler.t2vec.html">trajdl.datasets.sampler.t2vec module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.split.html">trajdl.datasets.split module</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.evaluation.html">trajdl.evaluation package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.grid.html">trajdl.grid package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.base.html">trajdl.grid.base module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.dataset.html">trajdl.grid.dataset module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.loss.html">trajdl.loss package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -292,22 +409,38 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.metrics.html">trajdl.metrics package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.acc.html">trajdl.metrics.acc module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.classification.html">trajdl.metrics.classification module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.detection.html">trajdl.metrics.detection module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.rank.html">trajdl.metrics.rank module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.tul.html">trajdl.metrics.tul module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.processors.html">trajdl.processors package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.processors.base.html">trajdl.processors.base module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.tokenizers.html">trajdl.tokenizers package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.t2vec.html">trajdl.tokenizers.t2vec module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="trajdl.utils.html">trajdl.utils package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.geo.html">trajdl.utils.geo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.path_params.html">trajdl.utils.path_params module</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.utils.traj.html">trajdl.utils.traj module</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.logging_setup.html">trajdl.logging_setup module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a></li>
 </ul>
 </details></li>
 </ul>
@@ -455,7 +588,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -479,7 +612,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -517,53 +650,35 @@
                   
   <section id="module-trajdl">
 <span id="trajdl"></span><h1>TrajDL<a class="headerlink" href="#module-trajdl" title="Link to this heading">#</a></h1>
+<p>TrajDL: a Python toolbox for trajectory deep learning.</p>
+<p>Product progress and information lines are emitted through the <code class="docutils literal notranslate"><span class="pre">trajdl</span></code>
+logger (configured here at import time with a message-only <code class="docutils literal notranslate"><span class="pre">stdout</span></code>
+handler), because cloud batch-job containers only capture the process’
+standard output. The logger also propagates to the root logger, so a host
+application with its own root handler may render a line twice.</p>
+<p>Silence or re-level it with standard <code class="docutils literal notranslate"><span class="pre">logging</span></code> calls, for example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;trajdl&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>  <span class="c1"># keep warnings/errors</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="trajdl.logging_setup.html#trajdl.logging_setup.configure" title="trajdl.logging_setup.configure"><code class="xref py py-func docutils literal notranslate"><span class="pre">trajdl.logging_setup.configure()</span></code></a> is an equivalent route.
+<code class="docutils literal notranslate"><span class="pre">configure(level=...)</span></code> always takes effect, but its <code class="docutils literal notranslate"><span class="pre">stream</span></code> argument is
+honoured only on first attachment: after <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">trajdl</span></code> the <code class="docutils literal notranslate"><span class="pre">trajdl</span></code>
+logger already owns the stdout handler, so a later <code class="docutils literal notranslate"><span class="pre">configure(stream=...)</span></code>
+silently keeps that handler and its stream. To send records elsewhere, attach
+your own handler or use a fresh <code class="docutils literal notranslate"><span class="pre">logger_name</span></code>.</p>
 <section id="subpackages">
 <h2>1.&nbsp;&nbsp;Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading">#</a></h2>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.algorithms.html">trajdl.algorithms package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE"><code class="docutils literal notranslate"><span class="pre">GMVSAE</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.abnormal_detect"><code class="docutils literal notranslate"><span class="pre">GMVSAE.abnormal_detect()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.compute_loss"><code class="docutils literal notranslate"><span class="pre">GMVSAE.compute_loss()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.decode"><code class="docutils literal notranslate"><span class="pre">GMVSAE.decode()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.forward"><code class="docutils literal notranslate"><span class="pre">GMVSAE.forward()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.generate_z"><code class="docutils literal notranslate"><span class="pre">GMVSAE.generate_z()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.init_decoder_state_for_inference"><code class="docutils literal notranslate"><span class="pre">GMVSAE.init_decoder_state_for_inference()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.init_from_pretrained_ckpt"><code class="docutils literal notranslate"><span class="pre">GMVSAE.init_from_pretrained_ckpt()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.mem_num"><code class="docutils literal notranslate"><span class="pre">GMVSAE.mem_num</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.training_step"><code class="docutils literal notranslate"><span class="pre">GMVSAE.training_step()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.GMVSAE.validation_step"><code class="docutils literal notranslate"><span class="pre">GMVSAE.validation_step()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.HIER"><code class="docutils literal notranslate"><span class="pre">HIER</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.HIER.forward"><code class="docutils literal notranslate"><span class="pre">HIER.forward()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.HIER.forward_with_loss"><code class="docutils literal notranslate"><span class="pre">HIER.forward_with_loss()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.HIER.loss_reduction"><code class="docutils literal notranslate"><span class="pre">HIER.loss_reduction</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.HIER.training_step"><code class="docutils literal notranslate"><span class="pre">HIER.training_step()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.HIER.validation_step"><code class="docutils literal notranslate"><span class="pre">HIER.validation_step()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.T2VEC"><code class="docutils literal notranslate"><span class="pre">T2VEC</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.T2VEC.compute_loss"><code class="docutils literal notranslate"><span class="pre">T2VEC.compute_loss()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.T2VEC.encode"><code class="docutils literal notranslate"><span class="pre">T2VEC.encode()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.T2VEC.forward"><code class="docutils literal notranslate"><span class="pre">T2VEC.forward()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.T2VEC.training_step"><code class="docutils literal notranslate"><span class="pre">T2VEC.training_step()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.T2VEC.validation_step"><code class="docutils literal notranslate"><span class="pre">T2VEC.validation_step()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER"><code class="docutils literal notranslate"><span class="pre">TULER</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.compute_loss"><code class="docutils literal notranslate"><span class="pre">TULER.compute_loss()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.forward"><code class="docutils literal notranslate"><span class="pre">TULER.forward()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.on_test_epoch_end"><code class="docutils literal notranslate"><span class="pre">TULER.on_test_epoch_end()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.on_test_epoch_start"><code class="docutils literal notranslate"><span class="pre">TULER.on_test_epoch_start()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.on_validation_epoch_end"><code class="docutils literal notranslate"><span class="pre">TULER.on_validation_epoch_end()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.on_validation_epoch_start"><code class="docutils literal notranslate"><span class="pre">TULER.on_validation_epoch_start()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.test_step"><code class="docutils literal notranslate"><span class="pre">TULER.test_step()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.training_step"><code class="docutils literal notranslate"><span class="pre">TULER.training_step()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.html#trajdl.algorithms.TULER.validation_step"><code class="docutils literal notranslate"><span class="pre">TULER.validation_step()</span></code></a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.algorithms.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.blue.html">trajdl.algorithms.blue package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.blue.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.distance.html">trajdl.algorithms.distance package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.embeddings.html">trajdl.algorithms.embeddings package</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.embeddings.html#submodules">Submodules</a></li>
 </ul>
@@ -574,6 +689,27 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.loc_pred.html">trajdl.algorithms.loc_pred package</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.loc_pred.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.trajcl.html">trajdl.algorithms.trajcl package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajcl.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.trajmamba.html">trajdl.algorithms.trajmamba package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trajmamba.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.transfertraj.html">trajdl.algorithms.transfertraj package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.html#trajdl.algorithms.transfertraj.coord_transform_GPS_UTM"><code class="docutils literal notranslate"><span class="pre">coord_transform_GPS_UTM()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.transfertraj.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.trjsr.html">trajdl.algorithms.trjsr package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.trjsr.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.unitraj.html">trajdl.algorithms.unitraj package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.unitraj.html#submodules">Submodules</a></li>
 </ul>
 </li>
 </ul>
@@ -588,6 +724,15 @@
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.ctle.html#trajdl.algorithms.ctle.MaskedLM"><code class="docutils literal notranslate"><span class="pre">MaskedLM</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.deepmove.html">trajdl.algorithms.deepmove module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.deepmove.html#trajdl.algorithms.deepmove.DeepMoveAttention"><code class="docutils literal notranslate"><span class="pre">DeepMoveAttention</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.deepmove.html#trajdl.algorithms.deepmove.DeepMoveTrainingFramework"><code class="docutils literal notranslate"><span class="pre">DeepMoveTrainingFramework</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.deepmove.html#trajdl.algorithms.deepmove.TrajPreAttnAvgLongUser"><code class="docutils literal notranslate"><span class="pre">TrajPreAttnAvgLongUser</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.deepmove.html#trajdl.algorithms.deepmove.TrajPreLocalAttnLong"><code class="docutils literal notranslate"><span class="pre">TrajPreLocalAttnLong</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.deepmove.html#trajdl.algorithms.deepmove.TrajPreSimple"><code class="docutils literal notranslate"><span class="pre">TrajPreSimple</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.deepmove.html#trajdl.algorithms.deepmove.markov"><code class="docutils literal notranslate"><span class="pre">markov()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.gmvsae.html">trajdl.algorithms.gmvsae module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.gmvsae.html#trajdl.algorithms.gmvsae.Decoder"><code class="docutils literal notranslate"><span class="pre">Decoder</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.gmvsae.html#trajdl.algorithms.gmvsae.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
@@ -595,10 +740,8 @@
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.gmvsae.html#trajdl.algorithms.gmvsae.LatentSpace"><code class="docutils literal notranslate"><span class="pre">LatentSpace</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.hier.html">trajdl.algorithms.hier module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.hier.html#trajdl.algorithms.hier.HIER"><code class="docutils literal notranslate"><span class="pre">HIER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.hier.html#trajdl.algorithms.hier.HIEREmbedding"><code class="docutils literal notranslate"><span class="pre">HIEREmbedding</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.hier.html#trajdl.algorithms.hier.HIERSpatialEmbedding"><code class="docutils literal notranslate"><span class="pre">HIERSpatialEmbedding</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.outputs.html">trajdl.algorithms.outputs module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.outputs.html#trajdl.algorithms.outputs.TrajectoryEncoderOutput"><code class="docutils literal notranslate"><span class="pre">TrajectoryEncoderOutput</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.t2vec.html">trajdl.algorithms.t2vec module</a><ul>
@@ -609,8 +752,16 @@
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.t2vec.html#trajdl.algorithms.t2vec.T2VECEncoder"><code class="docutils literal notranslate"><span class="pre">T2VECEncoder</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tale.html">trajdl.algorithms.tale module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.tale.html#trajdl.algorithms.tale.TaleTrainingFramework"><code class="docutils literal notranslate"><span class="pre">TaleTrainingFramework</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.tuler.html">trajdl.algorithms.tuler module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.tuler.html#trajdl.algorithms.tuler.TULER"><code class="docutils literal notranslate"><span class="pre">TULER</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.algorithms.w2v.html">trajdl.algorithms.w2v module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.algorithms.w2v.html#trajdl.algorithms.w2v.W2VTrainingFramework"><code class="docutils literal notranslate"><span class="pre">W2VTrainingFramework</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -624,16 +775,31 @@
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.BaseEnum"><code class="docutils literal notranslate"><span class="pre">BaseEnum</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.LossEnum"><code class="docutils literal notranslate"><span class="pre">LossEnum</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.Mode"><code class="docutils literal notranslate"><span class="pre">Mode</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.OpenSourceDatasetEnum"><code class="docutils literal notranslate"><span class="pre">OpenSourceDatasetEnum</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.RNNEnum"><code class="docutils literal notranslate"><span class="pre">RNNEnum</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.ReturnASEnum"><code class="docutils literal notranslate"><span class="pre">ReturnASEnum</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.SeqType"><code class="docutils literal notranslate"><span class="pre">SeqType</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.enum.html#trajdl.common.enum.TokenEnum"><code class="docutils literal notranslate"><span class="pre">TokenEnum</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.common.samples.html">trajdl.common.samples module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.BluePretrainSample"><code class="docutils literal notranslate"><span class="pre">BluePretrainSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.CtlePretrainSample"><code class="docutils literal notranslate"><span class="pre">CtlePretrainSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.DeepMoveSample"><code class="docutils literal notranslate"><span class="pre">DeepMoveSample</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.GMVSAESample"><code class="docutils literal notranslate"><span class="pre">GMVSAESample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.NextLocPredSample"><code class="docutils literal notranslate"><span class="pre">NextLocPredSample</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.STLSTMSample"><code class="docutils literal notranslate"><span class="pre">STLSTMSample</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.T2VECSample"><code class="docutils literal notranslate"><span class="pre">T2VECSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.TALEPretrainSample"><code class="docutils literal notranslate"><span class="pre">TALEPretrainSample</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.TULERSample"><code class="docutils literal notranslate"><span class="pre">TULERSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.TrajCLSample"><code class="docutils literal notranslate"><span class="pre">TrajCLSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.TrajSimiSample"><code class="docutils literal notranslate"><span class="pre">TrajSimiSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.TransferTrajSample"><code class="docutils literal notranslate"><span class="pre">TransferTrajSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.TrjSRSample"><code class="docutils literal notranslate"><span class="pre">TrjSRSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.samples.html#trajdl.common.samples.UniTrajSample"><code class="docutils literal notranslate"><span class="pre">UniTrajSample</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.common.stats.html">trajdl.common.stats module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.common.stats.html#trajdl.common.stats.TrajCoordStandardStats"><code class="docutils literal notranslate"><span class="pre">TrajCoordStandardStats</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -665,17 +831,143 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.datasets.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.datasets.split.html">trajdl.datasets.split module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.split.html#trajdl.datasets.split.split_checkins_by_global_day"><code class="docutils literal notranslate"><span class="pre">split_checkins_by_global_day()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.split.html#trajdl.datasets.split.split_locseq_by_day"><code class="docutils literal notranslate"><span class="pre">split_locseq_by_day()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.split.html#trajdl.datasets.split.split_sessions_by_user"><code class="docutils literal notranslate"><span class="pre">split_sessions_by_user()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.split.html#trajdl.datasets.split.to_session_prefixes"><code class="docutils literal notranslate"><span class="pre">to_session_prefixes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.split.html#trajdl.datasets.split.to_sessions"><code class="docutils literal notranslate"><span class="pre">to_sessions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.datasets.split.html#trajdl.datasets.split.to_user_sequences"><code class="docutils literal notranslate"><span class="pre">to_user_sequences()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.evaluation.html">trajdl.evaluation package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.evaluation.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.adapters.html">trajdl.evaluation.adapters module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.adapters.html#trajdl.evaluation.adapters.CtleEncoder"><code class="docutils literal notranslate"><span class="pre">CtleEncoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.adapters.html#trajdl.evaluation.adapters.GmvsaeEncoder"><code class="docutils literal notranslate"><span class="pre">GmvsaeEncoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.adapters.html#trajdl.evaluation.adapters.T2vecEncoder"><code class="docutils literal notranslate"><span class="pre">T2vecEncoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.adapters.html#trajdl.evaluation.adapters.TaleEncoder"><code class="docutils literal notranslate"><span class="pre">TaleEncoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.adapters.html#trajdl.evaluation.adapters.TrajclEncoder"><code class="docutils literal notranslate"><span class="pre">TrajclEncoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.adapters.html#trajdl.evaluation.adapters.TransferTrajEncoder"><code class="docutils literal notranslate"><span class="pre">TransferTrajEncoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.adapters.html#trajdl.evaluation.adapters.UnitrajEncoder"><code class="docutils literal notranslate"><span class="pre">UnitrajEncoder</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.downstream.html">trajdl.evaluation.downstream module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.DownstreamAdapter"><code class="docutils literal notranslate"><span class="pre">DownstreamAdapter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.EmbeddingBatch"><code class="docutils literal notranslate"><span class="pre">EmbeddingBatch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.EmbeddingSource"><code class="docutils literal notranslate"><span class="pre">EmbeddingSource</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.FinetuneHead"><code class="docutils literal notranslate"><span class="pre">FinetuneHead</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.FullTrajectory"><code class="docutils literal notranslate"><span class="pre">FullTrajectory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.ProbingHead"><code class="docutils literal notranslate"><span class="pre">ProbingHead</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.RetrievalHead"><code class="docutils literal notranslate"><span class="pre">RetrievalHead</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.TruncateLastK"><code class="docutils literal notranslate"><span class="pre">TruncateLastK</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.classification_metrics"><code class="docutils literal notranslate"><span class="pre">classification_metrics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.regression_metrics"><code class="docutils literal notranslate"><span class="pre">regression_metrics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.downstream.html#trajdl.evaluation.downstream.retrieval_hit_rate"><code class="docutils literal notranslate"><span class="pre">retrieval_hit_rate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.encoders.html">trajdl.evaluation.encoders module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.encoders.html#trajdl.evaluation.encoders.UniTEEncoderAdapter"><code class="docutils literal notranslate"><span class="pre">UniTEEncoderAdapter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.encoders.html#trajdl.evaluation.encoders.register_embedding_source"><code class="docutils literal notranslate"><span class="pre">register_embedding_source()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.encoders.html#trajdl.evaluation.encoders.resolve_device"><code class="docutils literal notranslate"><span class="pre">resolve_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.encoders.html#trajdl.evaluation.encoders.to_numpy"><code class="docutils literal notranslate"><span class="pre">to_numpy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.similarity.html">trajdl.evaluation.similarity module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.similarity.html#trajdl.evaluation.similarity.DistanceMetric"><code class="docutils literal notranslate"><span class="pre">DistanceMetric</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.similarity.html#trajdl.evaluation.similarity.RetrievalResult"><code class="docutils literal notranslate"><span class="pre">RetrievalResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.similarity.html#trajdl.evaluation.similarity.SimilarityRetrievalEvaluator"><code class="docutils literal notranslate"><span class="pre">SimilarityRetrievalEvaluator</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.tasks.html">trajdl.evaluation.tasks module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.DegenerateCorpusError"><code class="docutils literal notranslate"><span class="pre">DegenerateCorpusError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.TokenTaskSamples"><code class="docutils literal notranslate"><span class="pre">TokenTaskSamples</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.build_classification"><code class="docutils literal notranslate"><span class="pre">build_classification()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.build_destination"><code class="docutils literal notranslate"><span class="pre">build_destination()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.build_search_indices"><code class="docutils literal notranslate"><span class="pre">build_search_indices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.build_search_inputs"><code class="docutils literal notranslate"><span class="pre">build_search_inputs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.build_task_samples"><code class="docutils literal notranslate"><span class="pre">build_task_samples()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.build_tte"><code class="docutils literal notranslate"><span class="pre">build_tte()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.factorize_label_symbols"><code class="docutils literal notranslate"><span class="pre">factorize_label_symbols()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.load_token_and_ts"><code class="docutils literal notranslate"><span class="pre">load_token_and_ts()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.load_token_seqs"><code class="docutils literal notranslate"><span class="pre">load_token_seqs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.resample_to_k_segments"><code class="docutils literal notranslate"><span class="pre">resample_to_k_segments()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.tasks.html#trajdl.evaluation.tasks.samples_to_embedding_batch"><code class="docutils literal notranslate"><span class="pre">samples_to_embedding_batch()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.evaluation.utils.html">trajdl.evaluation.utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.evaluation.utils.html#trajdl.evaluation.utils.compute_gt_indices_from_labels"><code class="docutils literal notranslate"><span class="pre">compute_gt_indices_from_labels()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.grid.html">trajdl.grid package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.grid.html#submodules">Submodules</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.base.html">trajdl.grid.base module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.grid.base.html#trajdl.grid.base.BaseGridSystem"><code class="docutils literal notranslate"><span class="pre">BaseGridSystem</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.grid.base.html#trajdl.grid.base.SimpleGridSystem"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.adjacent_cell_pairs"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.adjacent_cell_pairs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.boundary"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.boundary</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.column_major"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.column_major</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.coord_to_grid_symbol"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.coord_to_grid_symbol()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.enumerate_grid_symbols"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.enumerate_grid_symbols()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.from_km"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.from_km()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.grid_coord_to_centroid_point"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.grid_coord_to_centroid_point()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.grid_symbol_to_centroid_coord"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.grid_symbol_to_centroid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.grid_symbols_to_centroid_coords"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.grid_symbols_to_centroid_coords()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.in_boundary"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.in_boundary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.in_boundary_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.in_boundary_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.in_boundary_seq"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.in_boundary_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.locate_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.locate_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.locate_in_grid"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.locate_in_grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.locate_in_grid_seq"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.locate_in_grid_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.max_x"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.max_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.max_y"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.max_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.min_x"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.min_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.min_y"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.min_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.num_x_grids"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.num_x_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.num_y_grids"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.num_y_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.step_x"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.step_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.step_y"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.step_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.to_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.to_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.transform_coord_into_grid_coord"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.transform_coord_into_grid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.SimpleGridSystem.transform_coord_into_grid_coord_seq"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.transform_coord_into_grid_coord_seq()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.hierarchy.html">trajdl.grid.hierarchy module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.grid.hierarchy.html#trajdl.grid.hierarchy.HierarchyGridSystem"><code class="docutils literal notranslate"><span class="pre">HierarchyGridSystem</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.boundary"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.boundary</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.coord_to_grid_symbol"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.coord_to_grid_symbol()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.delta"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.delta</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.enumerate_grid_symbols"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.enumerate_grid_symbols()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.grid_coord_to_centroid_point"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.grid_coord_to_centroid_point()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.grid_symbol_to_centroid_coord"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.grid_symbol_to_centroid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.grid_symbols_to_centroid_coords"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.grid_symbols_to_centroid_coords()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.in_boundary"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.in_boundary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.in_boundary_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.in_boundary_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.in_boundary_seq"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.in_boundary_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.locate_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.locate_in_grid"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_in_grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.locate_in_grid_batch"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_in_grid_batch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.locate_in_grid_seq"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_in_grid_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.max_x"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.max_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.max_y"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.max_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.min_x"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.min_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.min_y"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.min_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.num_x_grids"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.num_x_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.num_y_grids"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.num_y_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.to_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.to_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.transform_coord_into_grid_coord"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.transform_coord_into_grid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.html#trajdl.grid.UniformDegreeGridSystem.transform_coord_into_grid_coord_seq"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.transform_coord_into_grid_coord_seq()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.grid.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.grid.dataset.html">trajdl.grid.dataset module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.grid.dataset.html#trajdl.grid.dataset.fit_boundary"><code class="docutils literal notranslate"><span class="pre">fit_boundary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.grid.dataset.html#trajdl.grid.dataset.locate_dataset"><code class="docutils literal notranslate"><span class="pre">locate_dataset()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -698,6 +990,36 @@
 <li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.acc.html#trajdl.metrics.acc.AccMetrics"><code class="docutils literal notranslate"><span class="pre">AccMetrics</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.classification.html">trajdl.metrics.classification module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.classification.html#family-registry">Family registry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.classification.html#parameter-axes-label-set-selection-x-averaging-method">Parameter axes (label-set selection x averaging method)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.classification.html#trajdl.metrics.classification.classification_metrics"><code class="docutils literal notranslate"><span class="pre">classification_metrics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.classification.html#trajdl.metrics.classification.multi_class_f1"><code class="docutils literal notranslate"><span class="pre">multi_class_f1()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.classification.html#trajdl.metrics.classification.multi_cls_evaluation"><code class="docutils literal notranslate"><span class="pre">multi_cls_evaluation()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.detection.html">trajdl.metrics.detection module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.detection.html#trajdl.metrics.detection.auc_score"><code class="docutils literal notranslate"><span class="pre">auc_score()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.loc_pred.html">trajdl.metrics.loc_pred module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.loc_pred.html#trajdl.metrics.loc_pred.macro_classify_metrics"><code class="docutils literal notranslate"><span class="pre">macro_classify_metrics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.loc_pred.html#trajdl.metrics.loc_pred.next_loc_metrics"><code class="docutils literal notranslate"><span class="pre">next_loc_metrics()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.rank.html">trajdl.metrics.rank module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#family-registry">Family registry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.hit_ratio"><code class="docutils literal notranslate"><span class="pre">hit_ratio()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_scores_argsort_trajmamba"><code class="docutils literal notranslate"><span class="pre">mean_rank_scores_argsort_trajmamba()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_t2vec"><code class="docutils literal notranslate"><span class="pre">mean_rank_t2vec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_trajcl"><code class="docutils literal notranslate"><span class="pre">mean_rank_trajcl()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.mean_rank_trjsr"><code class="docutils literal notranslate"><span class="pre">mean_rank_trjsr()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.mr_blue"><code class="docutils literal notranslate"><span class="pre">mr_blue()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.rank_from_distances"><code class="docutils literal notranslate"><span class="pre">rank_from_distances()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.search_metrics"><code class="docutils literal notranslate"><span class="pre">search_metrics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.rank.html#trajdl.metrics.rank.top_n_accuracy"><code class="docutils literal notranslate"><span class="pre">top_n_accuracy()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.metrics.tul.html">trajdl.metrics.tul module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.metrics.tul.html#trajdl.metrics.tul.TULMetrics"><code class="docutils literal notranslate"><span class="pre">TULMetrics</span></code></a></li>
 </ul>
@@ -706,14 +1028,18 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.ops.html">trajdl.ops package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.processors.html">trajdl.processors package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.processors.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.processors.base.html">trajdl.processors.base module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.processors.base.html#trajdl.processors.base.BaseFeatureProcessor"><code class="docutils literal notranslate"><span class="pre">BaseFeatureProcessor</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.tokenizers.html">trajdl.tokenizers package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.tokenizers.html#subpackages">Subpackages</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.slot.html">trajdl.tokenizers.slot package</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.slot.html#trajdl.tokenizers.slot.Bucketizer"><code class="docutils literal notranslate"><span class="pre">Bucketizer</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.tokenizers.html#submodules">Submodules</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.abstract.html">trajdl.tokenizers.abstract module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.abstract.html#trajdl.tokenizers.abstract.AbstractLocSeqTokenizer"><code class="docutils literal notranslate"><span class="pre">AbstractLocSeqTokenizer</span></code></a></li>
@@ -721,8 +1047,26 @@
 <li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.abstract.html#trajdl.tokenizers.abstract.AbstractTrajTokenizer"><code class="docutils literal notranslate"><span class="pre">AbstractTrajTokenizer</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.bucketizers.html">trajdl.tokenizers.bucketizers module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.bucketizers.html#trajdl.tokenizers.bucketizers.Bucketizer"><code class="docutils literal notranslate"><span class="pre">Bucketizer</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.locseq.html">trajdl.tokenizers.locseq module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.locseq.html#trajdl.tokenizers.locseq.LocSeqTokenizer"><code class="docutils literal notranslate"><span class="pre">LocSeqTokenizer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.serialization.html">trajdl.tokenizers.serialization module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#persisted-state-contract">Persisted-state contract</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#module-relocations">Module relocations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#legacy-pickle-loading-explicit-opt-in">Legacy pickle loading (explicit opt-in)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.CODECS"><code class="docutils literal notranslate"><span class="pre">CODECS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.FORMAT_KEY"><code class="docutils literal notranslate"><span class="pre">FORMAT_KEY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.FORMAT_NAME"><code class="docutils literal notranslate"><span class="pre">FORMAT_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.LEGACY_PICKLE_ENV_VAR"><code class="docutils literal notranslate"><span class="pre">LEGACY_PICKLE_ENV_VAR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.RELOCATED_MODULES"><code class="docutils literal notranslate"><span class="pre">RELOCATED_MODULES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.SCHEMA_VERSION"><code class="docutils literal notranslate"><span class="pre">SCHEMA_VERSION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.dumps_tokenizer"><code class="docutils literal notranslate"><span class="pre">dumps_tokenizer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.serialization.html#trajdl.tokenizers.serialization.loads_tokenizer"><code class="docutils literal notranslate"><span class="pre">loads_tokenizer()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.simple.html">trajdl.tokenizers.simple module</a><ul>
@@ -733,21 +1077,35 @@
 <li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.t2vec.html#trajdl.tokenizers.t2vec.T2VECTokenizer"><code class="docutils literal notranslate"><span class="pre">T2VECTokenizer</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.tokenizers.trajcl.html">trajdl.tokenizers.trajcl module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.trajcl.html#trajdl.tokenizers.trajcl.TrajCLTokenizer"><code class="docutils literal notranslate"><span class="pre">TrajCLTokenizer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.tokenizers.trajcl.html#trajdl.tokenizers.trajcl.TrajEncodingResult"><code class="docutils literal notranslate"><span class="pre">TrajEncodingResult</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.utils.html">trajdl.utils package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.dist2weight"><code class="docutils literal notranslate"><span class="pre">dist2weight()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.find_best_checkpoint"><code class="docutils literal notranslate"><span class="pre">find_best_checkpoint()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.get_num_cpus"><code class="docutils literal notranslate"><span class="pre">get_num_cpus()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.load_bucketizer"><code class="docutils literal notranslate"><span class="pre">load_bucketizer()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.load_tokenizer"><code class="docutils literal notranslate"><span class="pre">load_tokenizer()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.tiny_value_of_dtype"><code class="docutils literal notranslate"><span class="pre">tiny_value_of_dtype()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.try_gpu"><code class="docutils literal notranslate"><span class="pre">try_gpu()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#trajdl.utils.valid_lengths_to_mask"><code class="docutils literal notranslate"><span class="pre">valid_lengths_to_mask()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="trajdl.utils.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.callbacks.html">trajdl.utils.callbacks module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.callbacks.html#trajdl.utils.callbacks.EpochLogPrinter"><code class="docutils literal notranslate"><span class="pre">EpochLogPrinter</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.geo.html">trajdl.utils.geo module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.geo.html#trajdl.utils.geo.coord_transform_GPS_UTM"><code class="docutils literal notranslate"><span class="pre">coord_transform_GPS_UTM()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.utils.path_params.html">trajdl.utils.path_params module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.path_params.html#trajdl.utils.path_params.class_path_params"><code class="docutils literal notranslate"><span class="pre">class_path_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.path_params.html#trajdl.utils.path_params.load_class"><code class="docutils literal notranslate"><span class="pre">load_class()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.path_params.html#trajdl.utils.path_params.resolve_checkpoint_hparams"><code class="docutils literal notranslate"><span class="pre">resolve_checkpoint_hparams()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.path_params.html#trajdl.utils.path_params.resolve_declared_paths"><code class="docutils literal notranslate"><span class="pre">resolve_declared_paths()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.path_params.html#trajdl.utils.path_params.resolve_path"><code class="docutils literal notranslate"><span class="pre">resolve_path()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="trajdl.utils.traj.html">trajdl.utils.traj module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="trajdl.utils.traj.html#trajdl.utils.traj.traj_standardize"><code class="docutils literal notranslate"><span class="pre">traj_standardize()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.utils.traj.html#trajdl.utils.traj.trajectory_distortion"><code class="docutils literal notranslate"><span class="pre">trajectory_distortion()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="trajdl.utils.traj.html#trajdl.utils.traj.trajectory_downsampling"><code class="docutils literal notranslate"><span class="pre">trajectory_downsampling()</span></code></a></li>
 </ul>
@@ -764,6 +1122,182 @@
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="trajdl.config.html">trajdl.config module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.logging_setup.html">trajdl.logging_setup module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.logging_setup.html#trajdl.logging_setup.configure"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trajdl.trajdl_rust.html">trajdl.trajdl_rust module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate"><code class="docutils literal notranslate"><span class="pre">Coordinate</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.WebMercator"><code class="docutils literal notranslate"><span class="pre">Coordinate.WebMercator</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.Wgs84"><code class="docutils literal notranslate"><span class="pre">Coordinate.Wgs84</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.from_web_mercator"><code class="docutils literal notranslate"><span class="pre">Coordinate.from_web_mercator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.from_wgs84"><code class="docutils literal notranslate"><span class="pre">Coordinate.from_wgs84()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.to_web_mercator"><code class="docutils literal notranslate"><span class="pre">Coordinate.to_web_mercator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.to_wgs84"><code class="docutils literal notranslate"><span class="pre">Coordinate.to_wgs84()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.x"><code class="docutils literal notranslate"><span class="pre">Coordinate.x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Coordinate.y"><code class="docutils literal notranslate"><span class="pre">Coordinate.y</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.CoordinateSystem"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.CoordinateSystem.WebMercator"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.WebMercator</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.CoordinateSystem.Wgs84"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.Wgs84</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.GridCoord"><code class="docutils literal notranslate"><span class="pre">GridCoord</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.GridCoord.from_grid_symbol"><code class="docutils literal notranslate"><span class="pre">GridCoord.from_grid_symbol()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.GridCoord.grid_symbol"><code class="docutils literal notranslate"><span class="pre">GridCoord.grid_symbol</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.GridCoord.grid_x"><code class="docutils literal notranslate"><span class="pre">GridCoord.grid_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.GridCoord.grid_y"><code class="docutils literal notranslate"><span class="pre">GridCoord.grid_y</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq"><code class="docutils literal notranslate"><span class="pre">LocSeq</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq.d"><code class="docutils literal notranslate"><span class="pre">LocSeq.d</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq.entity_id"><code class="docutils literal notranslate"><span class="pre">LocSeq.entity_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq.from_list"><code class="docutils literal notranslate"><span class="pre">LocSeq.from_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq.o"><code class="docutils literal notranslate"><span class="pre">LocSeq.o</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq.seq"><code class="docutils literal notranslate"><span class="pre">LocSeq.seq</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq.start_ts"><code class="docutils literal notranslate"><span class="pre">LocSeq.start_ts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeq.ts_seq"><code class="docutils literal notranslate"><span class="pre">LocSeq.ts_seq</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeqView"><code class="docutils literal notranslate"><span class="pre">LocSeqView</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeqView.d"><code class="docutils literal notranslate"><span class="pre">LocSeqView.d</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeqView.entity_id"><code class="docutils literal notranslate"><span class="pre">LocSeqView.entity_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeqView.o"><code class="docutils literal notranslate"><span class="pre">LocSeqView.o</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeqView.seq"><code class="docutils literal notranslate"><span class="pre">LocSeqView.seq</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeqView.start_ts"><code class="docutils literal notranslate"><span class="pre">LocSeqView.start_ts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.LocSeqView.ts_seq"><code class="docutils literal notranslate"><span class="pre">LocSeqView.ts_seq</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.expand"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.expand()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.from_list"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.from_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.in_boundary"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.in_boundary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.in_boundary_seq"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.in_boundary_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.max_x"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.max_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.max_y"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.max_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.min_x"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.min_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.min_y"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.min_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.to_list"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.to_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.to_web_mercator"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.to_web_mercator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.RectangleBoundary.to_wgs84"><code class="docutils literal notranslate"><span class="pre">RectangleBoundary.to_wgs84()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SeqType"><code class="docutils literal notranslate"><span class="pre">SeqType</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SeqType.LocSeq"><code class="docutils literal notranslate"><span class="pre">SeqType.LocSeq</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SeqType.Trajectory"><code class="docutils literal notranslate"><span class="pre">SeqType.Trajectory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.adjacent_cell_pairs"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.adjacent_cell_pairs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.boundary"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.boundary</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.column_major"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.column_major</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.coord_to_grid_symbol"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.coord_to_grid_symbol()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.enumerate_grid_symbols"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.enumerate_grid_symbols()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.from_km"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.from_km()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.grid_coord_to_centroid_point"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.grid_coord_to_centroid_point()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.grid_symbol_to_centroid_coord"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.grid_symbol_to_centroid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.grid_symbols_to_centroid_coords"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.grid_symbols_to_centroid_coords()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.in_boundary"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.in_boundary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.in_boundary_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.in_boundary_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.in_boundary_seq"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.in_boundary_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.locate_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.locate_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.locate_in_grid"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.locate_in_grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.locate_in_grid_seq"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.locate_in_grid_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.max_x"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.max_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.max_y"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.max_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.min_x"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.min_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.min_y"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.min_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.num_x_grids"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.num_x_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.num_y_grids"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.num_y_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.step_x"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.step_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.step_y"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.step_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.to_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.to_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.transform_coord_into_grid_coord"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.transform_coord_into_grid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.SimpleGridSystem.transform_coord_into_grid_coord_seq"><code class="docutils literal notranslate"><span class="pre">SimpleGridSystem.transform_coord_into_grid_coord_seq()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory"><code class="docutils literal notranslate"><span class="pre">Trajectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.coord_system"><code class="docutils literal notranslate"><span class="pre">Trajectory.coord_system</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.entity_id"><code class="docutils literal notranslate"><span class="pre">Trajectory.entity_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.from_list"><code class="docutils literal notranslate"><span class="pre">Trajectory.from_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.from_numpy"><code class="docutils literal notranslate"><span class="pre">Trajectory.from_numpy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.seq"><code class="docutils literal notranslate"><span class="pre">Trajectory.seq</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.start_ts"><code class="docutils literal notranslate"><span class="pre">Trajectory.start_ts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.to_numpy"><code class="docutils literal notranslate"><span class="pre">Trajectory.to_numpy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.to_web_mercator"><code class="docutils literal notranslate"><span class="pre">Trajectory.to_web_mercator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.to_wgs84"><code class="docutils literal notranslate"><span class="pre">Trajectory.to_wgs84()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.Trajectory.ts_seq"><code class="docutils literal notranslate"><span class="pre">Trajectory.ts_seq</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView"><code class="docutils literal notranslate"><span class="pre">TrajectoryView</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView.coord_system"><code class="docutils literal notranslate"><span class="pre">TrajectoryView.coord_system</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView.entity_id"><code class="docutils literal notranslate"><span class="pre">TrajectoryView.entity_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView.seq"><code class="docutils literal notranslate"><span class="pre">TrajectoryView.seq</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView.start_ts"><code class="docutils literal notranslate"><span class="pre">TrajectoryView.start_ts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView.to_web_mercator"><code class="docutils literal notranslate"><span class="pre">TrajectoryView.to_web_mercator()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView.to_wgs84"><code class="docutils literal notranslate"><span class="pre">TrajectoryView.to_wgs84()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.TrajectoryView.ts_seq"><code class="docutils literal notranslate"><span class="pre">TrajectoryView.ts_seq</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.boundary"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.boundary</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.coord_to_grid_symbol"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.coord_to_grid_symbol()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.delta"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.delta</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.enumerate_grid_symbols"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.enumerate_grid_symbols()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.grid_coord_to_centroid_point"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.grid_coord_to_centroid_point()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.grid_symbol_to_centroid_coord"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.grid_symbol_to_centroid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.grid_symbols_to_centroid_coords"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.grid_symbols_to_centroid_coords()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.in_boundary"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.in_boundary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.in_boundary_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.in_boundary_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.in_boundary_seq"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.in_boundary_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.locate_by_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_by_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.locate_in_grid"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_in_grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.locate_in_grid_batch"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_in_grid_batch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.locate_in_grid_seq"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.locate_in_grid_seq()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.max_x"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.max_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.max_y"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.max_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.min_x"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.min_x</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.min_y"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.min_y</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.num_x_grids"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.num_x_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.num_y_grids"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.num_y_grids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.to_grid_coordinate"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.to_grid_coordinate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.transform_coord_into_grid_coord"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.transform_coord_into_grid_coord()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.UniformDegreeGridSystem.transform_coord_into_grid_coord_seq"><code class="docutils literal notranslate"><span class="pre">UniformDegreeGridSystem.transform_coord_into_grid_coord_seq()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.batch_downsample_and_distort"><code class="docutils literal notranslate"><span class="pre">batch_downsample_and_distort()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.bucketize"><code class="docutils literal notranslate"><span class="pre">bucketize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.build_loc_seq_record_batch_py"><code class="docutils literal notranslate"><span class="pre">build_loc_seq_record_batch_py()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.build_tale_huffman_forest"><code class="docutils literal notranslate"><span class="pre">build_tale_huffman_forest()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.build_traj_record_batch_py"><code class="docutils literal notranslate"><span class="pre">build_traj_record_batch_py()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.collect_token_symbols_for_trajcl"><code class="docutils literal notranslate"><span class="pre">collect_token_symbols_for_trajcl()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.consecutive_deltas"><code class="docutils literal notranslate"><span class="pre">consecutive_deltas()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.convert_coords_to_locseq"><code class="docutils literal notranslate"><span class="pre">convert_coords_to_locseq()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.convert_traj_to_locseq_with_coords"><code class="docutils literal notranslate"><span class="pre">convert_traj_to_locseq_with_coords()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.count_locations"><code class="docutils literal notranslate"><span class="pre">count_locations()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.count_locations_for_t2vec"><code class="docutils literal notranslate"><span class="pre">count_locations_for_t2vec()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.distort"><code class="docutils literal notranslate"><span class="pre">distort()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.distort_split_traj"><code class="docutils literal notranslate"><span class="pre">distort_split_traj()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.downsample_split_traj"><code class="docutils literal notranslate"><span class="pre">downsample_split_traj()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.downsampling"><code class="docutils literal notranslate"><span class="pre">downsampling()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.gaussian_distort"><code class="docutils literal notranslate"><span class="pre">gaussian_distort()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.generate_spatial_features"><code class="docutils literal notranslate"><span class="pre">generate_spatial_features()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.get_loc_seq_schema"><code class="docutils literal notranslate"><span class="pre">get_loc_seq_schema()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.get_traj_schema"><code class="docutils literal notranslate"><span class="pre">get_traj_schema()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.haversine_km"><code class="docutils literal notranslate"><span class="pre">haversine_km()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.mask_trajectory"><code class="docutils literal notranslate"><span class="pre">mask_trajectory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.perturb_locseq"><code class="docutils literal notranslate"><span class="pre">perturb_locseq()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.random_subsample"><code class="docutils literal notranslate"><span class="pre">random_subsample()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.rdp"><code class="docutils literal notranslate"><span class="pre">rdp()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.seed_augmentation_rng"><code class="docutils literal notranslate"><span class="pre">seed_augmentation_rng()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.split_trajectory_by_parity"><code class="docutils literal notranslate"><span class="pre">split_trajectory_by_parity()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.subset_trajectory"><code class="docutils literal notranslate"><span class="pre">subset_trajectory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.traj_to_image"><code class="docutils literal notranslate"><span class="pre">traj_to_image()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.truncated_gaussian_distort"><code class="docutils literal notranslate"><span class="pre">truncated_gaussian_distort()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trajdl.trajdl_rust.html#trajdl.trajdl_rust.wgs84"><code class="docutils literal notranslate"><span class="pre">wgs84()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -809,11 +1343,12 @@
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subpackages">Subpackages</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submodules">Submodules</a></li>

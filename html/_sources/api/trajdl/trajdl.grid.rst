@@ -3,8 +3,8 @@ trajdl.grid package
 
 .. automodule:: trajdl.grid
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Submodules
 ----------
@@ -12,5 +12,4 @@ Submodules
 .. toctree::
    :maxdepth: 4
 
-   trajdl.grid.base
-   trajdl.grid.hierarchy
+   trajdl.grid.dataset
